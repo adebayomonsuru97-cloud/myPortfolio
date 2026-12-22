@@ -104,6 +104,33 @@ button.ghost {
   font-size: .88rem;
   letter-spacing: -.005em;
 }
+button.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  color: var(--mute);
+  border-radius: 10px;
+}
+button.icon-btn[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+button.icon-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 input[type=checkbox] { width: 20px; height: 20px; min-height: 0; accent-color: var(--accent); }
 label { display: grid; gap: 5px; font-size: .78rem; letter-spacing: .01em; color: var(--mute); }
 small { color: var(--mute); font-size: .78rem; letter-spacing: .008em; }
@@ -113,11 +140,11 @@ small { color: var(--mute); font-size: .78rem; letter-spacing: .008em; }
   .main { max-width: 540px; padding-top: 28px; }
 }
 .brand { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 8px; }
-.brand-actions { display: flex; align-items: center; gap: 2px; }
+.brand-actions { display: flex; align-items: center; gap: 4px; }
 .t-brand {
   font-family: var(--font-sf-display);
   font-size: clamp(1.5rem, 4.2vw, 1.75rem);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -.03em;
   display: block;
   line-height: 1.12;
@@ -126,7 +153,7 @@ small { color: var(--mute); font-size: .78rem; letter-spacing: .008em; }
 .total {
   font-family: var(--font-sf-display);
   font-size: clamp(2.85rem, 11vw, 3.45rem);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -.042em;
   line-height: 1.03;
   margin: 2px 0 6px;
@@ -147,6 +174,7 @@ small { color: var(--mute); font-size: .78rem; letter-spacing: .008em; }
   font-family: var(--font-sf-display);
   display: block;
   font-size: clamp(1.3rem, 3.8vw, 1.52rem);
+  font-weight: 500;
   margin: 4px 0 2px;
   letter-spacing: -.028em;
   line-height: 1.14;
@@ -154,8 +182,8 @@ small { color: var(--mute); font-size: .78rem; letter-spacing: .008em; }
 .li { display: flex; gap: 12px; align-items: center; padding: 13px 0; }
 .li + .li { border-top: 1px solid var(--line); }
 .li > div { flex: 1; min-width: 0; }
-.t-item { font-size: .98rem; letter-spacing: -.012em; }
-.t-val { font-size: 1rem; letter-spacing: -.018em; }
+.t-item { font-size: .98rem; font-weight: 600; letter-spacing: -.012em; }
+.t-val { font-size: 1rem; font-weight: 500; letter-spacing: -.018em; }
 .li small { display: block; font-size: .74rem; }
 .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
 .bar { height: 7px; background: var(--line); border-radius: 99px; position: relative; margin-top: 6px; overflow: hidden; }
@@ -164,7 +192,7 @@ small { color: var(--mute); font-size: .78rem; letter-spacing: .008em; }
 .head h2 {
   font-family: var(--font-sf-display);
   font-size: clamp(1.1rem, 3vw, 1.22rem);
-  font-weight: 500;
+  font-weight: 600;
   margin: 0;
   letter-spacing: -.02em;
 }
@@ -174,7 +202,7 @@ small { color: var(--mute); font-size: .78rem; letter-spacing: .008em; }
   flex: 1; background: none; border: 0; box-shadow: none;
   border-radius: 99px; color: var(--mute); min-height: 36px; font-size: .76rem; letter-spacing: .005em;
 }
-.rg button.on { background: var(--ink); color: var(--bg); font-size: .82rem; letter-spacing: -.01em; }
+.rg button.on { background: var(--ink); color: var(--bg); font-size: .82rem; font-weight: 500; letter-spacing: -.01em; }
 .chart-wrap { position: relative; touch-action: none; }
 svg.chart { width: 100%; height: 136px; display: block; margin: 6px 0 2px; }
 @media (min-width: 768px) { svg.chart { height: 156px; } }
@@ -185,7 +213,7 @@ svg.chart { width: 100%; height: 136px; display: block; margin: 6px 0 2px; }
   background: var(--card); border: 1px solid var(--line); color: var(--mute);
   font-size: .78rem; box-shadow: none;
 }
-.chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 500; }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .form-grid.full { grid-template-columns: 1fr; }
 .preview {
@@ -199,6 +227,7 @@ details > summary {
 }
 details > summary::-webkit-details-marker { display: none; }
 details[open] > summary { border-bottom: 1px solid var(--line); }
+details > summary .t-val { font-weight: 600; }
 details .body { padding: 12px 16px 16px; }
 .toast {
   position: fixed; left: 16px; right: 16px; bottom: calc(100px + var(--safe-b));
@@ -217,18 +246,18 @@ nav button {
   background: none; border: 0; box-shadow: none; color: var(--mute);
   font-size: .72rem; letter-spacing: .01em; padding: 6px 2px; line-height: 1.15; border-radius: 14px; min-height: 48px;
 }
-nav button.on { color: var(--accent); background: var(--accent-soft); font-size: .72rem; letter-spacing: -.005em; }
+nav button.on { color: var(--accent); background: var(--accent-soft); font-size: .72rem; font-weight: 600; letter-spacing: -.005em; }
 nav svg { width: 22px; height: 22px; display: block; margin: 0 auto 2px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .empty { text-align: center; padding: 28px 16px; color: var(--mute); font-size: .9rem; }
 .search { width: 100%; margin-bottom: 10px; border-radius: 14px; }
 .menu {
   width: 100%; text-align: left; padding: 16px 18px; border-radius: 16px; margin-bottom: 8px;
   background: var(--card); border: 1px solid var(--line); box-shadow: 0 1px 2px #10182808;
-  font-family: var(--font-sf-display); font-size: 1.04rem; letter-spacing: -.015em;
+  font-family: var(--font-sf-display); font-size: 1.04rem; font-weight: 500; letter-spacing: -.015em;
 }
 .menu::after { content: '›'; float: right; color: var(--mute); font-size: 1.25rem; line-height: 1; }
-.badge { font-size: .68rem; padding: 3px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); letter-spacing: .015em; }
-.delta { font-size: 1rem; letter-spacing: -.015em; }
+.badge { font-size: .68rem; font-weight: 500; padding: 3px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); letter-spacing: .015em; }
+.delta { font-size: 1rem; font-weight: 500; letter-spacing: -.015em; }
 </style>
 </head>
 <body>
@@ -246,6 +275,16 @@ const RANGE = { '1W': 7, '1M': 31, '6M': 183, '1Y': 366, 'ALL': 1e6 };
 
 let assetFilter = 'All';
 let chartPtsCache = [];
+const openAssets = new Set();
+
+const eyeIcon = hidden => hidden
+  ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.77 21.77 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a21.85 21.85 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`
+  : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
+
+const privacyBtn = () => `
+  <button data-privacy class="icon-btn" aria-pressed="${S.privacy}" aria-label="${S.privacy ? 'Show balances' : 'Hide balances'}" title="${S.privacy ? 'Show balances' : 'Hide balances'}">
+    ${eyeIcon(S.privacy)}
+  </button>`;
 
 const seed = () => ({
   version: 3,
@@ -432,7 +471,7 @@ function viewHome() {
       <small>${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</small>
     </div>
     <div class="brand-actions">
-      <button data-privacy class="ghost" aria-pressed="${S.privacy}">${S.privacy ? 'Show' : 'Hide'}</button>
+      ${privacyBtn()}
       <button data-ccy class="ghost">${S.ccy === 'NGN' ? '₦ NGN' : '£ GBP'}</button>
     </div>
   </div>
@@ -496,7 +535,7 @@ function viewAssets() {
   const q = (document.getElementById('q')?.value || '').trim().toLowerCase();
   const totalAll = sum(S.holdings, val);
   let html = `<div class="brand"><div><span class="t-brand">Assets</span><small>Units, prices & targets</small></div>
-    <div class="brand-actions"><button data-privacy class="ghost" aria-pressed="${S.privacy}">${S.privacy ? 'Show' : 'Hide'}</button></div>
+    <div class="brand-actions">${privacyBtn()}</div>
   </div>
   <input class="search" id="q" type="search" placeholder="Filter holdings…" value="${esc(q)}">
   <div class="chips">
@@ -504,29 +543,30 @@ function viewAssets() {
   </div>`;
 
   for (const market of MARKETS) {
-    let list = S.holdings.map((h, i) => ({ h, i })).filter(x => x.h.market === market);
-    const T = sum(list.map(x => x.h), val);
-    if (q) list = list.filter(x => x.h.name.toLowerCase().includes(q));
-    if (assetFilter === 'Owned') list = list.filter(x => x.h.units > 0);
-    if (assetFilter === 'Stale') list = list.filter(x => x.h.units > 0 && x.h.market !== 'Cash' && Date.now() - (x.h.updated || 0) > 30 * 864e5);
-    if (assetFilter === 'Over target') list = list.filter(x => x.h.target && T && (val(x.h) / T * 100) > x.h.target);
+    let list = S.holdings.filter(h => h.market === market);
+    const T = sum(list, val);
+    if (q) list = list.filter(h => h.name.toLowerCase().includes(q));
+    if (assetFilter === 'Owned') list = list.filter(h => h.units > 0);
+    if (assetFilter === 'Stale') list = list.filter(h => h.units > 0 && h.market !== 'Cash' && Date.now() - (h.updated || 0) > 30 * 864e5);
+    if (assetFilter === 'Over target') list = list.filter(h => h.target && T && (val(h) / T * 100) > h.target);
     if (!list.length) continue;
 
-    html += `<div class="head"><h2>${market}</h2><small>${money(T)}${totalAll ? ' · ' + Math.round(T / totalAll * 100) + '%' : ''}</small></div>`;
-    for (const { h, i } of list) {
+    html += `<div class="head"><h2>${market}</h2><small style="font-weight:500">${money(T)}${totalAll ? ' · ' + Math.round(T / totalAll * 100) + '%' : ''}</small></div>`;
+    for (const h of list) {
       const v = val(h), c = cost(h), g = v - c;
       const w = T ? v / T * 100 : 0;
-      html += `<details>
+      const isOpen = openAssets.has(h.id) ? ' open' : '';
+      html += `<details data-hid="${esc(h.id)}"${isOpen}>
         <summary>
           <span style="flex:1;min-width:0"><span class="t-item">${esc(h.name)}</span><br><small>${h.target ? w.toFixed(0) + '% of ' + h.target + '% target' : (S.privacy ? '•••' : (h.units || 0).toLocaleString()) + ' units · ' + h.ccy}</small></span>
           <span style="text-align:right"><span class="t-val">${money(v)}</span><br><small class="${g < 0 ? 'dn' : 'up'}">${S.privacy ? '••••' : (g < 0 ? '' : '+') + money(g)}</small></span>
         </summary>
         <div class="body form-grid">
-          <label>Units<input type="number" inputmode="decimal" step="any" data-k="holdings.${i}.units" value="${h.units || ''}"></label>
-          <label>Avg cost (${h.ccy})<input type="number" inputmode="decimal" step="any" data-k="holdings.${i}.avg" value="${h.avg || ''}"></label>
-          <label>Price now (${h.ccy})<input type="number" inputmode="decimal" step="any" data-k="holdings.${i}.price" value="${h.price || ''}"></label>
-          ${h.ccy !== 'GBP' ? `<label>Avg cost in £ (opt)<input type="number" inputmode="decimal" step="any" data-k="holdings.${i}.gp" value="${h.gp || ''}"></label>` : ''}
-          ${(h.market === 'ISA' || h.market === 'Crypto') ? `<label>Target %<input type="number" inputmode="decimal" step="any" data-k="holdings.${i}.target" value="${h.target || ''}"></label>` : ''}
+          <label>Units<input type="number" inputmode="decimal" step="any" data-hk="${esc(h.id)}.units" value="${h.units || ''}"></label>
+          <label>Avg cost (${h.ccy})<input type="number" inputmode="decimal" step="any" data-hk="${esc(h.id)}.avg" value="${h.avg || ''}"></label>
+          <label>Price now (${h.ccy})<input type="number" inputmode="decimal" step="any" data-hk="${esc(h.id)}.price" value="${h.price || ''}"></label>
+          ${h.ccy !== 'GBP' ? `<label>Avg cost in £ (opt)<input type="number" inputmode="decimal" step="any" data-hk="${esc(h.id)}.gp" value="${h.gp || ''}"></label>` : ''}
+          ${(h.market === 'ISA' || h.market === 'Crypto') ? `<label>Target %<input type="number" inputmode="decimal" step="any" data-hk="${esc(h.id)}.target" value="${h.target || ''}"></label>` : ''}
         </div>
       </details>`;
     }
@@ -739,9 +779,17 @@ const TABS = [
   ['More', 'More', 'M5 12h.01M12 12h.01M19 12h.01']
 ];
 
+function syncOpenAssets() {
+  document.querySelectorAll('#view details[data-hid]').forEach(el => {
+    const id = el.dataset.hid;
+    if (openAssets.has(id)) el.open = true;
+  });
+}
+
 function render() {
   if (!VIEWS[S.tab]) S.tab = 'Home';
   document.getElementById('view').innerHTML = VIEWS[S.tab]();
+  if (S.tab === 'Assets') syncOpenAssets();
   const on = TABS.some(t => t[0] === S.tab) ? S.tab : 'More';
   document.getElementById('nav').innerHTML = TABS.map(t => `
     <button data-tab="${t[0]}" class="${t[0] === on ? 'on' : ''}">
@@ -749,6 +797,14 @@ function render() {
     </button>`).join('');
   if (S.tab === 'Activity') updateLogPreview();
 }
+
+document.addEventListener('toggle', e => {
+  const details = e.target.closest('#view details[data-hid]');
+  if (!details) return;
+  const id = details.dataset.hid;
+  if (details.open) openAssets.add(id);
+  else openAssets.delete(id);
+}, true);
 
 function handleChartScrub(clientX) {
   const wrap = document.getElementById('chart-wrap');
@@ -813,7 +869,8 @@ document.addEventListener('click', e => {
   } else if (d.do === 'rm-holding') {
     const i = document.getElementById('rm-holding')?.value;
     if (i === '' || i == null) return;
-    S.holdings.splice(+i, 1);
+    const removed = S.holdings.splice(+i, 1)[0];
+    if (removed) openAssets.delete(removed.id);
     toast('Removed');
   } else if (d.do === 'log') {
     const hi = +document.getElementById('log-h').value;
@@ -876,14 +933,20 @@ document.addEventListener('click', e => {
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.id === 'log-h' || t.id === 'log-type') { updateLogPreview(); return; }
-  if (t.dataset.k) {
+  if (t.dataset.hk) {
+    const [id, field] = t.dataset.hk.split('.');
+    const h = S.holdings.find(item => item.id === id);
+    if (!h) return;
+    const num = +t.value;
+    h[field] = isNaN(num) ? 0 : num;
+    if (field === 'price') h.updated = Date.now();
+  } else if (t.dataset.k) {
     const path = t.dataset.k.split('.');
     let obj = S;
     for (let i = 0; i < path.length - 1; i++) obj = obj[path[i]];
     const last = path[path.length - 1];
     const num = +t.value;
     obj[last] = isNaN(num) ? 0 : num;
-    if (path[0] === 'holdings' && path[2] === 'price') S.holdings[path[1]].updated = Date.now();
     if (path[0] === 'yrs') S.yrs = Math.min(40, Math.max(1, Math.round(S.yrs) || 10));
   } else if (t.dataset.fx) {
     const v = +t.value;
@@ -898,6 +961,7 @@ document.addEventListener('change', e => {
         const data = JSON.parse(txt);
         if (!data.holdings) throw 0;
         S = Object.assign(seed(), data);
+        openAssets.clear();
         save();
         render();
         toast('Restored');

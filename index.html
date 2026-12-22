@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Portfolio</title>
 <meta name="claude:search" content="A personal investment tracker. Log buys and dividends, update prices, compare allocation with targets, plan monthly money, watch entry prices and save value snapshots. Follows the phone light or dark setting.">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Portfolio"><meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -9,7 +9,7 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1c18;--card:#172823;--ink:#e8efe9;--mute:#9db0a8;--line:#2d443c;--g:#55c3a0;--on:#0f1c18;--b:#dcb45c;--r:#ee8b81;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#0f1c18;--card:#172823;--ink:#e8efe9;--mute:#9db0a8;--line:#2d443c;--g:#55c3a0;--on:#0f1c18;--b:#dcb45c;--r:#ee8b81;color-scheme:dark}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Arial,Helvetica,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,sans-serif}
 main{max-width:720px;margin:auto;padding:16px}
 h1{font-size:2.3rem;margin:0;font-weight:800;font-variant-numeric:tabular-nums}h2{font-size:1.05rem;margin:22px 0 8px}
 nav{display:flex;gap:6px;overflow-x:auto;margin:14px 0}
@@ -47,8 +47,53 @@ nav button{background:none;color:var(--mute);font-size:.75rem;padding:4px;line-h
 html:root:root{--bg:#f4f5f7;--card:#fff;--ink:#15171c;--mute:#626875;--line:#dde0e6;--g:#2563eb;--on:#fff;--b:#946a14;--r:#c0352b;--plus:#117a43;color-scheme:light}
 @media(prefers-color-scheme:dark){html:root:root{--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--mute:#9a9aa1;--line:#38383d;--g:#6ea8ff;--on:#000;--b:#dcb45c;--r:#ff7b72;--plus:#4cd07d;color-scheme:dark}}
 .up{color:var(--plus)}
-*{font-family:Arial,Helvetica,sans-serif!important}
+*{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,sans-serif!important}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(88px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:12px;border-radius:12px;text-align:center;z-index:20}#toast:empty{display:none}
+
+
+html:root:root{--bg:#eef0f4;--card:#fff;--ink:#0d1220;--mute:#667085;--line:#e3e6ed;--g:#3b4fd8;--edge:#ffffff;--sh:0 1px 2px #1018280f,0 8px 24px -6px #1018281f}
+@media(prefers-color-scheme:dark){html:root:root{--bg:#090a0d;--card:#15171d;--ink:#f3f4f7;--mute:#969cab;--line:#272a33;--g:#8d9bff;--edge:#ffffff12;--sh:0 1px 2px #000a,0 12px 28px -8px #000c}}
+.brand b{font-size:1.7rem;letter-spacing:-.03em}.brand small{color:var(--mute)}
+h2{font-size:.95rem;letter-spacing:-.01em;margin:30px 4px 12px}
+.row,#view details,.two>div{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:inset 0 1px 0 var(--edge),var(--sh)}
+.row .row,details .row{box-shadow:none;border:0}
+#q{box-shadow:inset 0 2px 4px #1018280d;border:1px solid var(--line)}
+.big{background:linear-gradient(160deg,#232a44,#0f1220 70%);color:#fff;border:6px solid var(--card);outline:1px solid var(--line);border-radius:28px;box-shadow:0 24px 48px -18px #10182880,0 4px 10px #10182826;--g:#a9b4ff;--plus:#5ee0a0;--r:#ff8f87}
+.big h1{font-size:2.6rem;letter-spacing:-.035em}.big small,.big .rg button{color:#aeb4c8}
+.big svg{filter:drop-shadow(0 6px 6px #7c8cff55)}
+.big .rg{background:#ffffff0d;border-radius:12px;padding:3px}.big .rg button.on{background:#ffffff1f;color:#fff;box-shadow:0 1px 3px #0006}
+.two{gap:12px;margin-top:12px}.two b{letter-spacing:-.02em;font-size:1.35rem}
+input,select{border:1px solid var(--line);box-shadow:inset 0 1px 3px #10182812}
+button{box-shadow:var(--sh);transition:transform .1s}button:active{transform:scale(.97)}
+.go{background:linear-gradient(#4d61ea,#3442bd);color:#fff;border:1px solid #2f3ca8;box-shadow:inset 0 1px 0 #ffffff40,0 8px 18px -8px #3b4fd8}
+.menu{text-align:left;padding:18px;border-radius:18px}.menu:after{content:'›';float:right;color:var(--mute)}
+.bar{height:8px}.bar i{background:var(--g)}
+nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:8px;border:1px solid var(--line);border-radius:24px;box-shadow:0 16px 36px -10px #10182855;max-width:456px;margin:auto}
+nav button{box-shadow:none;border-radius:16px}nav button.on{background:color-mix(in srgb,var(--g) 14%,transparent)}
+nav svg{width:22px;height:22px;background:none;display:block;margin:0 auto 2px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+main{padding-bottom:120px}#toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+h2,.brand b{font-weight:800}.big h1,.two b,#view summary b,summary>span:last-child,.row>b,.top b,.go,.menu{font-weight:700}nav button{font-weight:600}nav button.on{font-weight:700}body{-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+input,select,textarea{font-size:16px!important}html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
+button *{pointer-events:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;border-top:1px solid #ffffff1f;padding-top:12px}.stats div+div{border-left:1px solid #ffffff1f;padding-left:12px}.stats b{display:block;font-size:1.05rem;font-weight:700}.stats small{font-size:.75rem}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.acts button{border-radius:16px;font-weight:700;font-size:.85rem;min-height:54px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:inset 0 1px 0 var(--edge),var(--sh);padding:4px 16px}
+.li{display:flex;gap:12px;align-items:center;padding:13px 0}.li+.li{border-top:1px solid var(--line)}.li>div{flex:1;min-width:0}.li>b{font-weight:700}.li small{display:block}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.ring{width:150px;height:150px;border-radius:50%;margin:14px auto 6px;display:grid;place-items:center}.ring div{width:112px;height:112px;border-radius:50%;background:var(--card);display:grid;place-content:center;text-align:center}.ring b{font-size:1.2rem}
+.top2{display:flex;justify-content:space-between;align-items:center}.top2 small{font-weight:600}.top2 button{border-radius:99px;min-height:36px;padding:6px 14px;font-weight:700}
+.total{font-size:3.1rem;font-weight:800;letter-spacing:-.045em;margin:2px 0}
+.flat svg{height:150px;margin:14px -16px 6px;width:calc(100% + 32px)}.flat .rg button{flex:1;margin:0 2px;box-shadow:none;background:none;border:0;border-radius:99px;color:var(--mute);font-weight:600;min-height:32px}.flat .rg button.on{background:var(--ink);color:var(--bg)}.flat .rg{display:flex}
+.split{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--line);margin:28px 0 12px;gap:2px}
+.card .li{cursor:pointer}
+.flat svg{background:none}
+.av{width:42px;height:42px;border-radius:14px;flex:none;display:grid;place-items:center;font-size:.8rem;font-weight:800;color:#fff;background:linear-gradient(145deg,var(--c),color-mix(in srgb,var(--c) 65%,#000));box-shadow:inset 0 1px 0 #ffffff4d,0 6px 12px -6px var(--c)}
+#view details>summary{align-items:center;gap:12px}
+.logo{display:flex;gap:10px;align-items:center}.logo .av{--c:#4f63e6}.logo b{font-size:1.15rem;font-weight:800;display:block}.logo small{display:block;font-size:.75rem}
+.hero2{margin-top:16px}.hero2 h1{font-size:2.6rem}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.tile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:inset 0 1px 0 var(--edge),var(--sh);min-width:0}.tile small{display:block;font-size:.8rem}.tile b{display:block;font-size:1.3rem;font-weight:800;letter-spacing:-.02em;margin:4px 0}
+.head{display:flex;justify-content:space-between;align-items:center;margin:28px 4px 12px}.head h2{margin:0}.head button{box-shadow:none;border:0;background:none;color:var(--g);font-weight:700;min-height:32px;padding:0}
+.next{display:flex;gap:12px;align-items:center;margin-top:12px;border-left:4px solid var(--b)}
 </style></head><body><main>
 <div class="hero"><small>Total portfolio value</small><h1 id="tot"></h1><div id="sub"></div></div>
 <nav id="nav"></nav><div id="toast" role="status"></div><div id="view"></div></main>
@@ -114,7 +159,7 @@ const old={o:views.Overview,l:views.Log};
 function todo(){const t=[],T=sum(S.h,value),own=S.h.filter(h=>h.u>0);
 if(!S.fx.USD||!S.fx.NGN)t.push('Enter both exchange rates, or totals will be wrong.');
 if(!own.length)t.push('Add your units and average cost under Assets.');
-const stale=own.filter(h=>h.e!='Cash'&&Date.now()-(h.at||0)>2592e6).length;if(stale)t.push(stale+' holdings need a fresh price (none entered in 30 days).');
+const stale=own.filter(h=>h.e!='Cash'&&Date.now()-(h.at||0)>2592e6).length;if(stale)t.push(stale+(stale>1?' holdings need':' holding needs')+' a fresh price (none entered in 30 days).');
 for(const h of own){if(h.e!='Cash'&&T&&value(h)/T>.25)t.push(esc(h.n)+' is '+Math.round(value(h)/T*100)+'% of everything. Stop adding until it falls below 25%.')}
 for(const w of S.w)if(w[2]&&w[3]&&w[3]<=w[2])t.push(esc(w[0])+' is at or below your entry price.');
 if(S.rules.some(r=>!r[1]))t.push(S.rules.filter(r=>!r[1]).length+' discipline checks still open.');
@@ -149,7 +194,7 @@ document.addEventListener('toggle',e=>{const id=e.target.id;if(id)e.target.open?
 const fold=(id,title,body,force)=>`<details id="${id}" ${open.has(id)||force?'open':''}><summary>${title}</summary>${body}</details>`;
 views.Holdings=()=>E.map(e=>{const l=S.h.map((h,i)=>[h,i]).filter(x=>x[0].e==e);if(!l.length)return'';const T=sum(l,x=>value(x[0]));
 return`<h2>${e} · ${gbp(T)}</h2>`+l.map(([h,i])=>{const v=value(h),g=v-cost(h),w=T?v/T*100:0;
-return fold('h'+i,`<span><b>${esc(h.n)}</b><br><small>${h.t?w.toFixed(0)+'% of '+h.t+'% target':(h.u||0).toLocaleString()+' units'}</small></span><span style="text-align:right">${gbp(v)}<br><small class="${g<0?'dn':'up'}">${g<0?'':'+'}${gbp(g)}</small></span>`,
+return fold('h'+i,`<span class="av" style="--c:${PAL[E.indexOf(e)]}">${esc(h.n.slice(0,2))}</span><span style="flex:1"><b>${esc(h.n)}</b><br><small>${h.t?w.toFixed(0)+'% of '+h.t+'% target':(h.u||0).toLocaleString()+' units'}</small></span><span style="text-align:right">${gbp(v)}<br><small class="${g<0?'dn':'up'}">${g<0?'':'+'}${gbp(g)}</small></span>`,
 `<div class="in">${inp(`h.${i}.u`,h.u,'Units')}${inp(`h.${i}.a`,h.a,'Avg cost '+h.c)}${inp(`h.${i}.p`,h.p,'Price now '+h.c)}${h.c!='GBP'?inp(`h.${i}.gp`,h.gp,'Avg cost in £ (optional)'):''}${h.e=='ISA'||h.e=='Crypto'?inp(`h.${i}.t`,h.t,'Target %'):''}</div>`)}).join('')}).join('')+
 fold('manage','Add or remove a holding',`<div class="in" style="margin-top:10px"><input id="nn" placeholder="Name"><select id="ne">${E.map(e=>`<option>${e}`).join('')}</select><select id="nc"><option>GBP<option>USD<option>NGN</select><button class="go" data-do="add">Add holding</button><select id="rm">${S.h.map((h,i)=>h.u?'':`<option value="${i}">${esc(h.n)}`).join('')}</select><button data-do="rm">Remove holding</button></div>`);
 views.Overview=()=>todo()+donut()+months()+'<h2>Details</h2>'+fold('more','Exchange rates, goals and history',old.o(),!S.fx.USD||!S.fx.NGN);
@@ -209,5 +254,57 @@ for(const c of ['USD','NGN']){const bad=S.fx[c];if(bad>1){S.fx[c]=1/bad;S.snap=[
 document.addEventListener('change',e=>{const c=e.target.dataset.rt;if(!c)return;const v=+e.target.value;
 if(v&&v<=1){toast('Enter how many you get for £1, for example naira in the thousands.');e.target.value='';return}
 S.fx[c]=v?1/v:0;S.snap=S.snap.filter(x=>x[0]!=today());save()},true);
+const PAL=['#4f63e6','#e2a33b','#22b3a6','#d9608f','#8d96a8','#8b6fd6'];
+const card=(t,body)=>body?`<h2>${t}</h2><div class="card">${body}</div>`:'';
+const pct=h=>(value(h)/cost(h)-1)*100;
+views.Overview=()=>{const T=sum(S.h,value),C=sum(S.h,cost),g=T-C,sign=g<0?'':'+',need=!S.fx.USD||!S.fx.NGN;
+const dv=sum(S.log.filter(x=>x.k=='Dividend'&&Date.now()-new Date(x.d)<=366*864e5),x=>x.g);
+let a=0;const M=E.map((e,i)=>({e,i,v:sum(S.h.filter(h=>h.e==e),value),c:sum(S.h.filter(h=>h.e==e),cost)})),F=M.filter(m=>m.v>0);
+const ring=F.map(m=>`${PAL[m.i]} ${a}% ${a+=m.v/T*100}%`);
+const alloc=F.length?`<div class="ring" style="background:conic-gradient(${ring})"><div><small>Invested in</small><b>${F.length} ${F.length>1?'markets':'market'}</b></div></div>`+F.map(m=>`<div class="li"><span class="dot" style="background:${PAL[m.i]}"></span><div><b>${m.e}</b><small>${(m.v/T*100).toFixed(1)}% of total</small></div><b style="text-align:right">${money(m.v)}<small class="${m.v<m.c?'dn':'up'}">${m.c?(m.v<m.c?'':'+')+((m.v/m.c-1)*100).toFixed(1)+'%':''}</small></b></div>`).join(''):'';
+const own=S.h.filter(h=>h.u>0&&cost(h)>0&&h.e!='Cash').sort((x,y)=>pct(y)-pct(x));
+const movers=(own.length>1?[own[0],own[own.length-1]]:own).map((h,i)=>`<div class="li"><div><b>${esc(h.n)}</b><small>${own.length>1?(i?'Weakest':'Strongest'):h.e}</small></div><b class="${pct(h)<0?'dn':'up'}">${pct(h)<0?'':'+'}${pct(h).toFixed(1)}%</b></div>`).join('');
+const notes=todo().split('<div class="row">').slice(1).map(x=>`<div class="li"><span class="dot" style="background:var(--b)"></span><div>${x.replace('</div>','')}</div></div>`).join('');
+const j=S.h.find(h=>h.n=='JAIZBANK');
+const goal=j?`<div class="li"><div><b>${j.u.toLocaleString('en-GB')}</b> of ${S.jaiz.toLocaleString('en-GB')} shares${bar(j.u/S.jaiz*100)}</div><b>${(j.u/S.jaiz*100).toFixed(0)}%</b></div>`:'';
+return`<div class="brand"><div><b>Portfolio</b><small>${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</small></div><button data-ccy="1">${S.ccy=='NGN'?'₦ NGN':'£ GBP'}</button></div>
+${need?'<h2>Start here: exchange rates</h2>'+rates():''}
+<div class="big"><small>Total value</small><h1>${money(T)}</h1><span class="${g<0?'dn':'up'}">${sign}${money(g)} (${C?sign+(g/C*100).toFixed(2):'0.00'}%)</span>${chart()}
+<div class="stats"><div><small>Invested</small><b>${money(C)}</b></div><div><small>Dividends 12m</small><b>${money(dv)}</b></div><div><small>Yield</small><b>${T?(dv/T*100).toFixed(2):'0.00'}%</b></div></div></div>
+<div class="acts"><button class="go" data-tab="Log">Add entry</button><button data-tab="Holdings">Update prices</button><button data-tab="Plan">Plan month</button></div>
+${card('Allocation',alloc)}${card('Performance',movers)}${card('Needs attention',notes)}${card('Jaiz share goal',goal)}${months()}
+<h2>Find a holding</h2><input id="q" type="search" placeholder="Type a name" aria-label="Search your holdings"><div id="found"></div>
+${need?'':fold('fx','<b>Exchange rates</b>',rates())}`};
+views.Overview=()=>{const T=sum(S.h,value),C=sum(S.h,cost),g=T-C,sign=g<0?'':'+',need=!S.fx.USD||!S.fx.NGN;
+const M=E.map((e,i)=>{const l=S.h.filter(h=>h.e==e);return{e,i,v:sum(l,value),c:sum(l,cost)}}).filter(m=>m.v>0).sort((x,y)=>y.v-x.v);
+const first=todo().split('<div class="row">')[1];
+return`<div class="top2"><small>Portfolio</small><button data-ccy="1">${S.ccy=='NGN'?'₦ NGN':'£ GBP'}</button></div>
+<div class="total">${money(T)}</div><div class="${g<0?'dn':'up'}"><b>${sign}${money(g)} (${C?sign+(g/C*100).toFixed(2):'0.00'}%)</b> <small>all time</small></div>
+<div class="flat">${chart()}</div>
+${need?'<h2>Add exchange rates</h2>'+rates():''}
+<div class="split">${M.map(m=>`<i style="width:${m.v/T*100}%;background:${PAL[m.i]}"></i>`).join('')}</div>
+<div class="card">${M.map(m=>`<div class="li"><span class="dot" style="background:${PAL[m.i]}"></span><div><b>${m.e}</b><small>${(m.v/T*100).toFixed(0)}% of total</small></div><b style="text-align:right">${money(m.v)}<small class="${m.v<m.c?'dn':'up'}">${m.c?(m.v<m.c?'':'+')+((m.v/m.c-1)*100).toFixed(1)+'%':''}</small></b></div>`).join('')||'<div class="li"><div>Add your units under Assets to see your markets.</div></div>'}</div>
+${first?`<h2>Next step</h2><div class="card"><div class="li"><div>${first.replace('</div>','')}</div></div></div>`:''}`};
+views.More=()=>[['Watch','Watchlist'],['Future','Future projection'],['Rules','Rules and backup'],['Insights','Insights and exchange rates']].map(x=>`<button class="menu" data-tab="${x[0]}">${x[1]}</button>`).join('');
+views.Insights=()=>todo()+months()+'<h2>Exchange rates</h2>'+rates()+old.o().split('<h2>Where the money sits</h2>')[1];
+views.Overview=()=>{const T=sum(S.h,value),C=sum(S.h,cost),g=T-C,sign=g<0?'':'+',need=!S.fx.USD||!S.fx.NGN;
+const dv=sum(S.log.filter(x=>x.k=='Dividend'&&Date.now()-new Date(x.d)<=366*864e5),x=>x.g);
+const month=sum(S.log.filter(x=>x.k=='Buy'&&x.d.slice(0,7)==today().slice(0,7)),x=>x.g);
+const M=E.map((e,i)=>{const l=S.h.filter(h=>h.e==e);return{e,i,v:sum(l,value),c:sum(l,cost)}});
+const top=S.h.filter(h=>value(h)>0).sort((x,y)=>value(y)-value(x)).slice(0,4);
+const ch=(v,c)=>c?`<small class="${v<c?'dn':'up'}">${v<c?'':'+'}${((v/c-1)*100).toFixed(1)}%</small>`:'<small>Not started</small>';
+const head=(t,tab,l)=>`<div class="head"><h2>${t}</h2><button data-tab="${tab}">${l}</button></div>`;
+const first=todo().split('<div class="row">')[1];const j=S.h.find(h=>h.n=='JAIZBANK');
+return`<div class="top2"><div class="logo"><span class="av">P</span><div><b>Portfolio</b><small>Strategy. Patience. Growth.</small></div></div><button data-ccy="1">${S.ccy=='NGN'?'₦ NGN':'£ GBP'}</button></div>
+<input id="q" type="search" placeholder="Search your holdings" aria-label="Search your holdings" style="margin:16px 0 0"><div id="found"></div>
+${need?'<h2>Add exchange rates</h2>'+rates():''}
+<div class="big hero2"><small>Total portfolio value</small><h1>${money(T)}</h1><span class="${g<0?'dn':'up'}"><b>${sign}${money(g)} (${C?sign+(g/C*100).toFixed(2):'0.00'}%)</b></span>${chart()}</div>
+<div class="tiles"><div class="tile"><small>Total invested</small><b>${money(C)}</b><small>at your cost</small></div><div class="tile"><small>This month</small><b>${money(month)}</b><small>${S.amt?'of '+money(S.amt)+' planned':'recorded buys'}</small></div>
+<div class="tile"><small>Dividends, 12 months</small><b>${money(dv)}</b><small>received</small></div><div class="tile"><small>Dividend yield</small><b class="up">${T?(dv/T*100).toFixed(2):'0.00'}%</b><small>on current value</small></div></div>
+${first?`<div class="row next"><div>${first.replace('</div>','')}</div></div>`:''}
+${head('Your markets','Plan','Plan month ›')}<div class="tiles">${M.map(m=>`<div class="tile"><small>${m.e}</small><b>${money(m.v)}</b>${ch(m.v,m.c)}<div class="bar"><i style="width:${T?m.v/T*100:0}%;background:${PAL[m.i]}"></i></div></div>`).join('')}</div>
+${head('Top holdings','Holdings','See all ›')}<div class="card">${top.map(h=>`<div class="li"><span class="av" style="--c:${PAL[E.indexOf(h.e)]}">${esc(h.n.slice(0,2))}</span><div><b>${esc(h.n)}</b><small>${h.e}</small></div><b style="text-align:right">${money(value(h))}${ch(value(h),cost(h))}</b></div>`).join('')||'<div class="li"><div>Add your units under Assets to see them here.</div></div>'}</div>
+${j?head('Jaiz share goal','Holdings','Update ›')+`<div class="card"><div class="li"><div><b>${j.u.toLocaleString('en-GB')}</b> of ${S.jaiz.toLocaleString('en-GB')}${bar(j.u/S.jaiz*100)}</div><b>${(j.u/S.jaiz*100).toFixed(0)}%</b></div></div>`:''}`};
+['M3 11l9-8 9 8v10h-6v-6H9v6H3z','M4 7h16v13H4zM9 7V4h6v3M4 12h16','M12 5v14M5 12h14','M12 3a9 9 0 1 0 9 9h-9z','M5 12h.01M12 12h.01M19 12h.01'].forEach((d,n)=>TABS[n][2]=`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`);
 S.tab='Overview';draw();
 </script></body></html>

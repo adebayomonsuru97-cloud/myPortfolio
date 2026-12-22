@@ -67,9 +67,9 @@ rules:['No selling, ever','No food or agro holdings','Fund the ISA first','Emerg
 let S=seed();try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-const gbp=v=>'£'+v.toLocaleString('en-GB',{maximumFractionDigits:0});
+const gbp=v=>(v<=-.5?'-':'')+'£'+Math.abs(v).toLocaleString('en-GB',{maximumFractionDigits:0});
 const val=(h,px)=>h.u*px*(S.fx[h.c]||0);
-const value=h=>val(h,h.p||h.a),cost=h=>val(h,h.a),sum=(l,f)=>l.reduce((s,x)=>s+f(x),0);
+const value=h=>val(h,h.p||h.a),cost=h=>h.gp?h.u*h.gp:val(h,h.a),sum=(l,f)=>l.reduce((s,x)=>s+f(x),0);
 const inp=(path,v,label,type='number')=>`<label>${label}<input type="${type}" inputmode="decimal" step="any" data-k="${path}" value="${v||''}"></label>`;
 const bar=(now,target)=>`<div class="bar"><i style="width:${Math.min(now,100)}%"></i>${target?`<b style="left:${target}%"></b>`:''}</div>`;
 const views={
@@ -105,7 +105,7 @@ if(d.tab)S.tab=d.tab;
 else if(d.do=='snap'){const day=new Date().toLocaleDateString('en-CA');S.snap=S.snap.filter(x=>x[0]!=day);S.snap.push([day,sum(S.h,value)])}
 else if(d.do=='add'){const n=$('#nn').value.trim();if(!n)return;S.h.push({e:$('#ne').value,n,c:$('#nc').value,t:0,u:0,a:0,p:0})}
 else if(d.do=='log'){const h=S.h[$('#lh').value],k=$('#lt').value,u=+$('#lu').value,p=+$('#lp').value;if(!(p>0)||(k=='Buy'&&!(u>0)))return;
-if(k=='Buy'){h.a=(h.u*h.a+u*p)/(h.u+u);h.u+=u}S.log.push({prev:[+$('#lh').value,k=='Buy'?h.u-u:h.u,k=='Buy'?(h.u*h.a-u*p)/((h.u-u)||1):h.a],d:$('#ld').value,k,n:h.n,g:(k=='Buy'?u*p:p)*(S.fx[h.c]||0)})}
+const was=h.gp;if(k=='Buy'){if(h.gp)h.gp=(h.u*h.gp+u*p*S.fx[h.c])/(h.u+u);h.a=(h.u*h.a+u*p)/(h.u+u);h.u+=u}S.log.push({was,prev:[+$('#lh').value,k=='Buy'?h.u-u:h.u,k=='Buy'?(h.u*h.a-u*p)/((h.u-u)||1):h.a],d:$('#ld').value,k,n:h.n,g:(k=='Buy'?u*p:p)*(S.fx[h.c]||0)})}
 else if(d.do=='exp'){$('#bk').value=JSON.stringify(S);$('#bk').select();return}
 else if(d.do=='imp'){try{const x=JSON.parse($('#bk').value);if(!x.h)return;S=x}catch(err){$('#bk').value='That text is not a valid backup.';return}}
 else return;save();draw()});
@@ -128,7 +128,7 @@ views.Log=()=>old.l()+(S.log.length&&S.log[S.log.length-1].prev?'<p><button data
 views.Future=()=>{const y=S.yrs||10,r=S.ret??7,m=S.amt||0;let v=sum(S.h,value),paid=v,rows='';for(let i=1;i<=y*12;i++){v=v*(1+r/1200)+m;paid+=m;if(i%12==0)rows+=`<div class="row top"><span>Year ${i/12}</span><span>${gbp(v)} <small>from ${gbp(paid)} put in</small></span></div>`}
 return'<h2>Where this could go</h2><div class="row in">'+inp('amt',S.amt,'Monthly £')+inp('ret',r,'Yearly return %')+inp('yrs',y,'Years (max 40)')+'</div><p><small>An assumption, not a forecast. Ignores inflation, fees and currency falls. Try 0% and 4% as well.</small></p>'+rows};
 document.addEventListener('change',e=>{const k=(e.target.dataset.k||'').split('.');if(k[0]=='h'&&k[2]=='p'){S.h[k[1]].at=Date.now();save()}if(k[0]=='yrs'){S.yrs=Math.min(40,Math.max(1,Math.round(S.yrs)||10));save()}});
-document.addEventListener('click',e=>{if(e.target.dataset.do!='undo')return;const x=S.log.pop(),[i,u,a]=x.prev,h=S.h[i];h.u=u;h.a=u?a:0;save();draw()});
+document.addEventListener('click',e=>{if(e.target.dataset.do!='undo')return;const x=S.log.pop(),[i,u,a]=x.prev,h=S.h[i];h.u=u;h.a=u?a:0;if(x.was)h.gp=x.was;save();draw()});
 draw();
 
 const prev={h:views.Holdings,w:views.Watch,r:views.Rules};
@@ -150,7 +150,7 @@ const fold=(id,title,body,force)=>`<details id="${id}" ${open.has(id)||force?'op
 views.Holdings=()=>E.map(e=>{const l=S.h.map((h,i)=>[h,i]).filter(x=>x[0].e==e);if(!l.length)return'';const T=sum(l,x=>value(x[0]));
 return`<h2>${e} · ${gbp(T)}</h2>`+l.map(([h,i])=>{const v=value(h),g=v-cost(h),w=T?v/T*100:0;
 return fold('h'+i,`<span><b>${esc(h.n)}</b><br><small>${h.t?w.toFixed(0)+'% of '+h.t+'% target':(h.u||0).toLocaleString()+' units'}</small></span><span style="text-align:right">${gbp(v)}<br><small class="${g<0?'dn':'up'}">${g<0?'':'+'}${gbp(g)}</small></span>`,
-`<div class="in">${inp(`h.${i}.u`,h.u,'Units')}${inp(`h.${i}.a`,h.a,'Avg cost '+h.c)}${inp(`h.${i}.p`,h.p,'Price now '+h.c)}${h.e=='ISA'||h.e=='Crypto'?inp(`h.${i}.t`,h.t,'Target %'):''}</div>`)}).join('')}).join('')+
+`<div class="in">${inp(`h.${i}.u`,h.u,'Units')}${inp(`h.${i}.a`,h.a,'Avg cost '+h.c)}${inp(`h.${i}.p`,h.p,'Price now '+h.c)}${h.c!='GBP'?inp(`h.${i}.gp`,h.gp,'Avg cost in £ (optional)'):''}${h.e=='ISA'||h.e=='Crypto'?inp(`h.${i}.t`,h.t,'Target %'):''}</div>`)}).join('')}).join('')+
 fold('manage','Add or remove a holding',`<div class="in" style="margin-top:10px"><input id="nn" placeholder="Name"><select id="ne">${E.map(e=>`<option>${e}`).join('')}</select><select id="nc"><option>GBP<option>USD<option>NGN</select><button class="go" data-do="add">Add holding</button><select id="rm">${S.h.map((h,i)=>h.u?'':`<option value="${i}">${esc(h.n)}`).join('')}</select><button data-do="rm">Remove holding</button></div>`);
 views.Overview=()=>todo()+donut()+months()+'<h2>Details</h2>'+fold('more','Exchange rates, goals and history',old.o(),!S.fx.USD||!S.fx.NGN);
 views.More=()=>[['Watch','Watchlist'],['Future','Future projection'],['Rules','Rules and backup']].map(x=>`<button class="menu" data-tab="${x[0]}">${x[1]}</button>`).join('');
@@ -183,7 +183,8 @@ document.addEventListener('change',()=>{autoSnap();setTimeout(draw,200)});
 autoSnap();draw();
 
 const toast=m=>{$('#toast').textContent=m;clearTimeout(toast.t);toast.t=setTimeout(()=>$('#toast').textContent='',3000)};
-const rates=()=>'<div class="row in">'+inp('fx.USD',S.fx.USD,'£ for $1')+inp('fx.NGN',S.fx.NGN,'£ for ₦1')+'</div>';
+const rt=(c,l)=>`<label>${l}<input type="number" inputmode="decimal" step="any" data-rt="${c}" value="${S.fx[c]?+(1/S.fx[c]).toFixed(4):''}"></label>`;
+const rates=()=>'<div class="row in">'+rt('USD','Dollars for £1')+rt('NGN','Naira for £1')+'</div>';
 const home=views.Overview;
 views.Overview=()=>{const need=!S.fx.USD||!S.fx.NGN;const h=home().split('<h2>Settings</h2>')[0];
 const j=S.h.find(x=>x.n=='JAIZBANK');
@@ -193,7 +194,7 @@ return h.replace('<div class="big">',r+'<div class="big">')+goal+(need?'':fold('
 views.Log=()=>`<h2>Record a buy or dividend</h2><div class="row in"><label>Holding<select id="lh">${S.h.map((h,i)=>`<option value="${i}" ${i==S.pick?'selected':''}>${esc(h.n)} (${h.c})`).join('')}</select></label><label>Type<select id="lt"><option>Buy<option>Dividend</select></label><label>Date<input id="ld" type="date" value="${today()}"></label><label>Units bought<input id="lu" inputmode="decimal" type="number" step="any"></label><label>Price each, or dividend total<input id="lp" inputmode="decimal" type="number" step="any"></label><button class="go" data-do="log">Record</button></div>
 <h2>History</h2>${S.log.slice().reverse().map(x=>`<div class="row top"><span>${x.d} ${x.k} ${esc(x.n)}</span><span>${money(x.g)}</span></div>`).join('')||'<div class="row">Nothing recorded yet.</div>'}${S.log.length&&S.log[S.log.length-1].prev?'<button data-do="undo">Undo last entry</button>':''}`;
 let later=false;const full=draw;
-draw=()=>{if(document.activeElement&&document.activeElement.matches('#view input[data-k]')){later=true;return}later=false;full()};
+draw=()=>{if(document.activeElement&&document.activeElement.matches('#view input[data-k],#view input[data-rt]')){later=true;return}later=false;full()};
 document.addEventListener('focusout',()=>setTimeout(()=>{if(later)draw()},100));
 document.addEventListener('click',e=>{if(e.target.matches('input,select,textarea,label'))return;if(document.activeElement)document.activeElement.blur();
 const d=e.target.dataset;
@@ -203,5 +204,10 @@ const bad=h.c!='GBP'&&!S.fx[h.c]?'Enter the exchange rates on Home first.':!(+$(
 if(bad){e.stopPropagation();toast(bad)}else setTimeout(()=>toast('Recorded'))}
 if(d.do=='undo')setTimeout(()=>toast('Last entry undone'));
 if(d.do=='imp'&&!confirm('Replace everything in the app with this backup?'))e.stopPropagation()},true);
+// repair rates typed the wrong way round: £ for one dollar or naira is always below 1
+for(const c of ['USD','NGN']){const bad=S.fx[c];if(bad>1){S.fx[c]=1/bad;S.snap=[];S.log.forEach(x=>{const h=S.h.find(h=>h.n==x.n);if(h&&h.c==c)x.g/=bad*bad});save()}}
+document.addEventListener('change',e=>{const c=e.target.dataset.rt;if(!c)return;const v=+e.target.value;
+if(v&&v<=1){toast('Enter how many you get for £1, for example naira in the thousands.');e.target.value='';return}
+S.fx[c]=v?1/v:0;S.snap=S.snap.filter(x=>x[0]!=today());save()},true);
 S.tab='Overview';draw();
 </script></body></html>

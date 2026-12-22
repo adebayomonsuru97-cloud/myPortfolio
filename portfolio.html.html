@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Portfolio</title>
+<meta name="description" content="Personal investment tracker — buy, hold, build.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Portfolio">
+<meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0b0f" media="(prefers-color-scheme: dark)">
+<style>
+:root {
+  --bg: #f0f2f5;
+  --card: #ffffff;
+  --ink: #0f1219;
+  --mute: #5c6370;
+  --line: #e2e5eb;
+  --accent: #3b4fd8;
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --on-accent: #fff;
+  --up: #0d8a4e;
+  --dn: #c0352b;
+  --warn: #b8860b;
+  --shadow: 0 1px 2px #10182808, 0 4px 14px -6px #10182812;
+  --radius: 18px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a0b0f;
+    --card: #15171d;
+    --ink: #f2f3f7;
+    --mute: #9198a6;
+    --line: #2a2d36;
+    --accent: #8d9bff;
+    --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
+    --up: #3dd68c;
+    --dn: #ff7b72;
+    --warn: #e0b84a;
+    --shadow: 0 1px 2px #0005, 0 6px 18px -8px #0009;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font: 15px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100dvh;
+  padding-bottom: calc(88px + var(--safe-b));
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+button, input, select, textarea {
+  font: inherit; color: inherit; background: var(--card);
+  border: 1px solid var(--line); border-radius: 11px;
+  padding: 9px 12px; min-height: 40px; min-width: 0;
+}
+button { cursor: pointer; font-weight: 600; transition: transform .1s, background .15s; }
+button:active { transform: scale(.98); }
+button.go {
+  background: var(--accent);
+  color: var(--on-accent, #fff); border-color: transparent;
+  box-shadow: none;
+}
+button.ghost { background: none; border: 0; color: var(--accent); box-shadow: none; min-height: 32px; padding: 4px 8px; }
+input[type=checkbox] { width: 20px; height: 20px; min-height: 0; accent-color: var(--accent); }
+label { display: grid; gap: 4px; font-size: .78rem; color: var(--mute); }
+small { color: var(--mute); }
+.up { color: var(--up); } .dn { color: var(--dn); }
+.main { max-width: 480px; margin: 0 auto; padding: 16px 16px 24px; }
+.brand { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.brand b { font-size: 1.35rem; font-weight: 800; letter-spacing: -.03em; display: block; }
+.brand small { display: block; font-size: .78rem; color: var(--mute); margin-top: 1px; }
+.total { font-size: 2.9rem; font-weight: 800; letter-spacing: -.045em; line-height: 1.05; margin: 2px 0 4px; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 4px 16px; margin-bottom: 12px;
+}
+.card.pad { padding: 16px; }
+.tile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+.tile {
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+  padding: 14px; box-shadow: var(--shadow);
+}
+.tile small { display: block; font-size: .75rem; }
+.tile b { display: block; font-size: 1.22rem; font-weight: 800; margin: 3px 0 2px; letter-spacing: -.02em; }
+.li { display: flex; gap: 12px; align-items: center; padding: 13px 0; }
+.li + .li { border-top: 1px solid var(--line); }
+.li > div { flex: 1; min-width: 0; }
+.li b { font-weight: 700; }
+.li small { display: block; }
+.dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.bar { height: 7px; background: var(--line); border-radius: 99px; position: relative; margin-top: 6px; overflow: hidden; }
+.bar i { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 99px; }
+.head { display: flex; justify-content: space-between; align-items: center; margin: 26px 4px 10px; }
+.head h2 { font-size: .95rem; font-weight: 800; margin: 0; letter-spacing: -.01em; }
+.split { display: flex; height: 8px; border-radius: 99px; overflow: hidden; background: var(--line); margin: 14px 0 10px; gap: 2px; }
+.rg { display: flex; gap: 4px; margin-top: 8px; }
+.rg button { flex: 1; background: none; border: 0; border-radius: 99px; color: var(--mute); min-height: 32px; font-size: .8rem; font-weight: 600; }
+.rg button.on { background: var(--ink); color: var(--bg); }
+svg.chart { width: 100%; height: 130px; display: block; margin: 6px 0 2px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.form-grid.full { grid-template-columns: 1fr; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 10px; box-shadow: var(--shadow); }
+details > summary {
+  list-style: none; cursor: pointer; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 700;
+}
+details > summary::-webkit-details-marker { display: none; }
+details[open] > summary { border-bottom: 1px solid var(--line); }
+details .body { padding: 12px 16px 16px; }
+.toast {
+  position: fixed; left: 16px; right: 16px; bottom: calc(100px + var(--safe-b));
+  background: var(--ink); color: var(--bg); padding: 12px 16px; border-radius: 14px;
+  text-align: center; z-index: 30; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .25s;
+}
+.toast.show { opacity: 1; }
+nav {
+  position: fixed; left: 12px; right: 12px; bottom: calc(10px + var(--safe-b));
+  max-width: 456px; margin: 0 auto; background: var(--card); border: 1px solid var(--line);
+  border-radius: 20px; box-shadow: 0 8px 24px -10px #10182840;
+  display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px; z-index: 10;
+}
+nav button {
+  background: none; border: 0; box-shadow: none; color: var(--mute);
+  font-size: .7rem; padding: 6px 2px; line-height: 1.15; border-radius: 14px; font-weight: 600;
+}
+nav button.on { color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+nav svg { width: 22px; height: 22px; display: block; margin: 0 auto 2px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.empty { text-align: center; padding: 28px 16px; color: var(--mute); }
+.search { width: 100%; margin-bottom: 12px; border-radius: 14px; }
+.menu { width: 100%; text-align: left; padding: 16px 18px; border-radius: 16px; margin-bottom: 8px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.menu::after { content: '›'; float: right; color: var(--mute); }
+.badge { font-size: .7rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
+.quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 4px; }
+.quick button { border-radius: 12px; font-size: .8rem; min-height: 40px; font-weight: 600; box-shadow: none; }
+.quick button.go { background: var(--accent); color: #fff; }
+.delta { font-size: .95rem; font-weight: 700; }
+</style>
+</head>
+<body>
+<main class="main">
+  <div id="view"></div>
+</main>
+<nav id="nav"></nav>
+<div id="toast" class="toast" role="status"></div>
+
+<script>
+const KEY = 'portfolio-v3';
+const MARKETS = ['ISA', 'NGX', 'Crypto', 'SIPP', 'Cash', 'Property'];
+const PAL = ['#4f63e6', '#e2a33b', '#22b3a6', '#d9608f', '#8d96a8', '#8b6fd6'];
+const RANGE = { '1W': 7, '1M': 31, '6M': 183, '1Y': 366, 'ALL': 1e6 };
+
+const seed = () => ({
+  version: 3,
+  tab: 'Home',
+  ccy: 'GBP',
+  range: 'ALL',
+  fx: { USD: 1.27, NGN: 2100 },
+  amt: 500,
+  split: { ISA: 60, NGX: 30, Crypto: 10 },
+  yrs: 10,
+  ret: 7,
+  jaiz: 1000000,
+  holdings: [
+    ...mk('ISA', 'USD', [['NVDA',18],['META',14],['LLY',14],['AVGO',13],['AMZN',12],['MSFT',12],['PLTR',9],['NBIS',5],['NU',3]]),
+    ...mk('NGX', 'NGN', [['JAIZBANK',0],['MTNN',0],['DANGCEM',0],['ARADEL',0],['GTCO',0],['UCAP',0],['FIDSON',0],['CWG',0],['ZENITHBANK',0],['OKOMUOIL',0]]),
+    ...mk('Crypto', 'USD', [['SOL',34],['LINK',21],['ETH',18],['TAO',15],['ONDO',12]]),
+    ...mk('Cash', 'NGN', [['Cowrywise money market',0]])
+  ],
+  watch: [
+    ['SOFI','USD',15,14.2], ['HIMS','USD',28,31], ['JAIZBANK','NGN',12.76,11.9],
+    ['FIDSON','NGN',115,0], ['Julius Berger','NGN',0,0], ['NEM Insurance','NGN',0,0]
+  ],
+  log: [
+    { type: 'Buy', name: 'NVDA', date: '2025-11-12', gbp: 420, prev: null },
+    { type: 'Dividend', name: 'MSFT', date: '2025-12-05', gbp: 18.4, prev: null },
+    { type: 'Buy', name: 'SOL', date: '2025-12-01', gbp: 180, prev: null }
+  ],
+  snap: [
+    ['2025-09-15', 12400], ['2025-10-10', 13120], ['2025-11-05', 12880],
+    ['2025-11-20', 14210], ['2025-12-05', 15100], ['2025-12-18', 15840],
+    ['2025-12-22', 16220]
+  ],
+  rules: [
+    ['No selling, ever', true],
+    ['No food or agro holdings', true],
+    ['Fund the ISA first', false],
+    ['Emergency fund in place', true],
+    ['Salary raise gets reinvested', false],
+    ['Annual portfolio review done', false],
+    ['W8BEN still valid', true]
+  ]
+});
+
+function mk(market, ccy, list) {
+  return list.map(([n, t]) => {
+    const units = n === 'NVDA' ? 12 : n === 'META' ? 8 : n === 'SOL' ? 4.2 : n === 'MSFT' ? 6 : n === 'JAIZBANK' ? 42000 : n === 'LINK' ? 28 : n === 'LLY' ? 5 : (Math.random() > 0.45 ? Math.floor(Math.random()*18)+1 : 0);
+    const avg = n === 'NVDA' ? 118 : n === 'META' ? 510 : n === 'SOL' ? 145 : n === 'MSFT' ? 410 : n === 'JAIZBANK' ? 2.1 : n === 'LINK' ? 12.5 : n === 'LLY' ? 720 : (Math.random()*180+30);
+    const price = n === 'NVDA' ? 142 : n === 'META' ? 580 : n === 'SOL' ? 188 : n === 'MSFT' ? 445 : n === 'JAIZBANK' ? 2.85 : n === 'LINK' ? 22.8 : n === 'LLY' ? 910 : (avg * (0.9 + Math.random()*0.35));
+    return {
+      id: uid(), market, name: n, ccy, target: t || 0,
+      units, avg, price, gp: 0,
+      updated: Date.now() - Math.floor(Math.random()*18)*864e5
+    };
+  });
+}
+
+function uid() { return Math.random().toString(36).slice(2, 10); }
+
+let S = seed();
+try {
+  const raw = JSON.parse(localStorage.getItem(KEY) || '{}');
+  if (raw.version === 3) S = Object.assign(S, raw);
+} catch (_) {}
+
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} };
+
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const today = () => new Date().toLocaleDateString('en-CA');
+const money = v => {
+  if (S.ccy === 'NGN' && S.fx.NGN) return '₦' + Math.round(v * S.fx.NGN).toLocaleString('en-GB');
+  return (v < -.5 ? '-' : '') + '£' + Math.abs(v).toLocaleString('en-GB', { maximumFractionDigits: 0 });
+};
+const fxRate = c => c === 'GBP' ? 1 : (S.fx[c] || 0);
+const val = h => h.units * (h.price || h.avg) / (fxRate(h.ccy) || 1);
+const cost = h => h.gp ? h.units * h.gp : h.units * h.avg / (fxRate(h.ccy) || 1);
+const sum = (arr, fn) => arr.reduce((s, x) => s + fn(x), 0);
+const pct = (a, b) => b ? ((a / b) - 1) * 100 : 0;
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+function autoSnap() {
+  const v = sum(S.holdings, val);
+  if (!v) return;
+  const d = today();
+  S.snap = S.snap.filter(x => x[0] !== d);
+  S.snap.push([d, v]);
+  S.snap.sort((a, b) => a[0] < b[0] ? -1 : 1);
+}
+
+function chart() {
+  const days = RANGE[S.range] || 1e6;
+  const pts = S.snap.filter(x => Date.now() - new Date(x[0]) <= days * 864e5);
+  if (pts.length < 2) {
+    return `<p style="color:var(--mute);font-size:.85rem;margin:10px 0 6px">Chart builds automatically as you open the app on different days. Save a snapshot anytime from More.</p>
+    <div class="rg">${Object.keys(RANGE).map(k => `<button data-range="${k}" class="${k === S.range ? 'on' : ''}">${k}</button>`).join('')}</div>`;
+  }
+  const vals = pts.map(x => x[1]);
+  const lo = Math.min(...vals), hi = Math.max(...vals), d = hi - lo || 1;
+  const points = vals.map((y, i) => `${(i / (vals.length - 1) * 100).toFixed(2)},${(48 - (y - lo) / d * 42).toFixed(2)}`).join(' ');
+  const first = vals[0], last = vals[vals.length - 1];
+  const chg = last - first;
+  const chgPct = first ? (chg / first * 100) : 0;
+  return `
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px">
+    <small>Value over time</small>
+    <span class="delta ${chg < 0 ? 'dn' : 'up'}">${chg < 0 ? '' : '+'}${money(chg)} (${chg < 0 ? '' : '+'}${chgPct.toFixed(1)}%)</span>
+  </div>
+  <svg class="chart" viewBox="0 0 100 50" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="var(--accent)" stop-opacity=".22"/>
+        <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <polygon fill="url(#g)" points="0,50 ${points} 100,50"/>
+    <polyline fill="none" stroke="var(--accent)" stroke-width="2.6" vector-effect="non-scaling-stroke" points="${points}"/>
+  </svg>
+  <div class="rg">${Object.keys(RANGE).map(k => `<button data-range="${k}" class="${k === S.range ? 'on' : ''}">${k}</button>`).join('')}</div>`;
+}
+
+function ratesForm() {
+  return `<div class="form-grid">
+    <label>Dollars for £1<input type="number" inputmode="decimal" step="any" data-fx="USD" value="${S.fx.USD || ''}"></label>
+    <label>Naira for £1<input type="number" inputmode="decimal" step="any" data-fx="NGN" value="${S.fx.NGN || ''}"></label>
+  </div>
+  <p style="font-size:.8rem;color:var(--mute);margin-top:8px">Enter how many foreign units equal £1 (e.g. 1.27 for USD, 2100 for NGN).</p>`;
+}
+
+function needsAttention() {
+  const items = [];
+  const T = sum(S.holdings, val);
+  const own = S.holdings.filter(h => h.units > 0);
+  if (!S.fx.USD || !S.fx.NGN) items.push('Enter both exchange rates so totals are correct.');
+  if (!own.length) items.push('Add units and average cost under Assets.');
+  const stale = own.filter(h => h.market !== 'Cash' && Date.now() - (h.updated || 0) > 30 * 864e5).length;
+  if (stale) items.push(`${stale} holding${stale > 1 ? 's need' : ' needs'} a fresh price (30+ days).`);
+  for (const h of own) {
+    if (h.market !== 'Cash' && T && val(h) / T > .25)
+      items.push(`${esc(h.name)} is ${Math.round(val(h) / T * 100)}% of the portfolio — pause adding.`);
+  }
+  for (const w of S.watch) if (w[2] && w[3] && w[3] <= w[2]) items.push(`${esc(w[0])} is in your buy zone.`);
+  const open = S.rules.filter(r => !r[1]).length;
+  if (open) items.push(`${open} discipline check${open > 1 ? 's' : ''} still open.`);
+  return items;
+}
+
+function viewHome() {
+  const T = sum(S.holdings, val);
+  const C = sum(S.holdings, cost);
+  const g = T - C;
+  const sign = g < 0 ? '' : '+';
+  const needRates = !S.fx.USD || !S.fx.NGN;
+  const dv = sum(S.log.filter(x => x.type === 'Dividend' && Date.now() - new Date(x.date) <= 366 * 864e5), x => x.gbp);
+  const monthBuys = sum(S.log.filter(x => x.type === 'Buy' && x.date.slice(0, 7) === today().slice(0, 7)), x => x.gbp);
+  const markets = MARKETS.map((m, i) => {
+    const list = S.holdings.filter(h => h.market === m);
+    return { m, i, v: sum(list, val), c: sum(list, cost) };
+  }).filter(x => x.v > 0 || x.c > 0);
+  const top = S.holdings.filter(h => val(h) > 0).sort((a, b) => val(b) - val(a)).slice(0, 5);
+  const notes = needsAttention();
+  const j = S.holdings.find(h => h.name === 'JAIZBANK');
+  const buyZone = S.watch.filter(w => w[2] && w[3] && w[3] <= w[2]);
+
+  return `
+  <div class="brand">
+    <div>
+      <b>Portfolio</b>
+      <small>${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</small>
+    </div>
+    <button data-ccy class="ghost">${S.ccy === 'NGN' ? '₦ NGN' : '£ GBP'}</button>
+  </div>
+
+  ${needRates ? `<div class="card pad"><h2 style="margin:0 0 10px;font-size:1rem">Start here — exchange rates</h2>${ratesForm()}</div>` : ''}
+
+  <div style="margin:4px 0 2px">
+    <small>Total value</small>
+    <div class="total">${money(T)}</div>
+    <div class="${g < 0 ? 'dn' : 'up'}"><b>${sign}${money(g)} (${C ? sign + pct(T, C).toFixed(2) : '0.00'}%)</b> <small style="font-weight:500">all time</small></div>
+  </div>
+
+  ${chart()}
+
+  <div class="quick">
+    <button class="go" data-tab="Activity">Add entry</button>
+    <button data-tab="Assets">Update prices</button>
+    <button data-tab="Plan">Plan month</button>
+  </div>
+
+  <div class="tile-grid">
+    <div class="tile"><small>Invested</small><b>${money(C)}</b><small>at cost</small></div>
+    <div class="tile"><small>This month</small><b>${money(monthBuys)}</b><small>${S.amt ? 'of ' + money(S.amt) + ' planned' : 'recorded buys'}</small></div>
+    <div class="tile"><small>Dividends 12m</small><b>${money(dv)}</b><small>received</small></div>
+    <div class="tile"><small>Yield</small><b class="up">${T ? (dv / T * 100).toFixed(2) : '0.00'}%</b><small>on current value</small></div>
+  </div>
+
+  ${notes.length ? `
+  <div class="head"><h2>Needs attention</h2></div>
+  <div class="card">${notes.slice(0, 4).map(n => `<div class="li"><span class="dot" style="background:var(--warn)"></span><div>${n}</div></div>`).join('')}</div>` : ''}
+
+  ${buyZone.length ? `
+  <div class="head"><h2>Buy zone</h2><button class="ghost" data-tab="Watch">Watchlist ›</button></div>
+  <div class="card">${buyZone.map(w => `<div class="li"><div><b>${esc(w[0])}</b><small>Target ${w[2]} · Now ${w[3]}</small></div><span class="badge">In zone</span></div>`).join('')}</div>` : ''}
+
+  <div class="head"><h2>Markets</h2><button class="ghost" data-tab="Plan">Plan ›</button></div>
+  <div class="split">${markets.map(m => `<i style="width:${T ? m.v / T * 100 : 0}%;background:${PAL[m.i]}"></i>`).join('')}</div>
+  <div class="card">${markets.map(m => `
+    <div class="li">
+      <span class="dot" style="background:${PAL[m.i]}"></span>
+      <div><b>${m.m}</b><small>${T ? (m.v / T * 100).toFixed(0) : 0}% of total</small></div>
+      <b style="text-align:right">${money(m.v)}<small class="${m.v < m.c ? 'dn' : 'up'}">${m.c ? (m.v < m.c ? '' : '+') + pct(m.v, m.c).toFixed(1) + '%' : ''}</small></b>
+    </div>`).join('') || '<div class="li"><div>Add units under Assets to see markets.</div></div>'}</div>
+
+  <div class="head"><h2>Top holdings</h2><button class="ghost" data-tab="Assets">See all ›</button></div>
+  <div class="card">${top.map(h => `
+    <div class="li">
+      <div><b>${esc(h.name)}</b><small>${h.market} · ${(h.units || 0).toLocaleString()} units</small></div>
+      <b style="text-align:right">${money(val(h))}<small class="${val(h) < cost(h) ? 'dn' : 'up'}">${cost(h) ? (val(h) < cost(h) ? '' : '+') + pct(val(h), cost(h)).toFixed(1) + '%' : ''}</small></b>
+    </div>`).join('') || '<div class="li"><div>Nothing with units yet.</div></div>'}</div>
+
+  ${j ? `
+  <div class="head"><h2>Jaiz share goal</h2></div>
+  <div class="card"><div class="li">
+    <div><b>${j.units.toLocaleString('en-GB')}</b> of ${S.jaiz.toLocaleString('en-GB')}
+      <div class="bar"><i style="width:${Math.min(j.units / S.jaiz * 100, 100)}%"></i></div>
+    </div>
+    <b>${(j.units / S.jaiz * 100).toFixed(0)}%</b>
+  </div></div>` : ''}
+
+  <div class="head"><h2>Search</h2></div>
+  <input class="search" id="q" type="search" placeholder="Find a holding…" aria-label="Search holdings">
+  <div id="found"></div>`;
+}
+
+function viewAssets() {
+  const q = (document.getElementById('q')?.value || '').trim().toLowerCase();
+  let html = `<div class="brand"><div><b>Assets</b><small>Units, prices & targets</small></div></div>
+  <input class="search" id="q" type="search" placeholder="Filter holdings…" value="${esc(q)}">`;
+
+  for (const market of MARKETS) {
+    let list = S.holdings.map((h, i) => ({ h, i })).filter(x => x.h.market === market);
+    if (q) list = list.filter(x => x.h.name.toLowerCase().includes(q));
+    if (!list.length) continue;
+    const T = sum(list.map(x => x.h), val);
+    html += `<div class="head"><h2>${market}</h2><small>${money(T)}</small></div>`;
+    for (const { h, i } of list) {
+      const v = val(h), c = cost(h), g = v - c;
+      const w = T ? v / T * 100 : 0;
+      html += `<details>
+        <summary>
+          <span style="flex:1;min-width:0"><b>${esc(h.name)}</b><br><small>${h.target ? w.toFixed(0) + '% of ' + h.target + '% target' : (h.units || 0).toLocaleString() + ' units · ' + h.ccy}</small></span>
+          <span style="text-align:right">${money(v)}<br><small class="${g < 0 ? 'dn' : 'up'}">${g < 0 ? '' : '+'}${money(g)}</small></span>
+        </summary>
+        <div class="body form-grid">
+          <label>Units<input type="number" inputmode="decimal" step="any" data-k="holdings.${i}.units" value="${h.units || ''}"></label>
+          <label>Avg cost (${h.ccy})<input type="number" inputmode="decimal" step="any" data-k="holdings.${i}.avg" value="${h.avg || ''}"></label>
+          <label>Price now (${h.ccy})<input type="number" inputmode="decimal" step="any" data-k="holdings.${i}.price" value="${h.price || ''}"></label>
+          ${h.ccy !== 'GBP' ? `<label>Avg cost in £ (opt)<input type="number" inputmode="decimal" step="any" data-k="holdings.${i}.gp" value="${h.gp || ''}"></label>` : ''}
+          ${(h.market === 'ISA' || h.market === 'Crypto') ? `<label>Target %<input type="number" inputmode="decimal" step="any" data-k="holdings.${i}.target" value="${h.target || ''}"></label>` : ''}
+        </div>
+      </details>`;
+    }
+  }
+
+  html += `<div class="head"><h2>Manage</h2></div>
+  <div class="card pad">
+    <div class="form-grid">
+      <label>Name<input id="new-name" placeholder="e.g. Apple"></label>
+      <label>Market<select id="new-market">${MARKETS.map(m => `<option>${m}</option>`).join('')}</select></label>
+      <label>Currency<select id="new-ccy"><option>GBP</option><option>USD</option><option>NGN</option></select></label>
+      <button class="go" data-do="add-holding">Add holding</button>
+    </div>
+    <div style="margin-top:14px">
+      <label>Remove empty holding
+        <select id="rm-holding">${S.holdings.map((h, i) => h.units ? '' : `<option value="${i}">${esc(h.name)}</option>`).join('')}</select>
+      </label>
+      <button data-do="rm-holding" style="margin-top:8px;width:100%">Remove</button>
+    </div>
+  </div>`;
+  return html;
+}
+
+function viewActivity() {
+  return `
+  <div class="brand"><div><b>Activity</b><small>Buys & dividends</small></div></div>
+  <div class="card pad">
+    <div class="form-grid full">
+      <label>Holding
+        <select id="log-h">${S.holdings.map((h, i) => `<option value="${i}">${esc(h.name)} (${h.ccy})</option>`).join('')}</select>
+      </label>
+      <label>Type<select id="log-type"><option>Buy</option><option>Dividend</option></select></label>
+      <label>Date<input type="date" id="log-date" value="${today()}"></label>
+      <label>Units (buys only)<input type="number" inputmode="decimal" step="any" id="log-units"></label>
+      <label>Price each, or dividend total<input type="number" inputmode="decimal" step="any" id="log-price"></label>
+      <button class="go" data-do="log">Record</button>
+    </div>
+  </div>
+  <div class="head"><h2>History</h2>${S.log.length && S.log[S.log.length - 1].prev ? `<button class="ghost" data-do="undo">Undo last</button>` : ''}</div>
+  <div class="card">${S.log.slice().reverse().map(x => `
+    <div class="li"><div><b>${x.date}</b> · ${x.type} ${esc(x.name)}</div><b>${money(x.gbp)}</b></div>
+  `).join('') || '<div class="empty">Nothing recorded yet.</div>'}</div>`;
+}
+
+function viewPlan() {
+  const amt = S.amt || 0;
+  const totSplit = sum(Object.values(S.split), x => +x);
+  let html = `
+  <div class="brand"><div><b>Plan</b><small>This month’s money</small></div></div>
+  <div class="card pad">
+    <div class="form-grid">
+      <label>Amount £<input type="number" inputmode="decimal" step="any" data-k="amt" value="${S.amt || ''}"></label>
+      ${Object.keys(S.split).map(k => `<label>${k} %<input type="number" inputmode="decimal" step="any" data-k="split.${k}" value="${S.split[k] || ''}"></label>`).join('')}
+    </div>
+    ${totSplit !== 100 ? `<p class="dn" style="margin-top:10px">Split adds to ${totSplit}%, not 100%.</p>` : ''}
+  </div>`;
+
+  for (const m of ['ISA', 'Crypto']) {
+    const list = S.holdings.filter(h => h.market === m && h.target);
+    const pot = amt * (S.split[m] || 0) / 100;
+    const T = sum(list, val) + pot;
+    const gaps = list.map(h => Math.max(0, T * h.target / 100 - val(h)));
+    const G = sum(gaps, x => x) || 1;
+    html += `<div class="head"><h2>${m}: ${money(pot)}</h2></div>
+    <div class="card">${list.map((h, i) => `
+      <div class="li"><div>${esc(h.name)}</div><b>£${(pot * gaps[i] / G).toFixed(2)}</b></div>
+    `).join('') || '<div class="li"><div>No targets set.</div></div>'}</div>`;
+  }
+  const n = amt * (S.split.NGX || 0) / 100;
+  html += `<div class="head"><h2>NGX: ${money(n)}${S.fx.NGN ? ' (₦' + Math.round(n * S.fx.NGN).toLocaleString() + ')' : ''}</h2></div>
+  <div class="card"><div class="li"><div>Concentrate into the best entry. Check the Watchlist.</div></div></div>`;
+  return html;
+}
+
+function viewMore() {
+  return `
+  <div class="brand"><div><b>More</b></div></div>
+  <button class="menu" data-tab="Watch">Watchlist</button>
+  <button class="menu" data-tab="Future">Future projection</button>
+  <button class="menu" data-tab="Rules">Rules & discipline</button>
+  <button class="menu" data-tab="Rates">Exchange rates & insights</button>
+  <button class="menu" data-tab="Backup">Backup & restore</button>
+  <button class="menu" data-do="snap-now">Save today’s snapshot</button>`;
+}
+
+function viewWatch() {
+  return `
+  <div class="brand"><div><b>Watchlist</b><small>Entry targets</small></div>
+  <button class="ghost" data-tab="More">‹ Back</button></div>
+  ${S.watch.map((w, i) => `
+    <div class="card" style="padding:14px 16px;margin-bottom:10px">
+      <div class="li" style="padding:0 0 10px">
+        <div><b>${esc(w[0])}</b><small>${w[1]}</small></div>
+        ${w[2] && w[3] && w[3] <= w[2] ? '<span class="badge">Buy zone</span>' : ''}
+      </div>
+      <div class="form-grid">
+        <label>Target<input type="number" inputmode="decimal" step="any" data-k="watch.${i}.2" value="${w[2] || ''}"></label>
+        <label>Price now<input type="number" inputmode="decimal" step="any" data-k="watch.${i}.3" value="${w[3] || ''}"></label>
+      </div>
+    </div>`).join('')}
+  <div class="card pad">
+    <div class="form-grid">
+      <label>Name<input id="w-name" placeholder="Ticker or name"></label>
+      <label>Currency<select id="w-ccy"><option>USD</option><option>NGN</option><option>GBP</option></select></label>
+      <button class="go" data-do="add-watch">Add to watchlist</button>
+    </div>
+  </div>`;
+}
+
+function viewFuture() {
+  const y = Math.min(40, Math.max(1, S.yrs || 10));
+  const r = S.ret ?? 7;
+  const m = S.amt || 0;
+  let v = sum(S.holdings, val), paid = v, rows = '';
+  for (let i = 1; i <= y * 12; i++) {
+    v = v * (1 + r / 1200) + m;
+    paid += m;
+    if (i % 12 === 0) rows += `<div class="li"><div>Year ${i / 12}</div><b>${money(v)} <small>from ${money(paid)}</small></b></div>`;
+  }
+  return `
+  <div class="brand"><div><b>Future</b><small>Simple projection</small></div>
+  <button class="ghost" data-tab="More">‹ Back</button></div>
+  <div class="card pad">
+    <div class="form-grid">
+      <label>Monthly £<input type="number" inputmode="decimal" step="any" data-k="amt" value="${S.amt || ''}"></label>
+      <label>Yearly return %<input type="number" inputmode="decimal" step="any" data-k="ret" value="${r}"></label>
+      <label>Years<input type="number" inputmode="numeric" data-k="yrs" value="${y}"></label>
+    </div>
+    <p style="font-size:.8rem;color:var(--mute);margin-top:10px">Assumption only. Ignores inflation, fees and currency moves.</p>
+  </div>
+  <div class="card">${rows || '<div class="empty">Set monthly amount and years.</div>'}</div>`;
+}
+
+function viewRules() {
+  return `
+  <div class="brand"><div><b>Rules</b><small>Discipline checklist</small></div>
+  <button class="ghost" data-tab="More">‹ Back</button></div>
+  <div class="card">${S.rules.map((r, i) => `
+    <div class="li"><label style="display:flex;align-items:center;gap:10px;color:var(--ink);font-size:1rem">
+      <input type="checkbox" data-rule="${i}" ${r[1] ? 'checked' : ''}> ${esc(r[0])}
+    </label></div>`).join('')}</div>
+  <div class="card pad">
+    <label>Add a rule<input id="new-rule" placeholder="Your own rule"></label>
+    <button data-do="add-rule" style="width:100%;margin-top:10px">Add rule</button>
+  </div>`;
+}
+
+function viewRates() {
+  const notes = needsAttention();
+  return `
+  <div class="brand"><div><b>Rates & insights</b></div>
+  <button class="ghost" data-tab="More">‹ Back</button></div>
+  <div class="card pad"><h2 style="margin:0 0 10px;font-size:1rem">Exchange rates</h2>${ratesForm()}</div>
+  <div class="head"><h2>Do next</h2></div>
+  <div class="card">${notes.map(n => `<div class="li"><div>${n}</div></div>`).join('') || '<div class="li"><div>Nothing needs action. Stick to the plan.</div></div>'}</div>`;
+}
+
+function viewBackup() {
+  return `
+  <div class="brand"><div><b>Backup</b></div>
+  <button class="ghost" data-tab="More">‹ Back</button></div>
+  <div class="card pad">
+    <p style="margin-bottom:14px;color:var(--mute);font-size:.9rem">Data lives only in this browser. Download a backup monthly.</p>
+    <button class="go" data-do="download" style="width:100%;margin-bottom:12px">Download backup</button>
+    <label>Restore from file<input type="file" id="restore-file" accept=".json"></label>
+  </div>`;
+}
+
+const VIEWS = {
+  Home: viewHome, Assets: viewAssets, Activity: viewActivity, Plan: viewPlan, More: viewMore,
+  Watch: viewWatch, Future: viewFuture, Rules: viewRules, Rates: viewRates, Backup: viewBackup
+};
+
+const TABS = [
+  ['Home', 'Home', 'M3 11l9-8 9 8v10h-6v-6H9v6H3z'],
+  ['Assets', 'Assets', 'M4 7h16v13H4zM9 7V4h6v3M4 12h16'],
+  ['Activity', 'Add', 'M12 5v14M5 12h14'],
+  ['Plan', 'Plan', 'M12 3a9 9 0 1 0 9 9h-9z'],
+  ['More', 'More', 'M5 12h.01M12 12h.01M19 12h.01']
+];
+
+function render() {
+  if (!VIEWS[S.tab]) S.tab = 'Home';
+  document.getElementById('view').innerHTML = VIEWS[S.tab]();
+  const on = TABS.some(t => t[0] === S.tab) ? S.tab : 'More';
+  document.getElementById('nav').innerHTML = TABS.map(t => `
+    <button data-tab="${t[0]}" class="${t[0] === on ? 'on' : ''}">
+      <svg viewBox="0 0 24 24"><path d="${t[2]}"/></svg>${t[1]}
+    </button>`).join('');
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-tab],[data-do],[data-ccy],[data-range]');
+  if (!t) return;
+  const d = t.dataset;
+
+  if (d.tab) {
+    S.tab = d.tab;
+    window.scrollTo(0, 0);
+  } else if (d.ccy) {
+    if (S.ccy === 'GBP' && !S.fx.NGN) { toast('Enter the naira rate first'); return; }
+    S.ccy = S.ccy === 'NGN' ? 'GBP' : 'NGN';
+  } else if (d.range) {
+    S.range = d.range;
+  } else if (d.do === 'add-holding') {
+    const name = document.getElementById('new-name')?.value.trim();
+    if (!name) return toast('Enter a name');
+    S.holdings.push({
+      id: uid(), market: document.getElementById('new-market').value,
+      name, ccy: document.getElementById('new-ccy').value,
+      target: 0, units: 0, avg: 0, price: 0, gp: 0, updated: 0
+    });
+    toast('Holding added');
+  } else if (d.do === 'rm-holding') {
+    const i = document.getElementById('rm-holding')?.value;
+    if (i === '' || i == null) return;
+    S.holdings.splice(+i, 1);
+    toast('Removed');
+  } else if (d.do === 'log') {
+    const hi = +document.getElementById('log-h').value;
+    const h = S.holdings[hi];
+    const type = document.getElementById('log-type').value;
+    const units = +document.getElementById('log-units').value;
+    const price = +document.getElementById('log-price').value;
+    const date = document.getElementById('log-date').value || today();
+    if (!price || price <= 0) return toast('Enter a price or dividend amount');
+    if (type === 'Buy' && (!units || units <= 0)) return toast('Enter units bought');
+    if (h.ccy !== 'GBP' && !S.fx[h.ccy]) return toast('Enter exchange rates first');
+    const rate = fxRate(h.ccy);
+    const gbp = (type === 'Buy' ? units * price : price) / rate;
+    const prev = type === 'Buy' ? [hi, h.units, h.avg, h.gp] : null;
+    if (type === 'Buy') {
+      const newUnits = h.units + units;
+      h.avg = newUnits ? (h.units * h.avg + units * price) / newUnits : price;
+      if (h.gp) h.gp = newUnits ? (h.units * h.gp + gbp) / newUnits : gbp;
+      h.units = newUnits;
+    }
+    S.log.push({ type, name: h.name, date, gbp, prev });
+    toast('Recorded');
+  } else if (d.do === 'undo') {
+    const x = S.log.pop();
+    if (x?.prev) {
+      const [i, u, a, gp] = x.prev;
+      const h = S.holdings[i];
+      if (h) { h.units = u; h.avg = a; h.gp = gp; }
+    }
+    toast('Undone');
+  } else if (d.do === 'add-watch') {
+    const name = document.getElementById('w-name')?.value.trim();
+    if (!name) return toast('Enter a name');
+    S.watch.push([name, document.getElementById('w-ccy').value, 0, 0]);
+    toast('Added to watchlist');
+  } else if (d.do === 'add-rule') {
+    const txt = document.getElementById('new-rule')?.value.trim();
+    if (!txt) return;
+    S.rules.push([txt, false]);
+    toast('Rule added');
+  } else if (d.do === 'download') {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' }));
+    a.download = `portfolio-backup-${today()}.json`;
+    a.click();
+    toast('Backup downloaded');
+    return;
+  } else if (d.do === 'snap-now') {
+    autoSnap();
+    toast('Snapshot saved');
+  } else return;
+
+  autoSnap();
+  save();
+  render();
+});
+
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.k) {
+    const path = t.dataset.k.split('.');
+    let obj = S;
+    for (let i = 0; i < path.length - 1; i++) obj = obj[path[i]];
+    const last = path[path.length - 1];
+    const num = +t.value;
+    obj[last] = isNaN(num) ? 0 : num;
+    if (path[0] === 'holdings' && path[2] === 'price') S.holdings[path[1]].updated = Date.now();
+    if (path[0] === 'yrs') S.yrs = Math.min(40, Math.max(1, Math.round(S.yrs) || 10));
+  } else if (t.dataset.fx) {
+    const v = +t.value;
+    if (v && v <= 0) { toast('Enter a positive number'); return; }
+    S.fx[t.dataset.fx] = v || 0;
+  } else if (t.dataset.rule != null) {
+    S.rules[t.dataset.rule][1] = t.checked;
+  } else if (t.id === 'restore-file' && t.files[0]) {
+    t.files[0].text().then(txt => {
+      try {
+        const data = JSON.parse(txt);
+        if (!data.holdings) throw 0;
+        S = Object.assign(seed(), data);
+        save();
+        render();
+        toast('Restored');
+      } catch {
+        toast('Not a valid backup file');
+      }
+    });
+    return;
+  } else return;
+  autoSnap();
+  save();
+  clearTimeout(render._t);
+  render._t = setTimeout(render, 120);
+});
+
+document.addEventListener('input', e => {
+  if (e.target.id !== 'q') return;
+  const q = e.target.value.trim().toLowerCase();
+  const box = document.getElementById('found');
+  if (!box) return;
+  if (!q) { box.innerHTML = ''; return; }
+  const hits = S.holdings.filter(h => h.name.toLowerCase().includes(q));
+  box.innerHTML = hits.length
+    ? `<div class="card">${hits.map(h => `<div class="li"><div><b>${esc(h.name)}</b><small>${h.market}</small></div><b>${money(val(h))}</b></div>`).join('')}</div>`
+    : `<div class="card"><div class="li"><div>No holding by that name.</div></div></div>`;
+});
+
+autoSnap();
+render();
+</script>
+</body>
+</html>

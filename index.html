@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfolio</title>
+<meta name="claude:search" content="A personal investment tracker. Log buys and dividends, update prices, compare allocation with targets, plan monthly money, watch entry prices and save value snapshots. Follows the phone light or dark setting.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Portfolio"><meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#eef1ec;--card:#fff;--ink:#14231f;--mute:#5c6b65;--line:#cfd8d2;--g:#0f6b52;--on:#fff;--b:#946a14;--r:#a83a32;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1c18;--card:#172823;--ink:#e8efe9;--mute:#9db0a8;--line:#2d443c;--g:#55c3a0;--on:#0f1c18;--b:#dcb45c;--r:#ee8b81;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1c18;--card:#172823;--ink:#e8efe9;--mute:#9db0a8;--line:#2d443c;--g:#55c3a0;--on:#0f1c18;--b:#dcb45c;--r:#ee8b81;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Arial,Helvetica,sans-serif}
+main{max-width:720px;margin:auto;padding:16px}
+h1{font-size:2.3rem;margin:0;font-weight:800;font-variant-numeric:tabular-nums}h2{font-size:1.05rem;margin:22px 0 8px}
+nav{display:flex;gap:6px;overflow-x:auto;margin:14px 0}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px;min-width:0}
+button{cursor:pointer;white-space:nowrap}button.on,.go{background:var(--g);color:var(--on);border-color:var(--g)}
+.row{background:var(--card);border-bottom:1px solid var(--line);padding:10px}
+.top{display:flex;justify-content:space-between;gap:8px}
+.in{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+label{font-size:.75rem;color:var(--mute);display:grid}small{color:var(--mute)}
+.bar{height:8px;background:var(--line);position:relative;margin-top:6px}.bar i{position:absolute;inset:0 auto 0 0;background:var(--g)}.bar b{position:absolute;top:-3px;width:3px;height:14px;background:var(--b)}
+.up{color:var(--g)}.dn{color:var(--r)}textarea{width:100%;height:90px}
+svg{width:100%;height:140px;background:var(--card)}
+nav{position:fixed;left:0;right:0;bottom:0;margin:0;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));justify-content:safe center;z-index:5}
+nav button{border:0}main{padding-bottom:90px}
+
+body{font-size:16px}main{max-width:480px;padding:16px 16px 100px}
+.hero{background:#0f4d3c;color:#fff;border-radius:20px;padding:22px}.hero small{color:#bfe0d4}.hero .up{color:#9ff0c9}.hero .dn{color:#ffc2bb}
+h2{font-size:1rem;margin:26px 0 10px}
+.row,details{background:var(--card);border:0;border-radius:14px;padding:14px;margin-bottom:8px}
+details>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:8px}details .row{padding:10px 0;margin:0}
+input,select,button{min-height:44px;border-radius:10px}input[type=checkbox]{min-height:0;width:20px;height:20px;vertical-align:middle;margin-right:8px}
+.in{grid-template-columns:1fr 1fr}.bar,.bar i{border-radius:4px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:0;overflow:visible}
+nav button{background:none;color:var(--mute);font-size:.75rem;padding:4px;line-height:1.2}nav button span{display:block;font-size:1.3rem}nav button.on{background:none;color:var(--g);font-weight:800}
+.menu{width:100%;text-align:left;margin-bottom:8px}
+
+
+.hero{display:none}.brand{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.brand b{font-size:1.35rem}.brand small{display:block;color:var(--g)}
+#q{width:100%;margin-bottom:12px;border:0;border-radius:14px}
+.big{background:var(--card);border-radius:22px;padding:20px}.big h1{font-size:2.2rem;margin:6px 0}
+.big svg{background:none;height:130px;margin-top:8px}
+.rg{display:flex;justify-content:space-between}.rg button{background:none;border:0;min-height:36px;padding:4px 8px;color:var(--mute)}.rg button.on{background:var(--line);color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.two>div{background:var(--card);border-radius:16px;padding:14px;min-width:0}.two b{display:block;font-size:1.25rem;margin-top:4px}
+
+html:root:root{--bg:#f4f5f7;--card:#fff;--ink:#15171c;--mute:#626875;--line:#dde0e6;--g:#2563eb;--on:#fff;--b:#946a14;--r:#c0352b;--plus:#117a43;color-scheme:light}
+@media(prefers-color-scheme:dark){html:root:root{--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--mute:#9a9aa1;--line:#38383d;--g:#6ea8ff;--on:#000;--b:#dcb45c;--r:#ff7b72;--plus:#4cd07d;color-scheme:dark}}
+.up{color:var(--plus)}
+*{font-family:Arial,Helvetica,sans-serif!important}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(88px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:12px;border-radius:12px;text-align:center;z-index:20}#toast:empty{display:none}
+</style></head><body><main>
+<div class="hero"><small>Total portfolio value</small><h1 id="tot"></h1><div id="sub"></div></div>
+<nav id="nav"></nav><div id="toast" role="status"></div><div id="view"></div></main>
+<script>
+const $=s=>document.querySelector(s),KEY='ledger-v1';
+const E=['ISA','NGX','Crypto','SIPP','Cash','Property'];
+const mk=(e,c,list)=>list.map(x=>{const[n,t]=x.split(':');return{e,n,c,t:+t||0,u:0,a:0,p:0}});
+const seed=()=>({tab:'Overview',fx:{GBP:1,USD:0,NGN:0},split:{ISA:60,NGX:30,Crypto:10},
+h:[...mk('ISA','USD',['NVDA:18','META:14','LLY:14','AVGO:13','AMZN:12','MSFT:12','PLTR:9','NBIS:5','NU:3']),
+...mk('NGX','NGN',['JAIZBANK','MTNN','DANGCEM','ARADEL','GTCO','UCAP','FIDSON','CWG','ZENITHBANK','OKOMUOIL']),
+...mk('Crypto','USD',['SOL:34','LINK:21','ETH:18','TAO:15','ONDO:12']),
+...mk('Cash','NGN',['Cowrywise money market'])],
+w:[['SOFI','USD',15,0],['HIMS','USD',28,0],['JAIZBANK','NGN',12.76,0],['FIDSON','NGN',115,0],['Julius Berger','NGN',0,0],['NEM Insurance','NGN',0,0],['Access Holdings','NGN',0,0],['Dangote Refinery IPO (check status)','NGN',0,0]],
+log:[],snap:[],jaiz:1000000,
+rules:['No selling, ever','No food or agro holdings','Fund the ISA first','Emergency fund in place','Salary raise gets reinvested','Annual portfolio review done','W8BEN still valid'].map(r=>[r,false])});
+let S=seed();try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const gbp=v=>'£'+v.toLocaleString('en-GB',{maximumFractionDigits:0});
+const val=(h,px)=>h.u*px*(S.fx[h.c]||0);
+const value=h=>val(h,h.p||h.a),cost=h=>val(h,h.a),sum=(l,f)=>l.reduce((s,x)=>s+f(x),0);
+const inp=(path,v,label,type='number')=>`<label>${label}<input type="${type}" inputmode="decimal" step="any" data-k="${path}" value="${v||''}"></label>`;
+const bar=(now,target)=>`<div class="bar"><i style="width:${Math.min(now,100)}%"></i>${target?`<b style="left:${target}%"></b>`:''}</div>`;
+const views={
+Overview(){const T=sum(S.h,value);
+let o='<h2>Exchange rates (enter these first)</h2><div class="row in">'+inp('fx.USD',S.fx.USD,'£ per $1')+inp('fx.NGN',S.fx.NGN,'£ per ₦1')+'</div><h2>Where the money sits</h2>';
+for(const e of E){const v=sum(S.h.filter(h=>h.e==e),value);o+=`<div class="row"><div class="top"><b>${e}</b><span>${gbp(v)} · ${T?(v/T*100).toFixed(1):0}%</span></div>${bar(T?v/T*100:0)}</div>`}
+const j=S.h.find(h=>h.n=='JAIZBANK');if(j)o+=`<h2>Jaiz share goal</h2><div class="row">${j.u.toLocaleString()} of ${S.jaiz.toLocaleString()}${bar(j.u/S.jaiz*100)}</div>`;
+o+='<h2>Value over time</h2>';const p=S.snap;
+if(p.length>1){const m=Math.max(...p.map(x=>x[1]))||1;o+=`<svg viewBox="0 0 100 50" preserveAspectRatio="none"><polyline fill="none" stroke="var(--g)" stroke-width="2" vector-effect="non-scaling-stroke" points="${p.map((x,i)=>i/(p.length-1)*100+','+(48-x[1]/m*45)).join(' ')}"/></svg>`}
+o+=p.slice(-6).map(x=>`<div class="row top"><span>${x[0]}</span><span>${gbp(x[1])}</span></div>`).join('');
+return o+'<p><button class="go" data-do="snap">Save today’s snapshot</button></p>'},
+Holdings(){return E.map(e=>{const l=S.h.filter(h=>h.e==e),T=sum(l,value);return`<h2>${e} · ${gbp(T)}</h2>`+l.map(h=>{const i=S.h.indexOf(h),v=value(h),g=v-cost(h),w=T?v/T*100:0;
+return`<div class="row"><div class="top"><b>${esc(h.n)}</b><span>${gbp(v)} <span class="${g<0?'dn':'up'}">${g<0?'':'+'}${gbp(g)}</span></span></div>${h.t?`<small>${w.toFixed(1)}% now, target ${h.t}%</small>${bar(w,h.t)}`:''}<div class="in">${inp(`h.${i}.u`,h.u,'Units')}${inp(`h.${i}.a`,h.a,'Avg cost '+h.c)}${inp(`h.${i}.p`,h.p,'Price now')}</div></div>`}).join('')}).join('')+
+`<h2>Add a holding</h2><div class="row in"><input id="nn" placeholder="Name"><select id="ne">${E.map(e=>`<option>${e}`).join('')}</select><select id="nc"><option>GBP<option>USD<option>NGN</select><button class="go" data-do="add">Add holding</button></div>`},
+Plan(){const amt=S.amt||0;let o='<h2>This month’s money</h2><div class="row in">'+inp('amt',S.amt,'Amount £')+Object.keys(S.split).map(k=>inp('split.'+k,S.split[k],k+' %')).join('')+'</div>';
+const tot=sum(Object.values(S.split),x=>+x);if(tot!=100)o+=`<p class="dn">Your split adds to ${tot}%, not 100%.</p>`;
+for(const e of ['ISA','Crypto']){const l=S.h.filter(h=>h.e==e&&h.t),pot=amt*S.split[e]/100,T=sum(l,value)+pot,gap=l.map(h=>Math.max(0,T*h.t/100-value(h))),G=sum(gap,x=>x)||1;
+o+=`<h2>${e}: ${gbp(pot)}, weighted to what is furthest below target</h2>`+l.map((h,i)=>`<div class="row top"><span>${h.n}</span><b>£${(pot*gap[i]/G).toFixed(2)}</b></div>`).join('')}
+const n=amt*S.split.NGX/100;return o+`<h2>NGX: ${gbp(n)}${S.fx.NGN?' (₦'+Math.round(n/S.fx.NGN).toLocaleString()+')':''}</h2><div class="row">Concentrate it into the one best entry. Check the Watch tab.</div>`},
+Log(){return`<h2>Record a buy or dividend</h2><div class="row in"><select id="lh">${S.h.map((h,i)=>`<option value="${i}">${esc(h.n)}`).join('')}</select><select id="lt"><option>Buy<option>Dividend</select><input id="ld" type="date" value="${new Date().toLocaleDateString('en-CA')}"><input id="lu" type="number" step="any" placeholder="Units (buys)"><input id="lp" type="number" step="any" placeholder="Price, or dividend total"><button class="go" data-do="log">Record</button></div>`+
+`<h2>Dividends received: ${gbp(sum(S.log.filter(x=>x.k=='Dividend'),x=>x.g))}</h2>`+S.log.slice().reverse().map(x=>`<div class="row top"><span>${x.d} ${x.k} ${esc(x.n)}</span><span>${gbp(x.g)}</span></div>`).join('')},
+Watch(){return'<h2>Entry targets</h2>'+S.w.map((w,i)=>`<div class="row"><div class="top"><b>${esc(w[0])}</b><b class="up">${w[2]&&w[3]&&w[3]<=w[2]?'In buy zone':''}</b></div><div class="in">${inp(`w.${i}.2`,w[2],'Target '+w[1])}${inp(`w.${i}.3`,w[3],'Price now')}</div></div>`).join('')},
+Rules(){return'<h2>Discipline check</h2>'+S.rules.map((r,i)=>`<div class="row"><input type="checkbox" data-r="${i}" ${r[1]?'checked':''}> ${r[0]}</div>`).join('')+'<h2>Backup</h2><textarea id="bk" aria-label="Backup text"></textarea><p><button data-do="exp">Show my backup</button> <button data-do="imp">Restore from text</button></p><small>Copy the backup into your notes monthly. Data lives only in this browser.</small>'}};
+function draw(){const T=sum(S.h,value),g=T-sum(S.h,cost);$('#tot').textContent=gbp(T);
+$('#sub').innerHTML=`<span class="${g<0?'dn':'up'}">${g<0?'':'+'}${gbp(g)}</span> against cost`;
+$('#nav').innerHTML=Object.keys(views).map(t=>`<button data-tab="${t}" class="${t==S.tab?'on':''}">${t}</button>`).join('');
+$('#view').innerHTML=views[S.tab]()}
+document.addEventListener('change',e=>{const d=e.target.dataset;
+if(d.k){const k=d.k.split('.'),last=k.pop();k.reduce((o,x)=>o[x],S)[last]=+e.target.value||0}else if(d.r)S.rules[d.r][1]=e.target.checked;else return;
+save();setTimeout(draw,150)});
+document.addEventListener('click',e=>{const d=e.target.dataset;
+if(d.tab)S.tab=d.tab;
+else if(d.do=='snap'){const day=new Date().toLocaleDateString('en-CA');S.snap=S.snap.filter(x=>x[0]!=day);S.snap.push([day,sum(S.h,value)])}
+else if(d.do=='add'){const n=$('#nn').value.trim();if(!n)return;S.h.push({e:$('#ne').value,n,c:$('#nc').value,t:0,u:0,a:0,p:0})}
+else if(d.do=='log'){const h=S.h[$('#lh').value],k=$('#lt').value,u=+$('#lu').value,p=+$('#lp').value;if(!(p>0)||(k=='Buy'&&!(u>0)))return;
+if(k=='Buy'){h.a=(h.u*h.a+u*p)/(h.u+u);h.u+=u}S.log.push({prev:[+$('#lh').value,k=='Buy'?h.u-u:h.u,k=='Buy'?(h.u*h.a-u*p)/((h.u-u)||1):h.a],d:$('#ld').value,k,n:h.n,g:(k=='Buy'?u*p:p)*(S.fx[h.c]||0)})}
+else if(d.do=='exp'){$('#bk').value=JSON.stringify(S);$('#bk').select();return}
+else if(d.do=='imp'){try{const x=JSON.parse($('#bk').value);if(!x.h)return;S=x}catch(err){$('#bk').value='That text is not a valid backup.';return}}
+else return;save();draw()});
+const COL=['#2563eb','#b8862b','#4f6fb0','#a83a32','#7b8f88','#7a4f8a'];
+const old={o:views.Overview,l:views.Log};
+function todo(){const t=[],T=sum(S.h,value),own=S.h.filter(h=>h.u>0);
+if(!S.fx.USD||!S.fx.NGN)t.push('Enter both exchange rates, or totals will be wrong.');
+if(!own.length)t.push('Add your units and average cost under Assets.');
+const stale=own.filter(h=>h.e!='Cash'&&Date.now()-(h.at||0)>2592e6).length;if(stale)t.push(stale+' holdings need a fresh price (none entered in 30 days).');
+for(const h of own){if(h.e!='Cash'&&T&&value(h)/T>.25)t.push(esc(h.n)+' is '+Math.round(value(h)/T*100)+'% of everything. Stop adding until it falls below 25%.')}
+for(const w of S.w)if(w[2]&&w[3]&&w[3]<=w[2])t.push(esc(w[0])+' is at or below your entry price.');
+if(S.rules.some(r=>!r[1]))t.push(S.rules.filter(r=>!r[1]).length+' discipline checks still open.');
+return'<h2>Do next</h2>'+(t.length?t.map(x=>`<div class="row">${x}</div>`).join(''):'<div class="row">Nothing needs action. Stick to the plan.</div>')}
+function donut(){const T=sum(S.h,value);if(!T)return'';let a=0;const parts=E.map((e,i)=>{const v=sum(S.h.filter(h=>h.e==e),value)/T*100,s=`${COL[i]} ${a}% ${a+=v}%`;return[e,v,s,i]});
+return`<h2>Mix</h2><div class="row" style="display:flex;gap:16px;align-items:center"><div style="width:130px;height:130px;border-radius:50%;flex:none;background:conic-gradient(${parts.map(p=>p[2])})"></div><div>${parts.filter(p=>p[1]).map(p=>`<div><span style="color:${COL[p[3]]}">●</span> ${p[0]} ${p[1].toFixed(0)}%</div>`).join('')}</div></div>`}
+function months(){const m={};for(const x of S.log)if(x.k=='Buy')m[x.d.slice(0,7)]=(m[x.d.slice(0,7)]||0)+x.g;const k=Object.keys(m).sort().slice(-6),top=Math.max(S.amt||0,...k.map(i=>m[i]));
+return k.length?'<h2>Invested each month</h2>'+k.map(i=>`<div class="row"><div class="top"><span>${i}</span><span>${gbp(m[i])}${S.amt?' of '+gbp(S.amt):''}</span></div>${bar(m[i]/top*100,S.amt?S.amt/top*100:0)}</div>`).join(''):''}
+views.Overview=()=>todo()+donut()+months()+old.o();
+views.Log=()=>old.l()+(S.log.length&&S.log[S.log.length-1].prev?'<p><button data-do="undo">Undo last entry</button></p>':'');
+views.Future=()=>{const y=S.yrs||10,r=S.ret??7,m=S.amt||0;let v=sum(S.h,value),paid=v,rows='';for(let i=1;i<=y*12;i++){v=v*(1+r/1200)+m;paid+=m;if(i%12==0)rows+=`<div class="row top"><span>Year ${i/12}</span><span>${gbp(v)} <small>from ${gbp(paid)} put in</small></span></div>`}
+return'<h2>Where this could go</h2><div class="row in">'+inp('amt',S.amt,'Monthly £')+inp('ret',r,'Yearly return %')+inp('yrs',y,'Years (max 40)')+'</div><p><small>An assumption, not a forecast. Ignores inflation, fees and currency falls. Try 0% and 4% as well.</small></p>'+rows};
+document.addEventListener('change',e=>{const k=(e.target.dataset.k||'').split('.');if(k[0]=='h'&&k[2]=='p'){S.h[k[1]].at=Date.now();save()}if(k[0]=='yrs'){S.yrs=Math.min(40,Math.max(1,Math.round(S.yrs)||10));save()}});
+document.addEventListener('click',e=>{if(e.target.dataset.do!='undo')return;const x=S.log.pop(),[i,u,a]=x.prev,h=S.h[i];h.u=u;h.a=u?a:0;save();draw()});
+draw();
+
+const prev={h:views.Holdings,w:views.Watch,r:views.Rules};
+views.Holdings=()=>prev.h()+'<h2>Remove an empty holding</h2><div class="row in"><select id="rm">'+S.h.map((h,i)=>h.u?'':`<option value="${i}">${esc(h.n)}`).join('')+'</select><button data-do="rm">Remove holding</button></div>';
+views.Watch=()=>prev.w()+'<h2>Watch something new</h2><div class="row in"><input id="wn" placeholder="Name"><select id="wc"><option>GBP<option>USD<option>NGN</select><button class="go" data-do="wadd">Add to watchlist</button></div>';
+views.Rules=()=>prev.r()+'<h2>Backup file</h2><div class="row"><button class="go" data-do="dl">Download backup</button><p><label>Restore from a backup file<input type="file" id="up" accept=".json"></label></p></div><h2>Add a rule</h2><div class="row in"><input id="rn" placeholder="Your rule"><button data-do="radd">Add rule</button></div>';
+document.addEventListener('click',e=>{const d=e.target.dataset.do;
+if(d=='rm'){const i=$('#rm').value;if(i==='')return;S.h.splice(+i,1);S.log.forEach(x=>delete x.prev)}
+else if(d=='wadd'){const n=$('#wn').value.trim();if(!n)return;S.w.push([n,$('#wc').value,0,0])}
+else if(d=='radd'){const n=$('#rn').value.trim();if(!n)return;S.rules.push([esc(n),false])}
+else if(d=='dl'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='ledger-backup-'+new Date().toLocaleDateString('en-CA')+'.json';a.click();return}
+else return;save();draw()});
+document.addEventListener('change',async e=>{if(e.target.id!='up'||!e.target.files[0])return;try{const x=JSON.parse(await e.target.files[0].text());if(!x.h)throw 0;S=x;save();draw()}catch(err){e.target.parentNode.append(' That file is not a ledger backup.')}});
+draw();
+
+const open=new Set();
+document.addEventListener('toggle',e=>{const id=e.target.id;if(id)e.target.open?open.add(id):open.delete(id)},true);
+const fold=(id,title,body,force)=>`<details id="${id}" ${open.has(id)||force?'open':''}><summary>${title}</summary>${body}</details>`;
+views.Holdings=()=>E.map(e=>{const l=S.h.map((h,i)=>[h,i]).filter(x=>x[0].e==e);if(!l.length)return'';const T=sum(l,x=>value(x[0]));
+return`<h2>${e} · ${gbp(T)}</h2>`+l.map(([h,i])=>{const v=value(h),g=v-cost(h),w=T?v/T*100:0;
+return fold('h'+i,`<span><b>${esc(h.n)}</b><br><small>${h.t?w.toFixed(0)+'% of '+h.t+'% target':(h.u||0).toLocaleString()+' units'}</small></span><span style="text-align:right">${gbp(v)}<br><small class="${g<0?'dn':'up'}">${g<0?'':'+'}${gbp(g)}</small></span>`,
+`<div class="in">${inp(`h.${i}.u`,h.u,'Units')}${inp(`h.${i}.a`,h.a,'Avg cost '+h.c)}${inp(`h.${i}.p`,h.p,'Price now '+h.c)}${h.e=='ISA'||h.e=='Crypto'?inp(`h.${i}.t`,h.t,'Target %'):''}</div>`)}).join('')}).join('')+
+fold('manage','Add or remove a holding',`<div class="in" style="margin-top:10px"><input id="nn" placeholder="Name"><select id="ne">${E.map(e=>`<option>${e}`).join('')}</select><select id="nc"><option>GBP<option>USD<option>NGN</select><button class="go" data-do="add">Add holding</button><select id="rm">${S.h.map((h,i)=>h.u?'':`<option value="${i}">${esc(h.n)}`).join('')}</select><button data-do="rm">Remove holding</button></div>`);
+views.Overview=()=>todo()+donut()+months()+'<h2>Details</h2>'+fold('more','Exchange rates, goals and history',old.o(),!S.fx.USD||!S.fx.NGN);
+views.More=()=>[['Watch','Watchlist'],['Future','Future projection'],['Rules','Rules and backup']].map(x=>`<button class="menu" data-tab="${x[0]}">${x[1]}</button>`).join('');
+const TABS=[['Overview','Home','⌂'],['Holdings','Assets','▤'],['Log','Add','＋'],['Plan','Plan','◔'],['More','More','⋯']];
+const paint=draw;
+draw=()=>{if(!views[S.tab])S.tab='Overview';paint();const on=TABS.some(t=>t[0]==S.tab)?S.tab:'More';
+$('#nav').innerHTML=TABS.map(t=>`<button data-tab="${t[0]}" class="${t[0]==on?'on':''}"><span data-tab="${t[0]}">${t[2]}</span>${t[1]}</button>`).join('')};
+draw();
+
+const money=v=>S.ccy=='NGN'&&S.fx.NGN?'₦'+Math.round(v/S.fx.NGN).toLocaleString('en-GB'):gbp(v);
+const today=()=>new Date().toLocaleDateString('en-CA');
+function autoSnap(){const v=sum(S.h,value);if(!v)return;const d=today();S.snap=S.snap.filter(x=>x[0]!=d);S.snap.push([d,v]);S.snap.sort((a,b)=>a[0]<b[0]?-1:1);save()}
+const RG={'1W':7,'1M':31,'6M':183,'1Y':366,ALL:1e5};
+function chart(){const r=S.range||'ALL',p=S.snap.filter(x=>Date.now()-new Date(x[0])<=RG[r]*864e5);
+let g='<p><small>Your chart builds up as you open the app on different days.</small></p>';
+if(p.length>1){const v=p.map(x=>x[1]),lo=Math.min(...v),d=Math.max(...v)-lo||1,pts=v.map((y,i)=>i/(v.length-1)*100+','+(46-(y-lo)/d*40)).join(' ');
+g=`<svg viewBox="0 0 100 50" preserveAspectRatio="none"><polygon fill="var(--g)" fill-opacity=".12" points="0,50 ${pts} 100,50"/><polyline fill="none" stroke="var(--g)" stroke-width="2.5" vector-effect="non-scaling-stroke" points="${pts}"/></svg>`}
+return g+'<div class="rg">'+Object.keys(RG).map(k=>`<button data-range="${k}" class="${k==r?'on':''}">${k}</button>`).join('')+'</div>'}
+views.Overview=()=>{const T=sum(S.h,value),C=sum(S.h,cost),g=T-C,dv=sum(S.log.filter(x=>x.k=='Dividend'&&Date.now()-new Date(x.d)<=366*864e5),x=>x.g);
+return`<div class="brand"><div><b>Portfolio</b><small>Buy. Hold. Build.</small></div><button data-ccy="1">${S.ccy=='NGN'?'₦ Naira':'£ Pounds'}</button></div>
+<input id="q" type="search" placeholder="Search your holdings" aria-label="Search your holdings"><div id="found"></div>
+<div class="big"><small>Total portfolio value</small><h1>${money(T)}</h1><span class="${g<0?'dn':'up'}">${g<0?'':'+'}${money(g)} (${C?(g/C*100).toFixed(2):'0.00'}%)</span>${chart()}</div>
+<div class="two"><div><small>Dividends, last 12 months</small><b>${money(dv)}</b></div><div><small>Dividend yield</small><b class="up">${T?(dv/T*100).toFixed(2):'0.00'}%</b></div></div>
+<h2>Your markets</h2><div class="two">${E.map(e=>{const l=S.h.filter(h=>h.e==e),v=sum(l,value),c=sum(l,cost);return`<div><small>${e}</small><b>${money(v)}</b><small class="${v<c?'dn':'up'}">${c?((v-c)/c*100).toFixed(1)+'%':'No money yet'}</small></div>`}).join('')}</div>
+${todo()}${donut()}${months()}<h2>Settings</h2>${fold('more','Exchange rates, goals and history',old.o(),!S.fx.USD||!S.fx.NGN)}`};
+document.addEventListener('click',e=>{const d=e.target.dataset;if(d.ccy){if(!S.fx.NGN){alert('Enter the naira rate first, at the bottom of Home.');return}S.ccy=S.ccy=='NGN'?'GBP':'NGN'}else if(d.range)S.range=d.range;else return;save();draw()});
+document.addEventListener('input',e=>{if(e.target.id!='q')return;const q=e.target.value.trim().toLowerCase();
+$('#found').innerHTML=q?S.h.filter(h=>h.n.toLowerCase().includes(q)).map(h=>`<div class="row top"><span><b>${esc(h.n)}</b> <small>${h.e}</small></span><span>${money(value(h))}</span></div>`).join('')||'<div class="row">No holding by that name.</div>':''});
+document.addEventListener('change',()=>{autoSnap();setTimeout(draw,200)});
+autoSnap();draw();
+
+const toast=m=>{$('#toast').textContent=m;clearTimeout(toast.t);toast.t=setTimeout(()=>$('#toast').textContent='',3000)};
+const rates=()=>'<div class="row in">'+inp('fx.USD',S.fx.USD,'£ for $1')+inp('fx.NGN',S.fx.NGN,'£ for ₦1')+'</div>';
+const home=views.Overview;
+views.Overview=()=>{const need=!S.fx.USD||!S.fx.NGN;const h=home().split('<h2>Settings</h2>')[0];
+const j=S.h.find(x=>x.n=='JAIZBANK');
+const goal=j?`<h2>Jaiz share goal</h2><div class="row">${j.u.toLocaleString()} of ${S.jaiz.toLocaleString()}${bar(j.u/S.jaiz*100)}</div>`:'';
+const r=need?'<h2>Start here: exchange rates</h2>'+rates():'';
+return h.replace('<div class="big">',r+'<div class="big">')+goal+(need?'':fold('fx','Exchange rates',rates()))};
+views.Log=()=>`<h2>Record a buy or dividend</h2><div class="row in"><label>Holding<select id="lh">${S.h.map((h,i)=>`<option value="${i}" ${i==S.pick?'selected':''}>${esc(h.n)} (${h.c})`).join('')}</select></label><label>Type<select id="lt"><option>Buy<option>Dividend</select></label><label>Date<input id="ld" type="date" value="${today()}"></label><label>Units bought<input id="lu" inputmode="decimal" type="number" step="any"></label><label>Price each, or dividend total<input id="lp" inputmode="decimal" type="number" step="any"></label><button class="go" data-do="log">Record</button></div>
+<h2>History</h2>${S.log.slice().reverse().map(x=>`<div class="row top"><span>${x.d} ${x.k} ${esc(x.n)}</span><span>${money(x.g)}</span></div>`).join('')||'<div class="row">Nothing recorded yet.</div>'}${S.log.length&&S.log[S.log.length-1].prev?'<button data-do="undo">Undo last entry</button>':''}`;
+let later=false;const full=draw;
+draw=()=>{if(document.activeElement&&document.activeElement.matches('#view input[data-k]')){later=true;return}later=false;full()};
+document.addEventListener('focusout',()=>setTimeout(()=>{if(later)draw()},100));
+document.addEventListener('click',e=>{if(e.target.matches('input,select,textarea,label'))return;if(document.activeElement)document.activeElement.blur();
+const d=e.target.dataset;
+if(d.tab)scrollTo(0,0);
+if(d.do=='log'){const h=S.h[$('#lh').value];S.pick=+$('#lh').value;
+const bad=h.c!='GBP'&&!S.fx[h.c]?'Enter the exchange rates on Home first.':!(+$('#lp').value>0)?'Enter a price or dividend amount.':$('#lt').value=='Buy'&&!(+$('#lu').value>0)?'Enter the units you bought.':'';
+if(bad){e.stopPropagation();toast(bad)}else setTimeout(()=>toast('Recorded'))}
+if(d.do=='undo')setTimeout(()=>toast('Last entry undone'));
+if(d.do=='imp'&&!confirm('Replace everything in the app with this backup?'))e.stopPropagation()},true);
+S.tab='Overview';draw();
+</script></body></html>

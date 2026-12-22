@@ -26,7 +26,6 @@
   --shadow: 0 1px 2px #10182808, 0 4px 14px -6px #10182812;
   --radius: 18px;
   --safe-b: env(safe-area-inset-bottom, 0px);
-  /* SF Pro first where available, optical system stack elsewhere */
   --font-sf: "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-sf-display: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   color-scheme: light;
@@ -113,10 +112,12 @@ small { color: var(--mute); font-size: .78rem; letter-spacing: .008em; }
 @media (min-width: 768px) {
   .main { max-width: 540px; padding-top: 28px; }
 }
-.brand { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.brand { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 8px; }
+.brand-actions { display: flex; align-items: center; gap: 2px; }
 .t-brand {
   font-family: var(--font-sf-display);
   font-size: clamp(1.5rem, 4.2vw, 1.75rem);
+  font-weight: 500;
   letter-spacing: -.03em;
   display: block;
   line-height: 1.12;
@@ -125,6 +126,7 @@ small { color: var(--mute); font-size: .78rem; letter-spacing: .008em; }
 .total {
   font-family: var(--font-sf-display);
   font-size: clamp(2.85rem, 11vw, 3.45rem);
+  font-weight: 500;
   letter-spacing: -.042em;
   line-height: 1.03;
   margin: 2px 0 6px;
@@ -162,6 +164,7 @@ small { color: var(--mute); font-size: .78rem; letter-spacing: .008em; }
 .head h2 {
   font-family: var(--font-sf-display);
   font-size: clamp(1.1rem, 3vw, 1.22rem);
+  font-weight: 500;
   margin: 0;
   letter-spacing: -.02em;
 }
@@ -248,6 +251,7 @@ const seed = () => ({
   version: 3,
   tab: 'Home',
   ccy: 'GBP',
+  privacy: false,
   range: 'ALL',
   fx: { USD: 1.27, NGN: 2100 },
   amt: 500,
@@ -312,6 +316,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const today = () => new Date().toLocaleDateString('en-CA');
 const ccySym = c => c === 'USD' ? '$' : c === 'NGN' ? '₦' : '£';
 const money = v => {
+  if (S.privacy) return '••••';
   if (S.ccy === 'NGN' && S.fx.NGN) return '₦' + Math.round(v * S.fx.NGN).toLocaleString('en-GB');
   return (v < -.5 ? '-' : '') + '£' + Math.abs(v).toLocaleString('en-GB', { maximumFractionDigits: 0 });
 };
@@ -352,10 +357,13 @@ function chart() {
   const first = vals[0], last = vals[vals.length - 1];
   const chg = last - first;
   const chgPct = first ? (chg / first * 100) : 0;
+  const deltaText = S.privacy
+    ? `•••• (${chg < 0 ? '' : '+'}${chgPct.toFixed(1)}%)`
+    : `${chg < 0 ? '' : '+'}${money(chg)} (${chg < 0 ? '' : '+'}${chgPct.toFixed(1)}%)`;
   return `
   <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px">
     <small id="chart-label">Value over time</small>
-    <span id="chart-delta" class="delta ${chg < 0 ? 'dn' : 'up'}">${chg < 0 ? '' : '+'}${money(chg)} (${chg < 0 ? '' : '+'}${chgPct.toFixed(1)}%)</span>
+    <span id="chart-delta" class="delta ${chg < 0 ? 'dn' : 'up'}">${deltaText}</span>
   </div>
   <div class="chart-wrap" id="chart-wrap">
     <svg class="chart" viewBox="0 0 100 50" preserveAspectRatio="none">
@@ -415,6 +423,7 @@ function viewHome() {
   const notes = needsAttention();
   const j = S.holdings.find(h => h.name === 'JAIZBANK');
   const buyZone = S.watch.filter(w => w[2] && w[3] && w[3] <= w[2]);
+  const pctStr = C ? `${sign}${pct(T, C).toFixed(2)}%` : '0.00%';
 
   return `
   <div class="brand">
@@ -422,7 +431,10 @@ function viewHome() {
       <span class="t-brand">Portfolio</span>
       <small>${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</small>
     </div>
-    <button data-ccy class="ghost">${S.ccy === 'NGN' ? '₦ NGN' : '£ GBP'}</button>
+    <div class="brand-actions">
+      <button data-privacy class="ghost" aria-pressed="${S.privacy}">${S.privacy ? 'Show' : 'Hide'}</button>
+      <button data-ccy class="ghost">${S.ccy === 'NGN' ? '₦ NGN' : '£ GBP'}</button>
+    </div>
   </div>
 
   ${needRates ? `<div class="card pad"><h2 style="margin:0 0 10px;font-size:1.05rem">Start here — exchange rates</h2>${ratesForm()}</div>` : ''}
@@ -430,7 +442,7 @@ function viewHome() {
   <div style="margin:4px 0 8px">
     <small>Total value</small>
     <div class="total">${money(T)}</div>
-    <div class="t-sub ${g < 0 ? 'dn' : 'up'}">${sign}${money(g)} (${C ? sign + pct(T, C).toFixed(2) : '0.00'}%) <small>all time</small></div>
+    <div class="t-sub ${g < 0 ? 'dn' : 'up'}">${S.privacy ? `•••• (${pctStr})` : `${sign}${money(g)} (${pctStr})`} <small>all time</small></div>
   </div>
 
   ${chart()}
@@ -462,14 +474,14 @@ function viewHome() {
   <div class="head"><h2>Top holdings</h2><button class="ghost" data-tab="Assets">See all ›</button></div>
   <div class="card">${top.map(h => `
     <div class="li">
-      <div><span class="t-item">${esc(h.name)}</span><small>${h.market} · ${(h.units || 0).toLocaleString()} units</small></div>
+      <div><span class="t-item">${esc(h.name)}</span><small>${h.market} · ${S.privacy ? '•••' : (h.units || 0).toLocaleString()} units</small></div>
       <div style="text-align:right"><span class="t-val">${money(val(h))}</span><small class="${val(h) < cost(h) ? 'dn' : 'up'}">${cost(h) ? (val(h) < cost(h) ? '' : '+') + pct(val(h), cost(h)).toFixed(1) + '%' : ''}</small></div>
     </div>`).join('') || '<div class="li"><div>Nothing with units yet.</div></div>'}</div>
 
   ${j ? `
   <div class="head"><h2>Jaiz share goal</h2></div>
   <div class="card"><div class="li">
-    <div><span class="t-item">${j.units.toLocaleString('en-GB')}</span> <small style="display:inline">of ${S.jaiz.toLocaleString('en-GB')}</small>
+    <div><span class="t-item">${S.privacy ? '••••' : j.units.toLocaleString('en-GB')}</span> <small style="display:inline">of ${S.privacy ? '••••' : S.jaiz.toLocaleString('en-GB')}</small>
       <div class="bar"><i style="width:${Math.min(j.units / S.jaiz * 100, 100)}%"></i></div>
     </div>
     <span class="t-val">${(j.units / S.jaiz * 100).toFixed(0)}%</span>
@@ -483,7 +495,9 @@ function viewHome() {
 function viewAssets() {
   const q = (document.getElementById('q')?.value || '').trim().toLowerCase();
   const totalAll = sum(S.holdings, val);
-  let html = `<div class="brand"><div><span class="t-brand">Assets</span><small>Units, prices & targets</small></div></div>
+  let html = `<div class="brand"><div><span class="t-brand">Assets</span><small>Units, prices & targets</small></div>
+    <div class="brand-actions"><button data-privacy class="ghost" aria-pressed="${S.privacy}">${S.privacy ? 'Show' : 'Hide'}</button></div>
+  </div>
   <input class="search" id="q" type="search" placeholder="Filter holdings…" value="${esc(q)}">
   <div class="chips">
     ${['All', 'Owned', 'Stale', 'Over target'].map(f => `<button class="chip ${assetFilter === f ? 'on' : ''}" data-filter="${f}">${f}</button>`).join('')}
@@ -504,8 +518,8 @@ function viewAssets() {
       const w = T ? v / T * 100 : 0;
       html += `<details>
         <summary>
-          <span style="flex:1;min-width:0"><span class="t-item">${esc(h.name)}</span><br><small>${h.target ? w.toFixed(0) + '% of ' + h.target + '% target' : (h.units || 0).toLocaleString() + ' units · ' + h.ccy}</small></span>
-          <span style="text-align:right"><span class="t-val">${money(v)}</span><br><small class="${g < 0 ? 'dn' : 'up'}">${g < 0 ? '' : '+'}${money(g)}</small></span>
+          <span style="flex:1;min-width:0"><span class="t-item">${esc(h.name)}</span><br><small>${h.target ? w.toFixed(0) + '% of ' + h.target + '% target' : (S.privacy ? '•••' : (h.units || 0).toLocaleString()) + ' units · ' + h.ccy}</small></span>
+          <span style="text-align:right"><span class="t-val">${money(v)}</span><br><small class="${g < 0 ? 'dn' : 'up'}">${S.privacy ? '••••' : (g < 0 ? '' : '+') + money(g)}</small></span>
         </summary>
         <div class="body form-grid">
           <label>Units<input type="number" inputmode="decimal" step="any" data-k="holdings.${i}.units" value="${h.units || ''}"></label>
@@ -609,11 +623,11 @@ function viewPlan() {
     const G = sum(gaps, x => x) || 1;
     html += `<div class="head"><h2>${m}: ${money(pot)}</h2></div>
     <div class="card">${list.map((h, i) => `
-      <div class="li"><div><span class="t-item">${esc(h.name)}</span></div><span class="t-val">£${(pot * gaps[i] / G).toFixed(2)}</span></div>
+      <div class="li"><div><span class="t-item">${esc(h.name)}</span></div><span class="t-val">${S.privacy ? '••••' : '£' + (pot * gaps[i] / G).toFixed(2)}</span></div>
     `).join('') || '<div class="li"><div>No targets set.</div></div>'}</div>`;
   }
   const n = amt * (S.split.NGX || 0) / 100;
-  html += `<div class="head"><h2>NGX: ${money(n)}${S.fx.NGN ? ' (₦' + Math.round(n * S.fx.NGN).toLocaleString() + ')' : ''}</h2></div>
+  html += `<div class="head"><h2>NGX: ${money(n)}${!S.privacy && S.fx.NGN ? ' (₦' + Math.round(n * S.fx.NGN).toLocaleString() + ')' : ''}</h2></div>
   <div class="card"><div class="li"><div>Concentrate into the best entry. Check the Watchlist.</div></div></div>`;
   return html;
 }
@@ -764,7 +778,7 @@ document.addEventListener('pointerleave', () => {
 });
 
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-tab],[data-do],[data-ccy],[data-range],[data-filter]');
+  const t = e.target.closest('[data-tab],[data-do],[data-ccy],[data-privacy],[data-range],[data-filter]');
   if (!t) return;
   const d = t.dataset;
 
@@ -773,6 +787,12 @@ document.addEventListener('click', e => {
     window.scrollTo(0, 0);
   } else if (d.filter) {
     assetFilter = d.filter;
+  } else if (d.privacy !== undefined) {
+    S.privacy = !S.privacy;
+    save();
+    render();
+    toast(S.privacy ? 'Balances hidden' : 'Balances visible');
+    return;
   } else if (d.ccy) {
     if (S.ccy === 'GBP' && !S.fx.NGN) { toast('Enter the naira rate first'); return; }
     S.ccy = S.ccy === 'NGN' ? 'GBP' : 'NGN';

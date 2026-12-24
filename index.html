@@ -81,10 +81,7 @@ input:focus, select:focus, textarea:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
-button {
-  cursor: pointer;
-  box-shadow: 0 1px 2px #1018280a;
-}
+button { cursor: pointer; box-shadow: 0 1px 2px #1018280a; }
 button:active { transform: scale(.98); }
 button.go {
   min-height: 44px;
@@ -94,79 +91,38 @@ button.go {
   box-shadow: 0 6px 16px -10px color-mix(in srgb, var(--accent) 55%, transparent);
 }
 button.ghost {
-  background: none;
-  border: 0;
-  color: var(--accent);
-  box-shadow: none;
-  min-height: 36px;
-  padding: 6px 10px;
-  border-radius: 10px;
-  font-size: .88rem;
-  letter-spacing: -.005em;
+  background: none; border: 0; color: var(--accent); box-shadow: none;
+  min-height: 36px; padding: 6px 10px; border-radius: 10px; font-size: .88rem; letter-spacing: -.005em;
 }
 button.danger {
-  color: var(--dn);
-  background: none;
-  border: 0;
-  box-shadow: none;
-  min-height: 36px;
-  padding: 6px 10px;
-  border-radius: 10px;
-  font-size: .85rem;
+  color: var(--dn); background: none; border: 0; box-shadow: none;
+  min-height: 36px; padding: 6px 10px; border-radius: 10px; font-size: .85rem;
 }
 button.icon-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  min-width: 40px;
-  min-height: 40px;
-  padding: 0;
-  background: none;
-  border: 0;
-  box-shadow: none;
-  color: var(--mute);
-  border-radius: 10px;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; min-width: 40px; min-height: 40px; padding: 0;
+  background: none; border: 0; box-shadow: none; color: var(--mute); border-radius: 10px;
 }
-button.icon-btn[aria-pressed="true"] {
-  color: var(--accent);
-  background: var(--accent-soft);
-}
-button.icon-btn svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
+button.icon-btn[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); }
+button.icon-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 input[type=checkbox] { width: 20px; height: 20px; min-height: 0; accent-color: var(--accent); }
 label { display: grid; gap: 5px; font-size: .78rem; letter-spacing: .01em; color: var(--mute); }
 small { color: var(--mute); font-size: .78rem; letter-spacing: .008em; }
 .up { color: var(--up); } .dn { color: var(--dn); }
 .main { max-width: 480px; margin: 0 auto; padding: 16px 16px 24px; }
-@media (min-width: 768px) {
-  .main { max-width: 540px; padding-top: 28px; }
-}
+@media (min-width: 768px) { .main { max-width: 540px; padding-top: 28px; } }
 .brand { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 8px; }
-.brand-actions { display: flex; align-items: center; gap: 4px; }
+.brand-actions { display: flex; align-items: center; gap: 2px; }
 .t-brand {
   font-family: var(--font-sf-display);
   font-size: clamp(1.5rem, 4.2vw, 1.75rem);
-  font-weight: 600;
-  letter-spacing: -.03em;
-  display: block;
-  line-height: 1.12;
+  font-weight: 600; letter-spacing: -.03em; display: block; line-height: 1.12;
 }
 .brand small { display: block; font-size: .76rem; color: var(--mute); margin-top: 2px; }
 .total {
   font-family: var(--font-sf-display);
   font-size: clamp(2.85rem, 11vw, 3.45rem);
-  font-weight: 600;
-  letter-spacing: -.042em;
-  line-height: 1.03;
-  margin: 2px 0 6px;
+  font-weight: 600; letter-spacing: -.042em; line-height: 1.03; margin: 2px 0 6px;
 }
 .t-sub { font-size: 1rem; letter-spacing: -.012em; }
 .card {
@@ -175,19 +131,12 @@ small { color: var(--mute); font-size: .78rem; letter-spacing: .008em; }
 }
 .card.pad { padding: 16px; }
 .tile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
-.tile {
-  background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-  padding: 14px; box-shadow: var(--shadow);
-}
+.tile { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; box-shadow: var(--shadow); }
 .tile small { display: block; font-size: .74rem; }
 .t-kpi {
-  font-family: var(--font-sf-display);
-  display: block;
-  font-size: clamp(1.3rem, 3.8vw, 1.52rem);
-  font-weight: 500;
-  margin: 4px 0 2px;
-  letter-spacing: -.028em;
-  line-height: 1.14;
+  font-family: var(--font-sf-display); display: block;
+  font-size: clamp(1.3rem, 3.8vw, 1.52rem); font-weight: 500;
+  margin: 4px 0 2px; letter-spacing: -.028em; line-height: 1.14;
 }
 .li { display: flex; gap: 12px; align-items: center; padding: 13px 0; }
 .li + .li { border-top: 1px solid var(--line); }
@@ -201,10 +150,7 @@ small { color: var(--mute); font-size: .78rem; letter-spacing: .008em; }
 .head { display: flex; justify-content: space-between; align-items: baseline; margin: 26px 4px 10px; }
 .head h2 {
   font-family: var(--font-sf-display);
-  font-size: clamp(1.1rem, 3vw, 1.22rem);
-  font-weight: 600;
-  margin: 0;
-  letter-spacing: -.02em;
+  font-size: clamp(1.1rem, 3vw, 1.22rem); font-weight: 600; margin: 0; letter-spacing: -.02em;
 }
 .split { display: flex; height: 8px; border-radius: 99px; overflow: hidden; background: var(--line); margin: 14px 0 10px; gap: 2px; }
 .rg { display: flex; gap: 4px; margin-top: 8px; }
@@ -226,23 +172,11 @@ svg.chart { width: 100%; height: 136px; display: block; margin: 6px 0 2px; overf
 .chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 500; }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .form-grid.full { grid-template-columns: 1fr; }
-.inline-pct {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-.inline-pct input {
-  width: 66px;
-  min-height: 34px;
-  padding: 4px 8px;
-  font-size: .88rem;
-  text-align: right;
-  border-radius: 9px;
-}
+.inline-pct { display: inline-flex; align-items: center; gap: 4px; }
+.inline-pct input { width: 66px; min-height: 34px; padding: 4px 8px; font-size: .88rem; text-align: right; border-radius: 9px; }
 .preview {
   display: flex; justify-content: space-between; align-items: center;
-  padding: 10px 12px; border-radius: 10px; background: var(--bg);
-  font-size: .86rem; color: var(--mute);
+  padding: 10px 12px; border-radius: 10px; background: var(--bg); font-size: .86rem; color: var(--mute);
 }
 details { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 10px; box-shadow: var(--shadow); }
 details > summary {
@@ -333,6 +267,13 @@ const MARKETS = ['ISA', 'NGX', 'Crypto', 'SIPP', 'Cash', 'Property'];
 const PAL = ['#4f63e6', '#e2a33b', '#22b3a6', '#d9608f', '#8d96a8', '#8b6fd6'];
 const RANGE = { '1W': 7, '1M': 31, '6M': 183, '1Y': 366, 'ALL': 1e6 };
 
+const COINGECKO_IDS = {
+  BTC: 'bitcoin', ETH: 'ethereum', SOL: 'solana', LINK: 'chainlink',
+  TAO: 'bittensor', ONDO: 'ondo-finance', XRP: 'ripple', ADA: 'cardano',
+  DOGE: 'dogecoin', SUI: 'sui', AVAX: 'avalanche-2', DOT: 'polkadot',
+  ARB: 'arbitrum', MATIC: 'matic-network', BNB: 'binancecoin'
+};
+
 let assetFilter = 'All';
 let chartPtsCache = [];
 let chartDefaultMeta = { label: 'Value over time', text: '', cls: 'delta' };
@@ -359,60 +300,30 @@ const projectKey = id => `${KEY_PREFIX}${id}`;
 const getActiveProject = () => projects.find(p => p.id === activeProjectId) || projects[0] || { id: 'default', name: 'Main Portfolio' };
 
 function saveProjectsMeta() {
-  try {
-    localStorage.setItem(PROJECTS_KEY, JSON.stringify({ activeProjectId, projects }));
-  } catch (_) {}
+  try { localStorage.setItem(PROJECTS_KEY, JSON.stringify({ activeProjectId, projects })); } catch (_) {}
 }
 
 function mkDet(market, ccy, list) {
   const now = Date.now();
   return list.map(([n, t, units = 0, avg = 0, price = 0]) => ({
     id: uid(), market, name: n, ccy, target: t || 0,
-    units, avg, price, gp: 0, note: '',
-    updated: units > 0 ? now : 0
+    units, avg, price, gp: 0, note: '', updated: units > 0 ? now : 0
   }));
 }
 
 const seedEmpty = () => ({
-  version: 5,
-  tab: 'Home',
-  ccy: 'GBP',
-  privacy: false,
-  range: 'ALL',
-  fx: { USD: 1.27, NGN: 2100 },
-  finnhubKey: '',
-  amt: 500,
-  split: { ISA: 60, NGX: 30, Crypto: 10 },
-  yrs: 10,
-  ret: 7,
-  jaiz: 1000000,
-  goals: [],
-  holdings: [],
-  watch: [],
-  log: [],
-  snap: [],
-  rules: [
-    ['No selling, ever', true],
-    ['Emergency fund in place', true]
-  ]
+  version: 5, tab: 'Home', ccy: 'GBP', privacy: false, range: 'ALL',
+  fx: { USD: 1.27, NGN: 2100 }, finnhubKey: '', ngxApiUrl: '', ngxApiKey: '',
+  amt: 500, split: { ISA: 60, NGX: 30, Crypto: 10 }, yrs: 10, ret: 7, jaiz: 1000000,
+  goals: [], holdings: [], watch: [], log: [], snap: [],
+  rules: [['No selling, ever', true], ['Emergency fund in place', true]]
 });
 
 const seed = () => ({
-  version: 5,
-  tab: 'Home',
-  ccy: 'GBP',
-  privacy: false,
-  range: 'ALL',
-  fx: { USD: 1.27, NGN: 2100 },
-  finnhubKey: '',
-  amt: 500,
-  split: { ISA: 60, NGX: 30, Crypto: 10 },
-  yrs: 10,
-  ret: 7,
-  jaiz: 1000000,
-  goals: [
-    { id: uid(), label: 'Jaiz share goal', holdingName: 'JAIZBANK', target: 1000000 }
-  ],
+  version: 5, tab: 'Home', ccy: 'GBP', privacy: false, range: 'ALL',
+  fx: { USD: 1.27, NGN: 2100 }, finnhubKey: '', ngxApiUrl: '', ngxApiKey: '',
+  amt: 500, split: { ISA: 60, NGX: 30, Crypto: 10 }, yrs: 10, ret: 7, jaiz: 1000000,
+  goals: [{ id: uid(), label: 'Jaiz share goal', holdingName: 'JAIZBANK', target: 1000000 }],
   holdings: [
     ...mkDet('ISA', 'USD', [
       ['NVDA', 18, 12, 118, 142], ['META', 14, 8, 510, 580], ['LLY', 14, 5, 720, 910],
@@ -445,13 +356,9 @@ const seed = () => ({
     ['2025-12-22', 16220]
   ],
   rules: [
-    ['No selling, ever', true],
-    ['No food or agro holdings', true],
-    ['Fund the ISA first', false],
-    ['Emergency fund in place', true],
-    ['Salary raise gets reinvested', false],
-    ['Annual portfolio review done', false],
-    ['W8BEN still valid', true]
+    ['No selling, ever', true], ['No food or agro holdings', true], ['Fund the ISA first', false],
+    ['Emergency fund in place', true], ['Salary raise gets reinvested', false],
+    ['Annual portfolio review done', false], ['W8BEN still valid', true]
   ]
 });
 
@@ -459,40 +366,26 @@ function normalizeState(raw, allowEmpty = false) {
   const base = allowEmpty ? seedEmpty() : seed();
   if (!raw || typeof raw !== 'object') return base;
   const holdings = Array.isArray(raw.holdings) ? raw.holdings.map(h => ({
-    id: h.id || uid(),
-    market: MARKETS.includes(h.market) ? h.market : 'ISA',
-    name: String(h.name || 'Unnamed'),
-    ccy: ['GBP', 'USD', 'NGN'].includes(h.ccy) ? h.ccy : 'GBP',
-    target: +h.target || 0,
-    units: +h.units || 0,
-    avg: +h.avg || 0,
-    price: +h.price || 0,
-    gp: +h.gp || 0,
-    note: typeof h.note === 'string' ? h.note : '',
-    updated: +h.updated || 0
+    id: h.id || uid(), market: MARKETS.includes(h.market) ? h.market : 'ISA',
+    name: String(h.name || 'Unnamed'), ccy: ['GBP', 'USD', 'NGN'].includes(h.ccy) ? h.ccy : 'GBP',
+    target: +h.target || 0, units: +h.units || 0, avg: +h.avg || 0, price: +h.price || 0,
+    gp: +h.gp || 0, note: typeof h.note === 'string' ? h.note : '', updated: +h.updated || 0
   })) : base.holdings;
 
   const byName = new Map(holdings.map(h => [h.name, h.id]));
   const log = Array.isArray(raw.log) ? raw.log.map(x => ({
-    type: x.type || 'Buy',
-    name: String(x.name || ''),
+    type: x.type || 'Buy', name: String(x.name || ''),
     holdingId: x.holdingId || byName.get(x.name) || null,
-    date: x.date || today(),
-    gbp: +x.gbp || 0,
-    realized: +x.realized || 0,
+    date: x.date || today(), gbp: +x.gbp || 0, realized: +x.realized || 0,
     prev: Array.isArray(x.prev) ? x.prev : null
   })) : base.log;
 
   let goals;
   if (Array.isArray(raw.goals)) {
-    goals = raw.goals
-      .filter(g => g && typeof g === 'object')
-      .map(g => ({
-        id: g.id || uid(),
-        label: String(g.label || g.holdingName || 'Share goal'),
-        holdingName: String(g.holdingName || ''),
-        target: Math.max(1, +g.target || 1000)
-      }));
+    goals = raw.goals.filter(g => g && typeof g === 'object').map(g => ({
+      id: g.id || uid(), label: String(g.label || g.holdingName || 'Share goal'),
+      holdingName: String(g.holdingName || ''), target: Math.max(1, +g.target || 1000)
+    }));
   } else if (holdings.some(h => h.name === 'JAIZBANK')) {
     goals = [{ id: uid(), label: 'Jaiz share goal', holdingName: 'JAIZBANK', target: +raw.jaiz > 0 ? +raw.jaiz : 1000000 }];
   } else {
@@ -500,27 +393,23 @@ function normalizeState(raw, allowEmpty = false) {
   }
 
   return {
-    version: 5,
-    tab: typeof raw.tab === 'string' ? raw.tab : 'Home',
-    ccy: raw.ccy === 'NGN' ? 'NGN' : 'GBP',
-    privacy: !!raw.privacy,
+    version: 5, tab: typeof raw.tab === 'string' ? raw.tab : 'Home',
+    ccy: raw.ccy === 'NGN' ? 'NGN' : 'GBP', privacy: !!raw.privacy,
     range: RANGE[raw.range] ? raw.range : 'ALL',
     fx: {
       USD: raw.fx && +raw.fx.USD > 0 ? +raw.fx.USD : base.fx.USD,
       NGN: raw.fx && +raw.fx.NGN > 0 ? +raw.fx.NGN : base.fx.NGN
     },
     finnhubKey: typeof raw.finnhubKey === 'string' ? raw.finnhubKey : '',
+    ngxApiUrl: typeof raw.ngxApiUrl === 'string' ? raw.ngxApiUrl : '',
+    ngxApiKey: typeof raw.ngxApiKey === 'string' ? raw.ngxApiKey : '',
     amt: raw.amt != null ? (+raw.amt || 0) : base.amt,
     split: raw.split && typeof raw.split === 'object' ? {
-      ISA: +raw.split.ISA || 0,
-      NGX: +raw.split.NGX || 0,
-      Crypto: +raw.split.Crypto || 0
+      ISA: +raw.split.ISA || 0, NGX: +raw.split.NGX || 0, Crypto: +raw.split.Crypto || 0
     } : base.split,
     yrs: Math.min(40, Math.max(1, Math.round(+raw.yrs || 10))),
-    ret: raw.ret != null ? +raw.ret : 7,
-    jaiz: +raw.jaiz > 0 ? +raw.jaiz : 1000000,
-    goals,
-    holdings,
+    ret: raw.ret != null ? +raw.ret : 7, jaiz: +raw.jaiz > 0 ? +raw.jaiz : 1000000,
+    goals, holdings,
     watch: Array.isArray(raw.watch) ? raw.watch.map(w => [String(w[0] || ''), String(w[1] || 'USD'), +w[2] || 0, +w[3] || 0]) : base.watch,
     log,
     snap: Array.isArray(raw.snap) ? raw.snap.filter(s => Array.isArray(s) && s.length >= 2).map(s => [String(s[0]), +s[1] || 0]) : base.snap,
@@ -560,25 +449,13 @@ function loadProjectState(id) {
 loadProjectsMeta();
 let S = loadProjectState(activeProjectId);
 
-const save = () => {
-  try {
-    localStorage.setItem(projectKey(activeProjectId), JSON.stringify(S));
-  } catch (_) {}
-};
+const save = () => { try { localStorage.setItem(projectKey(activeProjectId), JSON.stringify(S)); } catch (_) {} };
 
 function switchProject(id) {
   if (!projects.some(p => p.id === id)) return;
-  save();
-  activeProjectId = id;
-  saveProjectsMeta();
-  openAssetId = null;
-  detailHoldingId = null;
-  preselectedHoldingId = null;
-  assetFilter = 'All';
-  S = loadProjectState(id);
-  S.tab = 'Home';
-  save();
-  render();
+  save(); activeProjectId = id; saveProjectsMeta();
+  openAssetId = null; detailHoldingId = null; preselectedHoldingId = null; assetFilter = 'All';
+  S = loadProjectState(id); S.tab = 'Home'; save(); render();
   toast(`Switched to ${getActiveProject().name}`);
 }
 
@@ -604,27 +481,21 @@ function ageText(ts) {
 }
 
 function getMetrics() {
-  const valMap = new Map();
-  const costMap = new Map();
+  const valMap = new Map(), costMap = new Map();
   let totalV = 0, totalC = 0;
   for (const h of S.holdings) {
     const v = val(h), c = cost(h);
-    valMap.set(h.id, v);
-    costMap.set(h.id, c);
-    totalV += v;
-    totalC += c;
+    valMap.set(h.id, v); costMap.set(h.id, c);
+    totalV += v; totalC += c;
   }
   const loggedIds = new Set();
-  for (const l of S.log) {
-    if (l.holdingId) loggedIds.add(l.holdingId);
-  }
+  for (const l of S.log) if (l.holdingId) loggedIds.add(l.holdingId);
   return { valMap, costMap, totalV, totalC, loggedIds };
 }
 
 function toast(msg) {
   const el = document.getElementById('toast');
-  el.textContent = msg;
-  el.classList.add('show');
+  el.textContent = msg; el.classList.add('show');
   clearTimeout(toast._t);
   toast._t = setTimeout(() => el.classList.remove('show'), 2600);
 }
@@ -653,9 +524,7 @@ function extLinks(h) {
   const sym = encodeURIComponent(h.name.trim());
   const tvSym = tvSymbol(h);
   const links = [];
-  if (tvSym) {
-    links.push(['TradingView chart', `https://www.tradingview.com/symbols/${encodeURIComponent(tvSym)}/`]);
-  }
+  if (tvSym) links.push(['TradingView chart', `https://www.tradingview.com/symbols/${encodeURIComponent(tvSym)}/`]);
   if (h.market === 'NGX') {
     links.push(['NGX / African Markets search', `https://www.google.com/search?q=${sym}+NGX+stock+price+news`]);
   } else {
@@ -675,15 +544,11 @@ async function fetchFinnhubDetail(h) {
   const to = today();
   try {
     const isCrypto = h.market === 'Crypto';
-    const profileUrl = isCrypto
-      ? null
-      : `https://finnhub.io/api/v1/stock/profile2?symbol=${sym}&token=${encodeURIComponent(key)}`;
+    const profileUrl = isCrypto ? null : `https://finnhub.io/api/v1/stock/profile2?symbol=${sym}&token=${encodeURIComponent(key)}`;
     const newsUrl = isCrypto
       ? `https://finnhub.io/api/v1/news?category=crypto&token=${encodeURIComponent(key)}`
       : `https://finnhub.io/api/v1/company-news?symbol=${sym}&from=${from}&to=${to}&token=${encodeURIComponent(key)}`;
-    const quoteUrl = isCrypto
-      ? null
-      : `https://finnhub.io/api/v1/quote?symbol=${sym}&token=${encodeURIComponent(key)}`;
+    const quoteUrl = isCrypto ? null : `https://finnhub.io/api/v1/quote?symbol=${sym}&token=${encodeURIComponent(key)}`;
 
     const [profileRes, newsRes, quoteRes] = await Promise.all([
       profileUrl ? fetch(profileUrl).then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null),
@@ -704,18 +569,134 @@ async function fetchFinnhubDetail(h) {
   } catch (_) {}
 }
 
+function parseNgxPriceMap(payload) {
+  const map = new Map();
+  const list = Array.isArray(payload) ? payload : (Array.isArray(payload?.data) ? payload.data : (Array.isArray(payload?.stocks) ? payload.stocks : null));
+  if (list) {
+    for (const item of list) {
+      const sym = String(item.symbol || item.ticker || item.name || '').trim().toUpperCase();
+      const px = +(item.price ?? item.close ?? item.last ?? item.currentPrice ?? item.c);
+      if (sym && px > 0) map.set(sym, px);
+    }
+  } else if (payload && typeof payload === 'object') {
+    for (const [k, v] of Object.entries(payload)) {
+      const px = typeof v === 'object' ? +(v?.price ?? v?.close ?? v?.last) : +v;
+      if (px > 0) map.set(k.trim().toUpperCase(), px);
+    }
+  }
+  return map;
+}
+
+async function refreshAllPrices() {
+  const finnhubKey = (S.finnhubKey || '').trim();
+  const ngxUrl = (S.ngxApiUrl || '').trim();
+  const ngxKey = (S.ngxApiKey || '').trim();
+  const targets = S.holdings.filter(h => h.market !== 'Cash');
+  if (!targets.length) return toast('No auto-priceable holdings');
+
+  toast('Updating live prices…');
+  let updated = 0;
+
+  // 1. Crypto via CoinGecko (free, no key needed)
+  const cryptoList = targets.filter(h => h.market === 'Crypto');
+  const cgIds = [...new Set(cryptoList.map(h => COINGECKO_IDS[h.name.trim().toUpperCase()]).filter(Boolean))];
+  if (cgIds.length) {
+    try {
+      const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${cgIds.join(',')}&vs_currencies=usd`);
+      if (res.ok) {
+        const data = await res.json();
+        for (const h of cryptoList) {
+          const id = COINGECKO_IDS[h.name.trim().toUpperCase()];
+          if (id && data[id]?.usd) {
+            h.price = data[id].usd;
+            h.updated = Date.now();
+            updated++;
+          }
+        }
+      }
+    } catch (_) {}
+  }
+
+  // 2. US Stocks via Finnhub (requires saved free API key)
+  const stockList = targets.filter(h => h.market !== 'Crypto' && h.market !== 'NGX');
+  if (finnhubKey && stockList.length) {
+    for (const h of stockList) {
+      const sym = encodeURIComponent(h.name.trim().toUpperCase());
+      try {
+        const res = await fetch(`https://finnhub.io/api/v1/quote?symbol=${sym}&token=${encodeURIComponent(finnhubKey)}`);
+        if (res.ok) {
+          const q = await res.json();
+          if (q && q.c > 0) {
+            h.price = q.c;
+            h.updated = Date.now();
+            updated++;
+          }
+        }
+      } catch (_) {}
+    }
+  }
+
+  // 3. NGX Stocks via optional JSON endpoint (e.g. Kobo Terminal / custom proxy / Google Sheet JSON)
+  const ngxList = targets.filter(h => h.market === 'NGX');
+  if (ngxUrl && ngxList.length) {
+    try {
+      const headers = ngxKey ? { Authorization: `Bearer ${ngxKey}`, 'X-API-Key': ngxKey } : {};
+      const res = await fetch(ngxUrl, { headers });
+      if (res.ok) {
+        const data = await res.json();
+        const priceMap = parseNgxPriceMap(data);
+        for (const h of ngxList) {
+          const px = priceMap.get(h.name.trim().toUpperCase());
+          if (px && px > 0) {
+            h.price = px;
+            h.updated = Date.now();
+            updated++;
+          }
+        }
+      }
+    } catch (_) {}
+  }
+
+  if (updated > 0) {
+    autoSnap(); save(); render();
+    toast(`Updated ${updated} holding${updated === 1 ? '' : 's'}`);
+  } else if (!finnhubKey && stockList.length && !ngxUrl) {
+    toast('Add Finnhub / NGX API keys in More → Rates');
+  } else {
+    toast('Could not refresh prices (check API keys/CORS)');
+  }
+}
+
+function applyBulkNgxPrices() {
+  const box = document.getElementById('ngx-bulk');
+  const raw = (box?.value || '').trim();
+  if (!raw) return toast('Paste NGX prices first (e.g. JAIZBANK=2.90, MTNN=240)');
+  const pairs = raw.split(/[,\n;]+/).map(s => s.trim()).filter(Boolean);
+  let count = 0;
+  for (const pair of pairs) {
+    const m = pair.match(/^([A-Za-z0-9._-]+)\s*[:=\s]\s*₦?([0-9]+(?:\.[0-9]+)?)$/);
+    if (!m) continue;
+    const sym = m[1].toUpperCase();
+    const px = +m[2];
+    if (!px || px <= 0) continue;
+    const h = S.holdings.find(x => x.market === 'NGX' && x.name.trim().toUpperCase() === sym);
+    if (h) {
+      h.price = px;
+      h.updated = Date.now();
+      count++;
+    }
+  }
+  if (!count) return toast('No matching NGX tickers found');
+  box.value = '';
+  autoSnap(); save(); render();
+  toast(`Updated ${count} NGX holding${count === 1 ? '' : 's'}`);
+}
+
 function renderSheet() {
   const root = document.getElementById('sheet-root');
-  if (!detailHoldingId) {
-    root.innerHTML = '';
-    return;
-  }
+  if (!detailHoldingId) { root.innerHTML = ''; return; }
   const h = S.holdings.find(x => x.id === detailHoldingId);
-  if (!h) {
-    detailHoldingId = null;
-    root.innerHTML = '';
-    return;
-  }
+  if (!h) { detailHoldingId = null; root.innerHTML = ''; return; }
 
   const tvSym = tvSymbol(h);
   const cacheKey = `${encodeURIComponent(h.name.trim().toUpperCase())}_${h.market}`;
@@ -725,25 +706,14 @@ function renderSheet() {
   let bodyHtml = '';
   if (detailTab === 'Chart') {
     if (tvSym) {
-      const cfg = encodeURIComponent(JSON.stringify({
-        symbol: tvSym,
-        width: '100%',
-        height: 280,
-        locale: 'en',
-        dateRange: '1M',
-        colorTheme: dark ? 'dark' : 'light',
-        isTransparent: true,
-        autosize: false
-      }));
       bodyHtml = `
         <iframe
           src="https://s.tradingview.com/widgetembed/?frameElementId=tv_chart&symbol=${encodeURIComponent(tvSym)}&interval=D&hidesidetoolbar=1&symboledit=0&saveimage=0&toolbarbg=f1f3f6&theme=${dark ? 'dark' : 'light'}&style=1&timezone=Europe%2FLondon&withdateranges=1&studies=%5B%5D&utm_source=portfolio&utm_medium=widget"
           style="width:100%;height:300px;border:1px solid var(--line);border-radius:14px;background:var(--bg)"
-          loading="lazy"
-          title="${esc(h.name)} live chart"></iframe>
+          loading="lazy" title="${esc(h.name)} live chart"></iframe>
         <small style="display:block;margin-top:8px">Live embed via TradingView (${esc(tvSym)}).</small>`;
     } else {
-      bodyHtml = `<div class="empty">Live chart embeds are not available for ${esc(h.market)} holdings like ${esc(h.name)}. Update its price manually in Assets or use the News links tab.</div>`;
+      bodyHtml = `<div class="empty">Live chart embeds are not available for ${esc(h.market)} holdings like ${esc(h.name)}. Use the NGX bulk updater on Assets or connect an NGX JSON API under More → Rates & insights.</div>`;
     }
   } else if (detailTab === 'About') {
     const p = api?.profile;
@@ -792,9 +762,7 @@ function renderSheet() {
 }
 
 function openDetail(id, tab = 'Chart') {
-  detailHoldingId = id;
-  detailTab = tab;
-  renderSheet();
+  detailHoldingId = id; detailTab = tab; renderSheet();
   const h = S.holdings.find(x => x.id === id);
   if (h) fetchFinnhubDetail(h);
 }
@@ -811,8 +779,7 @@ function chart() {
   const lo = Math.min(...vals), hi = Math.max(...vals), d = hi - lo || 1;
   const points = vals.map((y, i) => `${(i / (vals.length - 1) * 100).toFixed(2)},${(48 - (y - lo) / d * 42).toFixed(2)}`).join(' ');
   const first = vals[0], last = vals[vals.length - 1];
-  const chg = last - first;
-  const chgPct = first ? (chg / first * 100) : 0;
+  const chg = last - first, chgPct = first ? (chg / first * 100) : 0;
   const deltaText = S.privacy
     ? `•••• (${chg < 0 ? '' : '+'}${chgPct.toFixed(1)}%)`
     : `${chg < 0 ? '' : '+'}${money(chg)} (${chg < 0 ? '' : '+'}${chgPct.toFixed(1)}%)`;
@@ -846,22 +813,21 @@ function ratesForm() {
     <label>Dollars for £1<input type="number" inputmode="decimal" step="any" data-fx="USD" value="${S.fx.USD || ''}"></label>
     <label>Naira for £1<input type="number" inputmode="decimal" step="any" data-fx="NGN" value="${S.fx.NGN || ''}"></label>
   </div>
-  <label style="margin-top:10px">Finnhub API key (optional, for US profile & news)<input type="password" data-finnhub value="${esc(S.finnhubKey || '')}" placeholder="Paste free key"></label>
-  <p style="font-size:.8rem;color:var(--mute);margin-top:8px">Enter how many foreign units equal £1 (e.g. 1.27 for USD, 2100 for NGN).</p>`;
+  <label style="margin-top:10px">Finnhub API key (US stocks, profile & news)<input type="password" data-finnhub value="${esc(S.finnhubKey || '')}" placeholder="Paste free key"></label>
+  <label style="margin-top:10px">NGX JSON API URL (optional, e.g. Kobo Terminal / Sheet JSON)<input type="url" data-ngx-url value="${esc(S.ngxApiUrl || '')}" placeholder="https://.../stocks.json"></label>
+  <label style="margin-top:10px">NGX API key (optional)<input type="password" data-ngx-key value="${esc(S.ngxApiKey || '')}" placeholder="Paste key if required"></label>
+  <p style="font-size:.8rem;color:var(--mute);margin-top:8px">Crypto updates automatically via CoinGecko with no key needed.</p>`;
 }
 
 function needsAttention(m = getMetrics()) {
-  const items = [];
-  const T = m.totalV;
-  const own = S.holdings.filter(h => h.units > 0);
+  const items = [], T = m.totalV, own = S.holdings.filter(h => h.units > 0);
   if (!S.fx.USD || !S.fx.NGN) items.push('Enter both exchange rates so totals are correct.');
   if (!own.length) items.push('Add a stock or units under Assets.');
   const stale = own.filter(h => h.market !== 'Cash' && Date.now() - (h.updated || 0) > 30 * 864e5).length;
   if (stale) items.push(`${stale} holding${stale > 1 ? 's need' : ' needs'} a fresh price (30+ days).`);
   for (const h of own) {
     const hv = m.valMap.get(h.id) || 0;
-    if (h.market !== 'Cash' && T && hv / T > .25)
-      items.push(`${esc(h.name)} is ${Math.round(hv / T * 100)}% of the portfolio — pause adding.`);
+    if (h.market !== 'Cash' && T && hv / T > .25) items.push(`${esc(h.name)} is ${Math.round(hv / T * 100)}% of the portfolio — pause adding.`);
   }
   for (const w of S.watch) if (w[2] && w[3] && w[3] <= w[2]) items.push(`${esc(w[0])} is in your buy zone.`);
   const open = S.rules.filter(r => !r[1]).length;
@@ -870,11 +836,7 @@ function needsAttention(m = getMetrics()) {
 }
 
 function viewHome() {
-  const m = getMetrics();
-  const T = m.totalV;
-  const C = m.totalC;
-  const g = T - C;
-  const sign = g < 0 ? '' : '+';
+  const m = getMetrics(), T = m.totalV, C = m.totalC, g = T - C, sign = g < 0 ? '' : '+';
   const needRates = !S.fx.USD || !S.fx.NGN;
   const dv = sum(S.log.filter(x => x.type === 'Dividend' && Date.now() - new Date(x.date) <= 366 * 864e5), x => x.gbp);
   const monthBuys = sum(S.log.filter(x => x.type === 'Buy' && x.date.slice(0, 7) === today().slice(0, 7)), x => x.gbp);
@@ -891,9 +853,7 @@ function viewHome() {
     <div class="head"><h2>Goals</h2><button class="ghost" data-tab="Goals">Edit ›</button></div>
     <div class="card">${S.goals.map(gl => {
       const h = S.holdings.find(x => x.name === gl.holdingName);
-      const cur = h ? (h.units || 0) : 0;
-      const tgt = +gl.target || 1;
-      const p = Math.min(cur / tgt * 100, 100);
+      const cur = h ? (h.units || 0) : 0, tgt = +gl.target || 1, p = Math.min(cur / tgt * 100, 100);
       return `<div class="li">
         <div>
           <span class="t-item">${esc(gl.label)}</span>
@@ -902,8 +862,7 @@ function viewHome() {
         </div>
         <span class="t-val">${(cur / tgt * 100).toFixed(0)}%</span>
       </div>`;
-    }).join('')}</div>` : `
-    <div class="head"><h2>Goals</h2><button class="ghost" data-tab="Goals">+ Add ›</button></div>`;
+    }).join('')}</div>` : `<div class="head"><h2>Goals</h2><button class="ghost" data-tab="Goals">+ Add ›</button></div>`;
 
   return `
   <div class="brand">
@@ -912,36 +871,26 @@ function viewHome() {
       <small>${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</small>
     </div>
     <div class="brand-actions">
+      <button class="ghost" data-do="refresh-prices" title="Refresh live prices">↻ Prices</button>
       ${privacyBtn()}
       <button data-ccy class="ghost">${S.ccy === 'NGN' ? '₦ NGN' : '£ GBP'}</button>
     </div>
   </div>
-
   ${needRates ? `<div class="card pad"><h2 style="margin:0 0 10px;font-size:1.05rem">Start here — exchange rates</h2>${ratesForm()}</div>` : ''}
-
   <div style="margin:4px 0 8px">
     <small>Total value</small>
     <div class="total">${money(T)}</div>
     <div class="t-sub ${g < 0 ? 'dn' : 'up'}">${S.privacy ? `•••• (${pctStr})` : `${sign}${money(g)} (${pctStr})`} <small>all time</small></div>
   </div>
-
   ${chart()}
-
   <div class="tile-grid">
     <div class="tile"><small>Invested</small><span class="t-kpi">${money(C)}</span><small>at cost</small></div>
     <div class="tile"><small>This month</small><span class="t-kpi">${money(monthBuys)}</span><small>${S.amt ? 'of ' + money(S.amt) + ' planned' : 'recorded buys'}</small></div>
     <div class="tile"><small>Dividends 12m</small><span class="t-kpi">${money(dv)}</span><small>received</small></div>
     <div class="tile"><small>Yield</small><span class="t-kpi up">${T ? (dv / T * 100).toFixed(2) : '0.00'}%</span><small>on current value</small></div>
   </div>
-
-  ${notes.length ? `
-  <div class="head"><h2>Needs attention</h2></div>
-  <div class="card">${notes.slice(0, 4).map(n => `<div class="li"><span class="dot" style="background:var(--warn)"></span><div>${n}</div></div>`).join('')}</div>` : ''}
-
-  ${buyZone.length ? `
-  <div class="head"><h2>Buy zone</h2><button class="ghost" data-tab="Watch">Watchlist ›</button></div>
-  <div class="card">${buyZone.map(w => `<div class="li"><div><span class="t-item">${esc(w[0])}</span><small>Target ${w[2]} · Now ${w[3]}</small></div><span class="badge">In zone</span></div>`).join('')}</div>` : ''}
-
+  ${notes.length ? `<div class="head"><h2>Needs attention</h2></div><div class="card">${notes.slice(0, 4).map(n => `<div class="li"><span class="dot" style="background:var(--warn)"></span><div>${n}</div></div>`).join('')}</div>` : ''}
+  ${buyZone.length ? `<div class="head"><h2>Buy zone</h2><button class="ghost" data-tab="Watch">Watchlist ›</button></div><div class="card">${buyZone.map(w => `<div class="li"><div><span class="t-item">${esc(w[0])}</span><small>Target ${w[2]} · Now ${w[3]}</small></div><span class="badge">In zone</span></div>`).join('')}</div>` : ''}
   <div class="head"><h2>Markets</h2><button class="ghost" data-tab="Plan">Plan ›</button></div>
   <div class="split">${markets.map(mk => `<i style="width:${T ? mk.v / T * 100 : 0}%;background:${PAL[mk.i]}"></i>`).join('')}</div>
   <div class="card">${markets.map(mk => `
@@ -950,7 +899,6 @@ function viewHome() {
       <div><span class="t-item">${mk.m}</span><small>${T ? (mk.v / T * 100).toFixed(0) : 0}% of total</small></div>
       <div style="text-align:right"><span class="t-val">${money(mk.v)}</span><small class="${mk.v < mk.c ? 'dn' : 'up'}">${mk.c ? (mk.v < mk.c ? '' : '+') + pct(mk.v, mk.c).toFixed(1) + '%' : ''}</small></div>
     </div>`).join('') || '<div class="li"><div>Add units under Assets to see markets.</div></div>'}</div>
-
   <div class="head"><h2>Top holdings</h2><button class="ghost" data-tab="Assets">See all ›</button></div>
   <div class="card">${top.map(h => {
     const hv = m.valMap.get(h.id) || 0, hc = m.costMap.get(h.id) || 0;
@@ -959,9 +907,7 @@ function viewHome() {
       <div style="text-align:right"><span class="t-val">${money(hv)}</span><small class="${hv < hc ? 'dn' : 'up'}">${hc ? (hv < hc ? '' : '+') + pct(hv, hc).toFixed(1) + '%' : ''}</small></div>
     </div>`;
   }).join('') || '<div class="li"><div>Nothing with units yet.</div></div>'}</div>
-
   ${goalsHtml}
-
   <div class="head"><h2>Search</h2></div>
   <input class="search" id="q" type="search" placeholder="Find a holding…" aria-label="Search holdings">
   <div id="found"></div>`;
@@ -972,7 +918,10 @@ function viewAssets() {
   const q = (document.getElementById('q')?.value || '').trim().toLowerCase();
   const totalAll = m.totalV;
   let html = `<div class="brand"><div><span class="t-brand">Assets</span><small>${esc(getActiveProject().name)} · Units, prices & targets</small></div>
-    <div class="brand-actions">${privacyBtn()}</div>
+    <div class="brand-actions">
+      <button class="ghost" data-do="refresh-prices" title="Refresh live prices">↻ Prices</button>
+      ${privacyBtn()}
+    </div>
   </div>
   <input class="search" id="q" type="search" placeholder="Filter holdings…" value="${esc(q)}">
   <div class="chips">
@@ -1018,7 +967,14 @@ function viewAssets() {
     }
   }
 
-  html += `<div class="head"><h2>Add new stock / holding</h2></div>
+  html += `<div class="head"><h2>Quick update NGX prices</h2></div>
+  <div class="card pad">
+    <label>Paste tickers & prices (e.g. JAIZBANK=2.90, MTNN=240)
+      <textarea id="ngx-bulk" rows="2" placeholder="JAIZBANK=2.90, MTNN=240, DANGCEM=480"></textarea>
+    </label>
+    <button data-do="bulk-ngx" style="width:100%;margin-top:10px;min-height:42px">Apply NGX prices</button>
+  </div>
+  <div class="head"><h2>Add new stock / holding</h2></div>
   <div class="card pad">
     <div class="form-grid">
       <label>Ticker / Name<input id="new-name" placeholder="e.g. AAPL, TSLA"></label>
@@ -1077,16 +1033,11 @@ function viewActivity() {
 }
 
 function updateLogPreview() {
-  const sel = document.getElementById('log-h');
-  const newWrap = document.getElementById('log-new-wrap');
-  const newCcyEl = document.getElementById('log-new-ccy');
-  const typeEl = document.getElementById('log-type');
-  const unitsEl = document.getElementById('log-units');
-  const unitsLabel = document.getElementById('log-units-label');
-  const priceEl = document.getElementById('log-price');
-  const labelEl = document.getElementById('log-price-label');
-  const fxWrap = document.getElementById('log-fx-wrap');
-  const fxEl = document.getElementById('log-fx');
+  const sel = document.getElementById('log-h'), newWrap = document.getElementById('log-new-wrap');
+  const newCcyEl = document.getElementById('log-new-ccy'), typeEl = document.getElementById('log-type');
+  const unitsEl = document.getElementById('log-units'), unitsLabel = document.getElementById('log-units-label');
+  const priceEl = document.getElementById('log-price'), labelEl = document.getElementById('log-price-label');
+  const fxWrap = document.getElementById('log-fx-wrap'), fxEl = document.getElementById('log-fx');
   const prevEl = document.getElementById('log-preview');
   if (!sel || !prevEl) return;
 
@@ -1094,64 +1045,38 @@ function updateLogPreview() {
   if (newWrap) newWrap.style.display = isNew ? '' : 'none';
   const h = !isNew ? S.holdings.find(x => x.id === sel.value) : null;
   const activeCcy = isNew ? (newCcyEl?.value || 'USD') : (h?.ccy || 'GBP');
-
-  const type = typeEl.value;
-  const isDiv = type === 'Dividend';
+  const isDiv = typeEl.value === 'Dividend';
   if (unitsLabel) unitsLabel.style.display = isDiv ? 'none' : '';
-  if (labelEl && labelEl.childNodes[0]) {
-    labelEl.childNodes[0].textContent = `${isDiv ? 'Dividend total' : 'Price each'} (${ccySym(activeCcy)})`;
-  }
-  if (fxWrap) {
-    fxWrap.style.display = activeCcy !== 'GBP' ? '' : 'none';
-    if (fxEl) fxEl.placeholder = `Spot: ${fxRate(activeCcy) || '—'}`;
-  }
-  const units = +unitsEl.value || 0;
-  const price = +priceEl.value || 0;
-  const customFx = fxEl && +fxEl.value > 0 ? +fxEl.value : 0;
+  if (labelEl && labelEl.childNodes[0]) labelEl.childNodes[0].textContent = `${isDiv ? 'Dividend total' : 'Price each'} (${ccySym(activeCcy)})`;
+  if (fxWrap) { fxWrap.style.display = activeCcy !== 'GBP' ? '' : 'none'; if (fxEl) fxEl.placeholder = `Spot: ${fxRate(activeCcy) || '—'}`; }
+  const units = +unitsEl.value || 0, price = +priceEl.value || 0, customFx = fxEl && +fxEl.value > 0 ? +fxEl.value : 0;
   const rate = activeCcy === 'GBP' ? 1 : (customFx || fxRate(activeCcy));
   const gbp = rate ? (isDiv ? price : units * price) / rate : 0;
   prevEl.innerHTML = `<span>Estimated GBP value</span><span>£${gbp.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>`;
 }
 
 function updatePlanCardInPlace(mk) {
-  const m = getMetrics();
-  const amt = S.amt || 0;
-  const listAll = S.holdings.filter(h => h.market === mk);
-  const curV = sum(listAll, h => m.valMap.get(h.id) || 0);
-  const targetPct = S.split[mk] || 0;
-  const pot = amt * targetPct / 100;
-  const T = curV + pot;
-
-  const totalTgt = sum(listAll, h => +h.target || 0);
-  const tgtMsg = document.getElementById(`plan-tgt-msg-${mk}`);
+  const m = getMetrics(), amt = S.amt || 0, listAll = S.holdings.filter(h => h.market === mk);
+  const curV = sum(listAll, h => m.valMap.get(h.id) || 0), pot = amt * (S.split[mk] || 0) / 100, T = curV + pot;
+  const totalTgt = sum(listAll, h => +h.target || 0), tgtMsg = document.getElementById(`plan-tgt-msg-${mk}`);
   if (tgtMsg) {
     const diff = Math.round((100 - totalTgt) * 10) / 10;
-    tgtMsg.innerHTML = totalTgt === 0
-      ? 'Set Target % values below to split contributions.'
-      : diff === 0
-        ? '<span class="up">Targets total 100%</span>'
-        : `<span class="${diff < 0 ? 'dn' : ''}">Targets total ${Math.round(totalTgt * 10) / 10}% (${diff > 0 ? diff + '% left' : Math.abs(diff) + '% over'})</span>`;
+    tgtMsg.innerHTML = totalTgt === 0 ? 'Set Target % values below to split contributions.'
+      : diff === 0 ? '<span class="up">Targets total 100%</span>'
+      : `<span class="${diff < 0 ? 'dn' : ''}">Targets total ${Math.round(totalTgt * 10) / 10}% (${diff > 0 ? diff + '% left' : Math.abs(diff) + '% over'})</span>`;
   }
-
   const targeted = listAll.filter(h => +h.target > 0);
   const gaps = targeted.map(h => Math.max(0, T * (+h.target) / 100 - (m.valMap.get(h.id) || 0)));
   const G = sum(gaps, x => x) || 1;
   const allocMap = new Map(targeted.map((h, i) => [h.id, pot * gaps[i] / G]));
-
   for (const h of listAll) {
     const allocEl = document.getElementById(`plan-alloc-${h.id}`);
-    if (allocEl) {
-      const alloc = allocMap.get(h.id) || 0;
-      allocEl.textContent = S.privacy ? '••••' : '£' + alloc.toFixed(2);
-    }
+    if (allocEl) allocEl.textContent = S.privacy ? '••••' : '£' + (allocMap.get(h.id) || 0).toFixed(2);
   }
 }
 
 function viewPlan() {
-  const m = getMetrics();
-  const amt = S.amt || 0;
-  const totSplit = sum(Object.values(S.split), x => +x);
-  const diff = 100 - totSplit;
+  const m = getMetrics(), amt = S.amt || 0, totSplit = sum(Object.values(S.split), x => +x), diff = 100 - totSplit;
   let html = `
   <div class="brand"><div><span class="t-brand">Plan</span><small>This month’s money & targets</small></div></div>
   <div class="card pad">
@@ -1169,41 +1094,24 @@ function viewPlan() {
     const listAll = S.holdings.filter(h => h.market === mk);
     const curV = sum(listAll, h => m.valMap.get(h.id) || 0);
     const actualPct = m.totalV ? (curV / m.totalV * 100) : 0;
-    const targetPct = S.split[mk] || 0;
-    const pot = amt * targetPct / 100;
-
+    const targetPct = S.split[mk] || 0, pot = amt * targetPct / 100;
     html += `<div class="head"><h2>${mk}: <span id="plan-pot-${mk}">${money(pot)}</span></h2><small>${actualPct.toFixed(0)}% actual vs ${targetPct}% target</small></div>
-    <div class="card">
-      <div style="padding:12px 0 6px"><div class="bar" style="margin-top:0"><i style="width:${Math.min(100, actualPct)}%"></i></div></div>`;
-
+    <div class="card"><div style="padding:12px 0 6px"><div class="bar" style="margin-top:0"><i style="width:${Math.min(100, actualPct)}%"></i></div></div>`;
     if (mk === 'NGX') {
       html += `<div class="li" style="border-top:0"><div>Concentrate into the best entry.${!S.privacy && S.fx.NGN ? ` (~₦${Math.round(pot * S.fx.NGN).toLocaleString()})` : ''} Check the Watchlist.</div></div>`;
     } else {
-      const totalTgt = sum(listAll, h => +h.target || 0);
-      const tDiff = Math.round((100 - totalTgt) * 10) / 10;
-      const T = curV + pot;
+      const totalTgt = sum(listAll, h => +h.target || 0), tDiff = Math.round((100 - totalTgt) * 10) / 10, T = curV + pot;
       const targeted = listAll.filter(h => +h.target > 0);
       const gaps = targeted.map(h => Math.max(0, T * (+h.target) / 100 - (m.valMap.get(h.id) || 0)));
       const G = sum(gaps, x => x) || 1;
       const allocMap = new Map(targeted.map((h, i) => [h.id, pot * gaps[i] / G]));
-
       html += `<div style="display:flex;justify-content:space-between;align-items:center;padding:2px 0 8px">
         <small id="plan-tgt-msg-${mk}">${totalTgt === 0 ? 'Set Target % values below to split contributions.' : tDiff === 0 ? '<span class="up">Targets total 100%</span>' : `<span class="${tDiff < 0 ? 'dn' : ''}">Targets total ${Math.round(totalTgt * 10) / 10}% (${tDiff > 0 ? tDiff + '% left' : Math.abs(tDiff) + '% over'})</span>`}</small>
       </div>`;
-
-      html += listAll.map(h => {
-        const alloc = allocMap.get(h.id) || 0;
-        return `<div class="li">
-          <div>
-            <span class="t-item">${esc(h.name)}</span>
-            <small id="plan-alloc-${esc(h.id)}">${S.privacy ? '••••' : '£' + alloc.toFixed(2)}</small>
-          </div>
-          <label class="inline-pct">
-            <input type="number" inputmode="decimal" step="any" data-plan-tgt="${esc(h.id)}" data-mk="${mk}" value="${h.target || ''}" placeholder="0" aria-label="${esc(h.name)} target %">
-            <small>%</small>
-          </label>
-        </div>`;
-      }).join('') || '<div class="li"><div>No holdings in this market yet.</div></div>';
+      html += listAll.map(h => `<div class="li">
+        <div><span class="t-item">${esc(h.name)}</span><small id="plan-alloc-${esc(h.id)}">${S.privacy ? '••••' : '£' + (allocMap.get(h.id) || 0).toFixed(2)}</small></div>
+        <label class="inline-pct"><input type="number" inputmode="decimal" step="any" data-plan-tgt="${esc(h.id)}" data-mk="${mk}" value="${h.target || ''}" placeholder="0" aria-label="${esc(h.name)} target %"><small>%</small></label>
+      </div>`).join('') || '<div class="li"><div>No holdings in this market yet.</div></div>';
     }
     html += `</div>`;
   }
@@ -1216,23 +1124,14 @@ function viewGoals() {
   <div class="brand"><div><span class="t-brand">Goals</span><small>Track share or unit targets</small></div>
   <button class="ghost" data-tab="More">‹ Back</button></div>
   ${S.goals.map(gl => {
-    const h = S.holdings.find(x => x.name === gl.holdingName);
-    const cur = h ? (h.units || 0) : 0;
-    const tgt = +gl.target || 1;
-    const p = Math.min(cur / tgt * 100, 100);
+    const h = S.holdings.find(x => x.name === gl.holdingName), cur = h ? (h.units || 0) : 0, tgt = +gl.target || 1, p = Math.min(cur / tgt * 100, 100);
     return `<div class="card pad" style="margin-bottom:10px">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-        <span class="t-item">${esc(gl.label)}</span>
-        <button class="danger" data-del-goal="${esc(gl.id)}">Remove</button>
+        <span class="t-item">${esc(gl.label)}</span><button class="danger" data-del-goal="${esc(gl.id)}">Remove</button>
       </div>
       <div class="form-grid">
         <label>Goal name<input data-goal="${esc(gl.id)}.label" value="${esc(gl.label)}"></label>
-        <label>Holding
-          <select data-goal="${esc(gl.id)}.holdingName">
-            ${names.map(n => `<option${n === gl.holdingName ? ' selected' : ''}>${esc(n)}</option>`).join('')}
-            ${!names.includes(gl.holdingName) ? `<option selected>${esc(gl.holdingName)}</option>` : ''}
-          </select>
-        </label>
+        <label>Holding<select data-goal="${esc(gl.id)}.holdingName">${names.map(n => `<option${n === gl.holdingName ? ' selected' : ''}>${esc(n)}</option>`).join('')}${!names.includes(gl.holdingName) ? `<option selected>${esc(gl.holdingName)}</option>` : ''}</select></label>
         <label>Target units<input type="number" inputmode="decimal" step="any" data-goal="${esc(gl.id)}.target" value="${gl.target || ''}"></label>
         <div style="display:flex;flex-direction:column;justify-content:flex-end">
           <small>${S.privacy ? '••••' : cur.toLocaleString('en-GB')} / ${S.privacy ? '••••' : tgt.toLocaleString('en-GB')} (${(cur / tgt * 100).toFixed(0)}%)</small>
@@ -1245,15 +1144,9 @@ function viewGoals() {
     <h2 style="font-size:1.02rem;margin-bottom:10px">Add new goal</h2>
     <div class="form-grid">
       <label>Goal name<input id="new-goal-label" placeholder="e.g. NVDA 50 shares"></label>
-      <label>Holding
-        <select id="new-goal-holding">
-          ${names.map(n => `<option>${esc(n)}</option>`).join('') || '<option value="">Add a holding first</option>'}
-        </select>
-      </label>
+      <label>Holding<select id="new-goal-holding">${names.map(n => `<option>${esc(n)}</option>`).join('') || '<option value="">Add a holding first</option>'}</select></label>
       <label>Target units<input type="number" inputmode="decimal" step="any" id="new-goal-target" placeholder="e.g. 50"></label>
-      <div style="display:flex;align-items:flex-end">
-        <button class="go" data-do="add-goal" style="width:100%">Add goal</button>
-      </div>
+      <div style="display:flex;align-items:flex-end"><button class="go" data-do="add-goal" style="width:100%">Add goal</button></div>
     </div>
   </div>`;
 }
@@ -1266,13 +1159,8 @@ function viewProjects() {
     ${projects.map(p => {
       const active = p.id === activeProjectId;
       return `<div class="li">
-        <div>
-          <span class="t-item">${esc(p.name)}</span>
-          <small>${active ? 'Currently open' : 'Saved locally'}</small>
-        </div>
-        ${active
-          ? '<span class="badge">Active</span>'
-          : `<button class="ghost" data-switch-project="${esc(p.id)}">Open</button>`}
+        <div><span class="t-item">${esc(p.name)}</span><small>${active ? 'Currently open' : 'Saved locally'}</small></div>
+        ${active ? '<span class="badge">Active</span>' : `<button class="ghost" data-switch-project="${esc(p.id)}">Open</button>`}
         ${projects.length > 1 ? `<button class="danger" data-del-project="${esc(p.id)}" aria-label="Delete ${esc(p.name)}">×</button>` : ''}
       </div>`;
     }).join('')}
@@ -1304,15 +1192,10 @@ function viewWatch() {
   <div class="brand"><div><span class="t-brand">Watchlist</span><small>Entry targets</small></div>
   <button class="ghost" data-tab="More">‹ Back</button></div>
   ${S.watch.map((w, i) => {
-    const tgt = +w[2] || 0, now = +w[3] || 0;
-    const inZone = tgt && now && now <= tgt;
-    const away = tgt && now ? ((now - tgt) / tgt * 100) : null;
+    const tgt = +w[2] || 0, now = +w[3] || 0, inZone = tgt && now && now <= tgt, away = tgt && now ? ((now - tgt) / tgt * 100) : null;
     return `<div class="card" style="padding:14px 16px;margin-bottom:10px">
       <div class="li" style="padding:0 0 10px">
-        <div>
-          <span class="t-item">${esc(w[0])}</span>
-          <small>${esc(w[1])}${away !== null ? ` · ${away > 0 ? '+' : ''}${away.toFixed(1)}% vs target` : ''}</small>
-        </div>
+        <div><span class="t-item">${esc(w[0])}</span><small>${esc(w[1])}${away !== null ? ` · ${away > 0 ? '+' : ''}${away.toFixed(1)}% vs target` : ''}</small></div>
         ${inZone ? '<span class="badge">Buy zone</span>' : ''}
         <button class="danger" data-del-watch="${i}" aria-label="Remove ${esc(w[0])}">×</button>
       </div>
@@ -1332,13 +1215,10 @@ function viewWatch() {
 }
 
 function viewFuture() {
-  const y = Math.min(40, Math.max(1, S.yrs || 10));
-  const r = S.ret ?? 7;
-  const m = S.amt || 0;
+  const y = Math.min(40, Math.max(1, S.yrs || 10)), r = S.ret ?? 7, m = S.amt || 0;
   let v = sum(S.holdings, val), paid = v, rows = '';
   for (let i = 1; i <= y * 12; i++) {
-    v = v * (1 + r / 1200) + m;
-    paid += m;
+    v = v * (1 + r / 1200) + m; paid += m;
     if (i % 12 === 0) rows += `<div class="li"><div><span class="t-item">Year ${i / 12}</span></div><span class="t-val">${money(v)} <small style="display:inline">from ${money(paid)}</small></span></div>`;
   }
   return `
@@ -1374,7 +1254,7 @@ function viewRates() {
   return `
   <div class="brand"><div><span class="t-brand">Rates & insights</span></div>
   <button class="ghost" data-tab="More">‹ Back</button></div>
-  <div class="card pad"><h2 style="margin:0 0 10px;font-size:1.05rem">Exchange rates</h2>${ratesForm()}</div>
+  <div class="card pad"><h2 style="margin:0 0 10px;font-size:1.05rem">Exchange rates & APIs</h2>${ratesForm()}</div>
   <div class="head"><h2>Do next</h2></div>
   <div class="card">${notes.map(n => `<div class="li"><div>${n}</div></div>`).join('') || '<div class="li"><div>Nothing needs action. Stick to the plan.</div></div>'}</div>`;
 }
@@ -1405,39 +1285,22 @@ const TABS = [
 ];
 
 function syncOpenAssets() {
-  document.querySelectorAll('#view details[data-hid]').forEach(el => {
-    el.open = el.dataset.hid === openAssetId;
-  });
+  document.querySelectorAll('#view details[data-hid]').forEach(el => { el.open = el.dataset.hid === openAssetId; });
 }
 
 function updateAssetCardInPlace(id) {
-  const m = getMetrics();
-  const h = S.holdings.find(x => x.id === id);
+  const m = getMetrics(), h = S.holdings.find(x => x.id === id);
   if (!h) return;
   const v = m.valMap.get(h.id) || 0, c = m.costMap.get(h.id) || 0, g = v - c;
-  const marketList = S.holdings.filter(x => x.market === h.market);
-  const T = sum(marketList, x => m.valMap.get(x.id) || 0);
+  const T = sum(S.holdings.filter(x => x.market === h.market), x => m.valMap.get(x.id) || 0);
   const w = T ? v / T * 100 : 0;
-
-  const valEl = document.getElementById(`hval-${id}`);
-  const gEl = document.getElementById(`hg-${id}`);
-  const subEl = document.getElementById(`hsub-${id}`);
-  const ageEl = document.getElementById(`hage-${id}`);
-  const msEl = document.getElementById(`ms-${h.market}`);
+  const valEl = document.getElementById(`hval-${id}`), gEl = document.getElementById(`hg-${id}`);
+  const subEl = document.getElementById(`hsub-${id}`), ageEl = document.getElementById(`hage-${id}`), msEl = document.getElementById(`ms-${h.market}`);
   if (valEl) valEl.textContent = money(v);
-  if (gEl) {
-    gEl.textContent = S.privacy ? '••••' : (g < 0 ? '' : '+') + money(g);
-    gEl.className = g < 0 ? 'dn' : 'up';
-  }
-  if (subEl) {
-    subEl.textContent = h.target
-      ? `${w.toFixed(0)}% of ${h.target}% target`
-      : `${S.privacy ? '•••' : (h.units || 0).toLocaleString()} units · ${h.ccy}`;
-  }
+  if (gEl) { gEl.textContent = S.privacy ? '••••' : (g < 0 ? '' : '+') + money(g); gEl.className = g < 0 ? 'dn' : 'up'; }
+  if (subEl) subEl.textContent = h.target ? `${w.toFixed(0)}% of ${h.target}% target` : `${S.privacy ? '•••' : (h.units || 0).toLocaleString()} units · ${h.ccy}`;
   if (ageEl) ageEl.textContent = ageText(h.updated);
-  if (msEl) {
-    msEl.textContent = `${money(T)}${m.totalV ? ' · ' + Math.round(T / m.totalV * 100) + '%' : ''}`;
-  }
+  if (msEl) msEl.textContent = `${money(T)}${m.totalV ? ' · ' + Math.round(T / m.totalV * 100) + '%' : ''}`;
 }
 
 function render() {
@@ -1459,74 +1322,42 @@ document.addEventListener('toggle', e => {
   const id = details.dataset.hid;
   if (details.open) {
     openAssetId = id;
-    document.querySelectorAll('#view details[data-hid][open]').forEach(el => {
-      if (el !== details) el.open = false;
-    });
-  } else if (openAssetId === id) {
-    openAssetId = null;
-  }
+    document.querySelectorAll('#view details[data-hid][open]').forEach(el => { if (el !== details) el.open = false; });
+  } else if (openAssetId === id) { openAssetId = null; }
 }, true);
 
 function handleChartScrub(clientX) {
-  const wrap = document.getElementById('chart-wrap');
-  const cursor = document.getElementById('chart-cursor');
-  const dot = document.getElementById('chart-dot');
-  const lbl = document.getElementById('chart-label');
-  const dlt = document.getElementById('chart-delta');
+  const wrap = document.getElementById('chart-wrap'), cursor = document.getElementById('chart-cursor');
+  const dot = document.getElementById('chart-dot'), lbl = document.getElementById('chart-label'), dlt = document.getElementById('chart-delta');
   if (!wrap || !cursor || chartPtsCache.length < 2) return;
   const rect = wrap.getBoundingClientRect();
   const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
   const idx = Math.round(ratio * (chartPtsCache.length - 1));
   const [date, valAt] = chartPtsCache[idx];
-  const vals = chartPtsCache.map(x => x[1]);
-  const lo = Math.min(...vals), hi = Math.max(...vals), d = hi - lo || 1;
-  const x = (idx / (chartPtsCache.length - 1) * 100).toFixed(2);
-  const y = (48 - (valAt - lo) / d * 42).toFixed(2);
-  cursor.setAttribute('x1', x);
-  cursor.setAttribute('x2', x);
-  cursor.setAttribute('opacity', '0.6');
-  if (dot) {
-    dot.setAttribute('cx', x);
-    dot.setAttribute('cy', y);
-    dot.setAttribute('opacity', '1');
-  }
-  lbl.textContent = date;
-  dlt.textContent = money(valAt);
-  dlt.className = 'delta';
+  const vals = chartPtsCache.map(x => x[1]), lo = Math.min(...vals), hi = Math.max(...vals), d = hi - lo || 1;
+  const x = (idx / (chartPtsCache.length - 1) * 100).toFixed(2), y = (48 - (valAt - lo) / d * 42).toFixed(2);
+  cursor.setAttribute('x1', x); cursor.setAttribute('x2', x); cursor.setAttribute('opacity', '0.6');
+  if (dot) { dot.setAttribute('cx', x); dot.setAttribute('cy', y); dot.setAttribute('opacity', '1'); }
+  lbl.textContent = date; dlt.textContent = money(valAt); dlt.className = 'delta';
 }
 
 function resetChartScrub() {
-  const cursor = document.getElementById('chart-cursor');
-  const dot = document.getElementById('chart-dot');
-  const lbl = document.getElementById('chart-label');
-  const dlt = document.getElementById('chart-delta');
+  const cursor = document.getElementById('chart-cursor'), dot = document.getElementById('chart-dot');
+  const lbl = document.getElementById('chart-label'), dlt = document.getElementById('chart-delta');
   if (cursor) cursor.setAttribute('opacity', '0');
   if (dot) dot.setAttribute('opacity', '0');
   if (lbl) lbl.textContent = chartDefaultMeta.label;
-  if (dlt) {
-    dlt.textContent = chartDefaultMeta.text;
-    dlt.className = chartDefaultMeta.cls;
-  }
+  if (dlt) { dlt.textContent = chartDefaultMeta.text; dlt.className = chartDefaultMeta.cls; }
 }
 
-document.addEventListener('pointermove', e => {
-  if (e.target.closest('#chart-wrap')) handleChartScrub(e.clientX);
-});
-document.addEventListener('pointerup', e => {
-  if (e.target.closest('#chart-wrap')) resetChartScrub();
-});
-document.addEventListener('pointerleave', e => {
-  if (e.target.id === 'chart-wrap' || e.target.closest?.('#chart-wrap')) resetChartScrub();
-}, true);
+document.addEventListener('pointermove', e => { if (e.target.closest('#chart-wrap')) handleChartScrub(e.clientX); });
+document.addEventListener('pointerup', e => { if (e.target.closest('#chart-wrap')) resetChartScrub(); });
+document.addEventListener('pointerleave', e => { if (e.target.id === 'chart-wrap' || e.target.closest?.('#chart-wrap')) resetChartScrub(); }, true);
 
 function exportCsv() {
   const rows = [['Section', 'Date', 'Market', 'Name', 'Currency', 'Units', 'AvgCost', 'Price', 'ValueGBP', 'Type', 'RealizedPnL']];
-  for (const h of S.holdings) {
-    rows.push(['Holding', today(), h.market, h.name, h.ccy, h.units, h.avg, h.price, val(h).toFixed(2), '', '']);
-  }
-  for (const l of S.log) {
-    rows.push(['Log', l.date, '', l.name, 'GBP', '', '', '', (l.gbp || 0).toFixed(2), l.type, (l.realized || 0).toFixed(2)]);
-  }
+  for (const h of S.holdings) rows.push(['Holding', today(), h.market, h.name, h.ccy, h.units, h.avg, h.price, val(h).toFixed(2), '', '']);
+  for (const l of S.log) rows.push(['Log', l.date, '', l.name, 'GBP', '', '', '', (l.gbp || 0).toFixed(2), l.type, (l.realized || 0).toFixed(2)]);
   const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
@@ -1536,50 +1367,34 @@ function exportCsv() {
 }
 
 document.addEventListener('click', e => {
-  if (e.target.dataset.closeSheet && e.target.classList.contains('sheet-backdrop')) {
-    detailHoldingId = null;
-    renderSheet();
-    return;
-  }
+  if (e.target.dataset.closeSheet && e.target.classList.contains('sheet-backdrop')) { detailHoldingId = null; renderSheet(); return; }
   const closeBtn = e.target.closest('[data-close-sheet]');
-  if (closeBtn && closeBtn.tagName === 'BUTTON') {
-    detailHoldingId = null;
-    renderSheet();
-    return;
-  }
+  if (closeBtn && closeBtn.tagName === 'BUTTON') { detailHoldingId = null; renderSheet(); return; }
   const tabBtn = e.target.closest('[data-detail-tab]');
   if (tabBtn) {
-    detailTab = tabBtn.dataset.detailTab;
-    renderSheet();
+    detailTab = tabBtn.dataset.detailTab; renderSheet();
     const h = S.holdings.find(x => x.id === detailHoldingId);
     if (h) fetchFinnhubDetail(h);
     return;
   }
   const detailBtn = e.target.closest('[data-detail]');
-  if (detailBtn) {
-    openDetail(detailBtn.dataset.detail, 'Chart');
-    return;
-  }
+  if (detailBtn) { openDetail(detailBtn.dataset.detail, 'Chart'); return; }
 
   const t = e.target.closest('[data-tab],[data-do],[data-ccy],[data-privacy],[data-range],[data-filter],[data-buy],[data-del-holding],[data-del-watch],[data-del-goal],[data-switch-project],[data-del-project]');
   if (!t) return;
   const d = t.dataset;
 
-  if (d.switchProject) {
-    switchProject(d.switchProject);
-    return;
-  } else if (d.delProject) {
+  if (d.do === 'refresh-prices') { refreshAllPrices(); return; }
+  if (d.do === 'bulk-ngx') { applyBulkNgxPrices(); return; }
+  if (d.switchProject) { switchProject(d.switchProject); return; }
+  else if (d.delProject) {
     if (projects.length <= 1) return;
     const p = projects.find(x => x.id === d.delProject);
     if (!confirm(`Delete project "${p?.name || ''}" and its saved data?`)) return;
     projects = projects.filter(x => x.id !== d.delProject);
     try { localStorage.removeItem(projectKey(d.delProject)); } catch (_) {}
-    if (activeProjectId === d.delProject) {
-      activeProjectId = projects[0].id;
-      S = loadProjectState(activeProjectId);
-    }
-    saveProjectsMeta();
-    toast('Project deleted');
+    if (activeProjectId === d.delProject) { activeProjectId = projects[0].id; S = loadProjectState(activeProjectId); }
+    saveProjectsMeta(); toast('Project deleted');
   } else if (d.do === 'add-project' || d.do === 'dup-project') {
     const name = document.getElementById('new-project-name')?.value.trim();
     if (!name) return toast('Enter a project name');
@@ -1588,13 +1403,9 @@ document.addEventListener('click', e => {
     newState.tab = 'Home';
     projects.push({ id, name });
     try { localStorage.setItem(projectKey(id), JSON.stringify(newState)); } catch (_) {}
-    saveProjectsMeta();
-    switchProject(id);
-    return;
-  } else if (d.delGoal) {
-    S.goals = S.goals.filter(g => g.id !== d.delGoal);
-    toast('Goal removed');
-  } else if (d.do === 'add-goal') {
+    saveProjectsMeta(); switchProject(id); return;
+  } else if (d.delGoal) { S.goals = S.goals.filter(g => g.id !== d.delGoal); toast('Goal removed'); }
+  else if (d.do === 'add-goal') {
     const label = document.getElementById('new-goal-label')?.value.trim();
     const holdingName = document.getElementById('new-goal-holding')?.value;
     const target = +document.getElementById('new-goal-target')?.value;
@@ -1602,40 +1413,20 @@ document.addEventListener('click', e => {
     if (!target || target <= 0) return toast('Enter a target number of units');
     S.goals.push({ id: uid(), label: label || `${holdingName} goal`, holdingName, target });
     toast('Goal added');
-  } else if (d.buy) {
-    preselectedHoldingId = d.buy;
-    S.tab = 'Activity';
-    window.scrollTo(0, 0);
-  } else if (d.delHolding) {
+  } else if (d.buy) { preselectedHoldingId = d.buy; S.tab = 'Activity'; window.scrollTo(0, 0); }
+  else if (d.delHolding) {
     const idx = S.holdings.findIndex(x => x.id === d.delHolding);
-    if (idx !== -1) {
-      const removed = S.holdings.splice(idx, 1)[0];
-      if (openAssetId === removed?.id) openAssetId = null;
-      toast('Removed');
-    }
-  } else if (d.delWatch !== undefined) {
-    S.watch.splice(+d.delWatch, 1);
-    toast('Removed from watchlist');
-  } else if (d.tab) {
-    S.tab = d.tab;
-    window.scrollTo(0, 0);
-  } else if (d.filter) {
-    assetFilter = d.filter;
-  } else if (d.privacy !== undefined) {
-    S.privacy = !S.privacy;
-    save();
-    render();
-    toast(S.privacy ? 'Balances hidden' : 'Balances visible');
-    return;
-  } else if (d.ccy) {
+    if (idx !== -1) { const removed = S.holdings.splice(idx, 1)[0]; if (openAssetId === removed?.id) openAssetId = null; toast('Removed'); }
+  } else if (d.delWatch !== undefined) { S.watch.splice(+d.delWatch, 1); toast('Removed from watchlist'); }
+  else if (d.tab) { S.tab = d.tab; window.scrollTo(0, 0); }
+  else if (d.filter) { assetFilter = d.filter; }
+  else if (d.privacy !== undefined) { S.privacy = !S.privacy; save(); render(); toast(S.privacy ? 'Balances hidden' : 'Balances visible'); return; }
+  else if (d.ccy) {
     if (S.ccy === 'GBP' && !S.fx.NGN) { toast('Enter the naira rate first'); return; }
     S.ccy = S.ccy === 'NGN' ? 'GBP' : 'NGN';
-  } else if (d.range) {
-    S.range = d.range;
-  } else if (d.do === 'reset-split') {
-    S.split = { ISA: 60, NGX: 30, Crypto: 10 };
-    toast('Split reset to 60 / 30 / 10');
-  } else if (d.do === 'add-holding') {
+  } else if (d.range) { S.range = d.range; }
+  else if (d.do === 'reset-split') { S.split = { ISA: 60, NGX: 30, Crypto: 10 }; toast('Split reset to 60 / 30 / 10'); }
+  else if (d.do === 'add-holding') {
     const name = document.getElementById('new-name')?.value.trim();
     if (!name) return toast('Enter a name');
     const units = +document.getElementById('new-units')?.value || 0;
@@ -1644,12 +1435,8 @@ document.addEventListener('click', e => {
     const ccy = document.getElementById('new-ccy').value;
     const market = document.getElementById('new-market').value;
     const id = uid();
-    S.holdings.push({
-      id, market, name, ccy,
-      target, units, avg, price: avg, gp: 0, note: '', updated: units > 0 || avg > 0 ? Date.now() : 0
-    });
-    openAssetId = id;
-    toast(`${name} added`);
+    S.holdings.push({ id, market, name, ccy, target, units, avg, price: avg, gp: 0, note: '', updated: units > 0 || avg > 0 ? Date.now() : 0 });
+    openAssetId = id; toast(`${name} added`);
   } else if (d.do === 'log') {
     const selVal = document.getElementById('log-h')?.value;
     let h = selVal !== '__new__' ? S.holdings.find(item => item.id === selVal) : null;
@@ -1658,7 +1445,6 @@ document.addEventListener('click', e => {
     const price = +document.getElementById('log-price').value;
     const customFx = +document.getElementById('log-fx')?.value || 0;
     const date = document.getElementById('log-date').value || today();
-
     if (selVal === '__new__') {
       const newName = document.getElementById('log-new-name')?.value.trim();
       if (!newName) return toast('Enter a name for the new stock');
@@ -1669,13 +1455,9 @@ document.addEventListener('click', e => {
       if (!price || price <= 0) return toast('Enter a price or dividend amount');
       if (type === 'Buy' && (!units || units <= 0)) return toast('Enter units');
       if (newCcy !== 'GBP' && !customFx && !S.fx[newCcy]) return toast('Enter exchange rates first');
-      h = {
-        id: uid(), market: newMarket, name: newName, ccy: newCcy,
-        target: newTarget, units: 0, avg: 0, price: type === 'Buy' ? price : 0, gp: 0, note: '', updated: 0
-      };
+      h = { id: uid(), market: newMarket, name: newName, ccy: newCcy, target: newTarget, units: 0, avg: 0, price: type === 'Buy' ? price : 0, gp: 0, note: '', updated: 0 };
       S.holdings.push(h);
     }
-
     if (!h) return;
     if (!price || price <= 0) return toast('Enter a price or dividend amount');
     if ((type === 'Buy' || type === 'Sell') && (!units || units <= 0)) return toast('Enter units');
@@ -1685,7 +1467,6 @@ document.addEventListener('click', e => {
     const gbp = (type === 'Dividend' ? price : units * price) / rate;
     const prev = (type === 'Buy' || type === 'Sell') ? [h.id, h.units, h.avg, h.gp, h.updated] : null;
     let realized = 0;
-
     if (type === 'Buy') {
       const newUnits = h.units + units;
       h.avg = newUnits ? (h.units * h.avg + units * price) / newUnits : price;
@@ -1705,11 +1486,7 @@ document.addEventListener('click', e => {
     toast(type === 'Sell' ? `Sold (${realized >= 0 ? '+' : ''}${money(realized)})` : 'Recorded');
   } else if (d.do === 'undo') {
     const x = S.log.pop();
-    if (x?.prev) {
-      const [id, u, a, gp, upd] = x.prev;
-      const h = S.holdings.find(item => item.id === id);
-      if (h) { h.units = u; h.avg = a; h.gp = gp; h.updated = upd || 0; }
-    }
+    if (x?.prev) { const [id, u, a, gp, upd] = x.prev; const h = S.holdings.find(item => item.id === id); if (h) { h.units = u; h.avg = a; h.gp = gp; h.updated = upd || 0; } }
     toast('Undone');
   } else if (d.do === 'add-watch') {
     const name = document.getElementById('w-name')?.value.trim();
@@ -1719,96 +1496,58 @@ document.addEventListener('click', e => {
   } else if (d.do === 'add-rule') {
     const txt = document.getElementById('new-rule')?.value.trim();
     if (!txt) return;
-    S.rules.push([txt, false]);
-    toast('Rule added');
+    S.rules.push([txt, false]); toast('Rule added');
   } else if (d.do === 'download') {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' }));
     a.download = `portfolio-${getActiveProject().name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${today()}.json`;
-    a.click();
-    toast('Backup downloaded');
-    return;
-  } else if (d.do === 'export-csv') {
-    exportCsv();
-    return;
-  } else if (d.do === 'snap-now') {
-    autoSnap();
-    toast('Snapshot saved');
-  } else return;
+    a.click(); toast('Backup downloaded'); return;
+  } else if (d.do === 'export-csv') { exportCsv(); return; }
+  else if (d.do === 'snap-now') { autoSnap(); toast('Snapshot saved'); }
+  else return;
 
-  autoSnap();
-  save();
-  render();
+  autoSnap(); save(); render();
 });
 
 document.addEventListener('change', e => {
   const t = e.target;
-  if (t.dataset.noteHid) {
-    const h = S.holdings.find(item => item.id === t.dataset.noteHid);
-    if (h) { h.note = t.value; save(); toast('Note saved'); }
-    return;
-  }
-  if (t.dataset.finnhub !== undefined) {
-    S.finnhubKey = t.value.trim();
-    detailApiCache = {};
-    save();
-    toast('Finnhub key saved');
-    return;
-  }
+  if (t.dataset.noteHid) { const h = S.holdings.find(item => item.id === t.dataset.noteHid); if (h) { h.note = t.value; save(); toast('Note saved'); } return; }
+  if (t.dataset.finnhub !== undefined) { S.finnhubKey = t.value.trim(); detailApiCache = {}; save(); toast('Finnhub key saved'); return; }
+  if (t.dataset.ngxUrl !== undefined) { S.ngxApiUrl = t.value.trim(); save(); toast('NGX API URL saved'); return; }
+  if (t.dataset.ngxKey !== undefined) { S.ngxApiKey = t.value.trim(); save(); toast('NGX API key saved'); return; }
   if (t.id === 'log-h' || t.id === 'log-type' || t.id === 'log-new-ccy') { updateLogPreview(); return; }
   if (t.dataset.planTgt) {
-    const id = t.dataset.planTgt;
-    const mk = t.dataset.mk;
-    const h = S.holdings.find(item => item.id === id);
+    const h = S.holdings.find(item => item.id === t.dataset.planTgt);
     if (!h) return;
-    const num = +t.value;
-    h.target = isNaN(num) || num < 0 ? 0 : num;
-    save();
-    updatePlanCardInPlace(mk);
-    return;
+    const num = +t.value; h.target = isNaN(num) || num < 0 ? 0 : num;
+    save(); updatePlanCardInPlace(t.dataset.mk); return;
   }
   if (t.dataset.goal) {
     const [id, field] = t.dataset.goal.split('.');
     const gl = S.goals.find(g => g.id === id);
     if (!gl) return;
-    if (field === 'target') {
-      gl.target = Math.max(1, +t.value || 1);
-    } else {
-      gl[field] = t.value;
-    }
-    save();
-    render();
-    return;
+    gl[field] = field === 'target' ? Math.max(1, +t.value || 1) : t.value;
+    save(); render(); return;
   }
   if (t.dataset.hk) {
     const [id, field] = t.dataset.hk.split('.');
     const h = S.holdings.find(item => item.id === id);
     if (!h) return;
-    const num = +t.value;
-    h[field] = isNaN(num) ? 0 : num;
+    const num = +t.value; h[field] = isNaN(num) ? 0 : num;
     if (field === 'price') h.updated = Date.now();
-    autoSnap();
-    save();
-    updateAssetCardInPlace(id);
-    return;
+    autoSnap(); save(); updateAssetCardInPlace(id); return;
   } else if (t.dataset.k) {
-    const path = t.dataset.k.split('.');
-    let obj = S;
+    const path = t.dataset.k.split('.'); let obj = S;
     for (let i = 0; i < path.length - 1; i++) obj = obj[path[i]];
-    const last = path[path.length - 1];
-    const num = +t.value;
-    obj[last] = isNaN(num) ? 0 : num;
+    const num = +t.value; obj[path[path.length - 1]] = isNaN(num) ? 0 : num;
     if (path[0] === 'yrs') S.yrs = Math.min(40, Math.max(1, Math.round(S.yrs) || 10));
-    autoSnap();
-    save();
+    autoSnap(); save();
     if (path[0] === 'split' || path[0] === 'amt') {
       const msgEl = document.getElementById('plan-split-msg');
       if (msgEl) {
-        const totSplit = sum(Object.values(S.split), x => +x);
-        const diff = 100 - totSplit;
+        const totSplit = sum(Object.values(S.split), x => +x), diff = 100 - totSplit;
         msgEl.innerHTML = totSplit !== 100
-          ? `<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><p class="${diff < 0 ? 'dn' : ''}" style="font-size:.86rem">${diff > 0 ? `${diff}% unallocated` : `${Math.abs(diff)}% over 100%`}</p><button class="ghost" data-do="reset-split">Reset</button></div>`
-          : '';
+          ? `<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><p class="${diff < 0 ? 'dn' : ''}" style="font-size:.86rem">${diff > 0 ? `${diff}% unallocated` : `${Math.abs(diff)}% over 100%`}</p><button class="ghost" data-do="reset-split">Reset</button></div>` : '';
       }
       for (const mk of ['ISA', 'NGX', 'Crypto']) {
         const potEl = document.getElementById(`plan-pot-${mk}`);
@@ -1820,42 +1559,27 @@ document.addEventListener('change', e => {
   } else if (t.dataset.fx) {
     const v = +t.value;
     if (v && v <= 0) { toast('Enter a positive number'); return; }
-    S.fx[t.dataset.fx] = v || 0;
-    autoSnap();
-    save();
-    return;
-  } else if (t.dataset.rule != null) {
-    S.rules[t.dataset.rule][1] = t.checked;
-  } else if (t.id === 'restore-file' && t.files[0]) {
+    S.fx[t.dataset.fx] = v || 0; autoSnap(); save(); return;
+  } else if (t.dataset.rule != null) { S.rules[t.dataset.rule][1] = t.checked; }
+  else if (t.id === 'restore-file' && t.files[0]) {
     if (!confirm('Replace current project data with this backup file?')) { t.value = ''; return; }
     t.files[0].text().then(txt => {
       try {
         const data = JSON.parse(txt);
         if (!Array.isArray(data.holdings)) throw 0;
-        S = normalizeState(data, true);
-        openAssetId = null;
-        detailHoldingId = null;
-        save();
-        render();
-        toast('Restored');
-      } catch {
-        toast('Not a valid backup file');
-      }
+        S = normalizeState(data, true); openAssetId = null; detailHoldingId = null;
+        save(); render(); toast('Restored');
+      } catch { toast('Not a valid backup file'); }
     });
     return;
   } else return;
-  autoSnap();
-  save();
+  autoSnap(); save();
 });
 
 document.addEventListener('input', e => {
-  if (e.target.id === 'log-units' || e.target.id === 'log-price' || e.target.id === 'log-fx') {
-    updateLogPreview();
-    return;
-  }
+  if (e.target.id === 'log-units' || e.target.id === 'log-price' || e.target.id === 'log-fx') { updateLogPreview(); return; }
   if (e.target.id !== 'q') return;
-  const q = e.target.value.trim().toLowerCase();
-  const box = document.getElementById('found');
+  const q = e.target.value.trim().toLowerCase(), box = document.getElementById('found');
   if (!box) return;
   if (!q) { box.innerHTML = ''; return; }
   const hits = S.holdings.filter(h => h.name.toLowerCase().includes(q));

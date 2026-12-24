@@ -260,7 +260,7 @@ details .foot {
   position: fixed; left: 16px; right: 16px; bottom: calc(100px + var(--safe-b));
   max-width: 448px; margin: 0 auto;
   background: var(--ink); color: var(--bg); padding: 12px 16px; border-radius: 14px;
-  text-align: center; z-index: 30; font-size: .95rem; opacity: 0; pointer-events: none; transition: opacity .25s;
+  text-align: center; z-index: 40; font-size: .95rem; opacity: 0; pointer-events: none; transition: opacity .25s;
 }
 .toast.show { opacity: 1; }
 nav {
@@ -285,12 +285,43 @@ nav svg { width: 22px; height: 22px; display: block; margin: 0 auto 2px; fill: n
 .menu::after { content: '›'; float: right; color: var(--mute); font-size: 1.25rem; line-height: 1; }
 .badge { font-size: .68rem; font-weight: 500; padding: 3px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); letter-spacing: .015em; }
 .delta { font-size: 1rem; font-weight: 500; letter-spacing: -.015em; }
+
+/* Stock Detail Sheet */
+.sheet-backdrop {
+  position: fixed; inset: 0; background: #00000070; z-index: 30;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.sheet {
+  width: 100%; max-width: 540px; max-height: 88dvh; overflow-y: auto;
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 24px 24px 0 0; padding: 18px 18px calc(24px + var(--safe-b));
+  box-shadow: 0 -10px 32px #00000035;
+}
+.sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+.sheet-tabs { display: flex; gap: 6px; margin-bottom: 14px; }
+.sheet-tab {
+  flex: 1; min-height: 36px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--mute); font-size: .84rem; box-shadow: none;
+}
+.sheet-tab.on { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 500; }
+.link-list { display: grid; gap: 8px; margin-top: 10px; }
+.ext-link {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--ink); text-decoration: none; font-size: .92rem;
+}
+.ext-link::after { content: '↗'; color: var(--mute); }
+.news-item { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.news-item:last-child { border-bottom: 0; }
+.news-item a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: .94rem; display: block; }
+.news-item a:hover { color: var(--accent); }
 </style>
 </head>
 <body>
 <main class="main">
   <div id="view"></div>
 </main>
+<div id="sheet-root"></div>
 <nav id="nav"></nav>
 <div id="toast" class="toast" role="status"></div>
 
@@ -309,6 +340,9 @@ let openAssetId = null;
 let preselectedHoldingId = null;
 let projects = [];
 let activeProjectId = 'default';
+let detailHoldingId = null;
+let detailTab = 'Chart';
+let detailApiCache = {};
 
 const eyeIcon = hidden => hidden
   ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.77 21.77 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a21.85 21.85 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`
@@ -334,7 +368,7 @@ function mkDet(market, ccy, list) {
   const now = Date.now();
   return list.map(([n, t, units = 0, avg = 0, price = 0]) => ({
     id: uid(), market, name: n, ccy, target: t || 0,
-    units, avg, price, gp: 0,
+    units, avg, price, gp: 0, note: '',
     updated: units > 0 ? now : 0
   }));
 }
@@ -346,6 +380,7 @@ const seedEmpty = () => ({
   privacy: false,
   range: 'ALL',
   fx: { USD: 1.27, NGN: 2100 },
+  finnhubKey: '',
   amt: 500,
   split: { ISA: 60, NGX: 30, Crypto: 10 },
   yrs: 10,
@@ -369,6 +404,7 @@ const seed = () => ({
   privacy: false,
   range: 'ALL',
   fx: { USD: 1.27, NGN: 2100 },
+  finnhubKey: '',
   amt: 500,
   split: { ISA: 60, NGX: 30, Crypto: 10 },
   yrs: 10,
@@ -432,6 +468,7 @@ function normalizeState(raw, allowEmpty = false) {
     avg: +h.avg || 0,
     price: +h.price || 0,
     gp: +h.gp || 0,
+    note: typeof h.note === 'string' ? h.note : '',
     updated: +h.updated || 0
   })) : base.holdings;
 
@@ -472,6 +509,7 @@ function normalizeState(raw, allowEmpty = false) {
       USD: raw.fx && +raw.fx.USD > 0 ? +raw.fx.USD : base.fx.USD,
       NGN: raw.fx && +raw.fx.NGN > 0 ? +raw.fx.NGN : base.fx.NGN
     },
+    finnhubKey: typeof raw.finnhubKey === 'string' ? raw.finnhubKey : '',
     amt: raw.amt != null ? (+raw.amt || 0) : base.amt,
     split: raw.split && typeof raw.split === 'object' ? {
       ISA: +raw.split.ISA || 0,
@@ -534,6 +572,7 @@ function switchProject(id) {
   activeProjectId = id;
   saveProjectsMeta();
   openAssetId = null;
+  detailHoldingId = null;
   preselectedHoldingId = null;
   assetFilter = 'All';
   S = loadProjectState(id);
@@ -599,6 +638,167 @@ function autoSnap() {
   S.snap.sort((a, b) => a[0] < b[0] ? -1 : 1);
 }
 
+function tvSymbol(h) {
+  const raw = h.name.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!raw) return '';
+  if (h.market === 'Crypto') {
+    if (raw.endsWith('USD') || raw.endsWith('USDT')) return `BINANCE:${raw.replace(/USDT$/, 'USD')}`;
+    return `COINBASE:${raw}USD`;
+  }
+  if (h.market === 'NGX') return '';
+  return raw;
+}
+
+function extLinks(h) {
+  const sym = encodeURIComponent(h.name.trim());
+  const tvSym = tvSymbol(h);
+  const links = [];
+  if (tvSym) {
+    links.push(['TradingView chart', `https://www.tradingview.com/symbols/${encodeURIComponent(tvSym)}/`]);
+  }
+  if (h.market === 'NGX') {
+    links.push(['NGX / African Markets search', `https://www.google.com/search?q=${sym}+NGX+stock+price+news`]);
+  } else {
+    links.push(['Yahoo Finance', `https://finance.yahoo.com/quote/${sym}`]);
+    links.push(['Google Finance search', `https://www.google.com/search?q=${sym}+stock+news`]);
+  }
+  return links;
+}
+
+async function fetchFinnhubDetail(h) {
+  const key = (S.finnhubKey || '').trim();
+  if (!key || h.market === 'NGX' || h.market === 'Cash') return;
+  const sym = encodeURIComponent(h.name.trim().toUpperCase());
+  const cacheKey = `${sym}_${h.market}`;
+  if (detailApiCache[cacheKey]) return;
+  const from = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
+  const to = today();
+  try {
+    const isCrypto = h.market === 'Crypto';
+    const profileUrl = isCrypto
+      ? null
+      : `https://finnhub.io/api/v1/stock/profile2?symbol=${sym}&token=${encodeURIComponent(key)}`;
+    const newsUrl = isCrypto
+      ? `https://finnhub.io/api/v1/news?category=crypto&token=${encodeURIComponent(key)}`
+      : `https://finnhub.io/api/v1/company-news?symbol=${sym}&from=${from}&to=${to}&token=${encodeURIComponent(key)}`;
+    const quoteUrl = isCrypto
+      ? null
+      : `https://finnhub.io/api/v1/quote?symbol=${sym}&token=${encodeURIComponent(key)}`;
+
+    const [profileRes, newsRes, quoteRes] = await Promise.all([
+      profileUrl ? fetch(profileUrl).then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null),
+      fetch(newsUrl).then(r => r.ok ? r.json() : []).catch(() => []),
+      quoteUrl ? fetch(quoteUrl).then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null)
+    ]);
+
+    const newsList = Array.isArray(newsRes)
+      ? (isCrypto ? newsRes.filter(n => (n.headline || '').toUpperCase().includes(h.name.toUpperCase())).slice(0, 6) : newsRes.slice(0, 6))
+      : [];
+
+    detailApiCache[cacheKey] = {
+      profile: profileRes && profileRes.name ? profileRes : null,
+      quote: quoteRes && quoteRes.c ? quoteRes : null,
+      news: newsList
+    };
+    renderSheet();
+  } catch (_) {}
+}
+
+function renderSheet() {
+  const root = document.getElementById('sheet-root');
+  if (!detailHoldingId) {
+    root.innerHTML = '';
+    return;
+  }
+  const h = S.holdings.find(x => x.id === detailHoldingId);
+  if (!h) {
+    detailHoldingId = null;
+    root.innerHTML = '';
+    return;
+  }
+
+  const tvSym = tvSymbol(h);
+  const cacheKey = `${encodeURIComponent(h.name.trim().toUpperCase())}_${h.market}`;
+  const api = detailApiCache[cacheKey] || null;
+  const dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+  let bodyHtml = '';
+  if (detailTab === 'Chart') {
+    if (tvSym) {
+      const cfg = encodeURIComponent(JSON.stringify({
+        symbol: tvSym,
+        width: '100%',
+        height: 280,
+        locale: 'en',
+        dateRange: '1M',
+        colorTheme: dark ? 'dark' : 'light',
+        isTransparent: true,
+        autosize: false
+      }));
+      bodyHtml = `
+        <iframe
+          src="https://s.tradingview.com/widgetembed/?frameElementId=tv_chart&symbol=${encodeURIComponent(tvSym)}&interval=D&hidesidetoolbar=1&symboledit=0&saveimage=0&toolbarbg=f1f3f6&theme=${dark ? 'dark' : 'light'}&style=1&timezone=Europe%2FLondon&withdateranges=1&studies=%5B%5D&utm_source=portfolio&utm_medium=widget"
+          style="width:100%;height:300px;border:1px solid var(--line);border-radius:14px;background:var(--bg)"
+          loading="lazy"
+          title="${esc(h.name)} live chart"></iframe>
+        <small style="display:block;margin-top:8px">Live embed via TradingView (${esc(tvSym)}).</small>`;
+    } else {
+      bodyHtml = `<div class="empty">Live chart embeds are not available for ${esc(h.market)} holdings like ${esc(h.name)}. Update its price manually in Assets or use the News links tab.</div>`;
+    }
+  } else if (detailTab === 'About') {
+    const p = api?.profile;
+    bodyHtml = `
+      ${p ? `<div class="card pad" style="margin-bottom:12px">
+        <div class="t-item">${esc(p.name)}</div>
+        <small>${esc(p.finnhubIndustry || 'Equity')} · ${esc(p.exchange || '')}</small>
+        ${p.weburl ? `<div style="margin-top:8px"><a class="ext-link" href="${esc(p.weburl)}" target="_blank" rel="noopener">Official website</a></div>` : ''}
+      </div>` : ''}
+      <label>Your thesis / notes (saved offline)
+        <textarea rows="4" data-note-hid="${esc(h.id)}" placeholder="Why you bought ${esc(h.name)}, catalysts, risk notes…">${esc(h.note || '')}</textarea>
+      </label>
+      ${!S.finnhubKey && h.market !== 'NGX' && h.market !== 'Cash' ? `<small style="display:block;margin-top:8px">Tip: Add a free Finnhub API key under More → Rates & insights to auto-load company profiles.</small>` : ''}`;
+  } else {
+    const links = extLinks(h);
+    const apiNews = api?.news || [];
+    bodyHtml = `
+      <div class="link-list">
+        ${links.map(([label, url]) => `<a class="ext-link" href="${url}" target="_blank" rel="noopener">${esc(label)}</a>`).join('')}
+      </div>
+      ${apiNews.length ? `<div style="margin-top:14px">
+        <small style="display:block;margin-bottom:4px">Recent headlines (Finnhub)</small>
+        ${apiNews.map(n => `<div class="news-item">
+          <a href="${esc(n.url || '#')}" target="_blank" rel="noopener">${esc(n.headline || 'Headline')}</a>
+          <small>${esc(n.source || '')}${n.datetime ? ' · ' + new Date(n.datetime * 1000).toLocaleDateString('en-GB') : ''}</small>
+        </div>`).join('')}
+      </div>` : (S.finnhubKey && h.market !== 'NGX' ? `<small style="display:block;margin-top:10px">No recent API headlines returned for ${esc(h.name)}.</small>` : '')}`;
+  }
+
+  root.innerHTML = `
+    <div class="sheet-backdrop" data-close-sheet="1">
+      <div class="sheet" role="dialog" aria-label="${esc(h.name)} details">
+        <div class="sheet-head">
+          <div>
+            <span class="t-brand" style="font-size:1.35rem">${esc(h.name)}</span>
+            <small>${h.market} · ${h.ccy} · Price ${ccySym(h.ccy)}${(h.price || h.avg || 0).toLocaleString('en-GB')}${api?.quote?.dp != null ? ` <span class="${api.quote.dp < 0 ? 'dn' : 'up'}">(${api.quote.dp >= 0 ? '+' : ''}${api.quote.dp.toFixed(2)}%)</span>` : ''}</small>
+          </div>
+          <button class="ghost" data-close-sheet="1">Done</button>
+        </div>
+        <div class="sheet-tabs">
+          ${['Chart', 'About', 'News'].map(tab => `<button class="sheet-tab ${detailTab === tab ? 'on' : ''}" data-detail-tab="${tab}">${tab}</button>`).join('')}
+        </div>
+        ${bodyHtml}
+      </div>
+    </div>`;
+}
+
+function openDetail(id, tab = 'Chart') {
+  detailHoldingId = id;
+  detailTab = tab;
+  renderSheet();
+  const h = S.holdings.find(x => x.id === id);
+  if (h) fetchFinnhubDetail(h);
+}
+
 function chart() {
   const days = RANGE[S.range] || 1e6;
   const pts = S.snap.filter(x => Date.now() - new Date(x[0]) <= days * 864e5);
@@ -646,6 +846,7 @@ function ratesForm() {
     <label>Dollars for £1<input type="number" inputmode="decimal" step="any" data-fx="USD" value="${S.fx.USD || ''}"></label>
     <label>Naira for £1<input type="number" inputmode="decimal" step="any" data-fx="NGN" value="${S.fx.NGN || ''}"></label>
   </div>
+  <label style="margin-top:10px">Finnhub API key (optional, for US profile & news)<input type="password" data-finnhub value="${esc(S.finnhubKey || '')}" placeholder="Paste free key"></label>
   <p style="font-size:.8rem;color:var(--mute);margin-top:8px">Enter how many foreign units equal £1 (e.g. 1.27 for USD, 2100 for NGN).</p>`;
 }
 
@@ -685,7 +886,6 @@ function viewHome() {
   const notes = needsAttention(m);
   const buyZone = S.watch.filter(w => w[2] && w[3] && w[3] <= w[2]);
   const pctStr = C ? `${sign}${pct(T, C).toFixed(2)}%` : '0.00%';
-  const proj = getActiveProject();
 
   const goalsHtml = S.goals.length ? `
     <div class="head"><h2>Goals</h2><button class="ghost" data-tab="Goals">Edit ›</button></div>
@@ -708,7 +908,7 @@ function viewHome() {
   return `
   <div class="brand">
     <div>
-      <span class="t-brand">${esc(proj.name)}</span>
+      <span class="t-brand">Portfolio</span>
       <small>${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</small>
     </div>
     <div class="brand-actions">
@@ -808,7 +1008,8 @@ function viewAssets() {
         </div>
         <div class="foot">
           <small id="hage-${esc(h.id)}">${ageText(h.updated)}</small>
-          <div style="display:flex;gap:4px">
+          <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end">
+            <button class="ghost" data-detail="${esc(h.id)}">Chart & news</button>
             <button class="ghost" data-buy="${esc(h.id)}">+ Buy</button>
             ${canDelete ? `<button class="danger" data-del-holding="${esc(h.id)}">Remove</button>` : ''}
           </div>
@@ -1249,6 +1450,7 @@ function render() {
       <svg viewBox="0 0 24 24"><path d="${t[2]}"/></svg>${t[1]}
     </button>`).join('');
   if (S.tab === 'Activity') updateLogPreview();
+  renderSheet();
 }
 
 document.addEventListener('toggle', e => {
@@ -1334,6 +1536,31 @@ function exportCsv() {
 }
 
 document.addEventListener('click', e => {
+  if (e.target.dataset.closeSheet && e.target.classList.contains('sheet-backdrop')) {
+    detailHoldingId = null;
+    renderSheet();
+    return;
+  }
+  const closeBtn = e.target.closest('[data-close-sheet]');
+  if (closeBtn && closeBtn.tagName === 'BUTTON') {
+    detailHoldingId = null;
+    renderSheet();
+    return;
+  }
+  const tabBtn = e.target.closest('[data-detail-tab]');
+  if (tabBtn) {
+    detailTab = tabBtn.dataset.detailTab;
+    renderSheet();
+    const h = S.holdings.find(x => x.id === detailHoldingId);
+    if (h) fetchFinnhubDetail(h);
+    return;
+  }
+  const detailBtn = e.target.closest('[data-detail]');
+  if (detailBtn) {
+    openDetail(detailBtn.dataset.detail, 'Chart');
+    return;
+  }
+
   const t = e.target.closest('[data-tab],[data-do],[data-ccy],[data-privacy],[data-range],[data-filter],[data-buy],[data-del-holding],[data-del-watch],[data-del-goal],[data-switch-project],[data-del-project]');
   if (!t) return;
   const d = t.dataset;
@@ -1419,7 +1646,7 @@ document.addEventListener('click', e => {
     const id = uid();
     S.holdings.push({
       id, market, name, ccy,
-      target, units, avg, price: avg, gp: 0, updated: units > 0 || avg > 0 ? Date.now() : 0
+      target, units, avg, price: avg, gp: 0, note: '', updated: units > 0 || avg > 0 ? Date.now() : 0
     });
     openAssetId = id;
     toast(`${name} added`);
@@ -1444,7 +1671,7 @@ document.addEventListener('click', e => {
       if (newCcy !== 'GBP' && !customFx && !S.fx[newCcy]) return toast('Enter exchange rates first');
       h = {
         id: uid(), market: newMarket, name: newName, ccy: newCcy,
-        target: newTarget, units: 0, avg: 0, price: type === 'Buy' ? price : 0, gp: 0, updated: 0
+        target: newTarget, units: 0, avg: 0, price: type === 'Buy' ? price : 0, gp: 0, note: '', updated: 0
       };
       S.holdings.push(h);
     }
@@ -1516,6 +1743,18 @@ document.addEventListener('click', e => {
 
 document.addEventListener('change', e => {
   const t = e.target;
+  if (t.dataset.noteHid) {
+    const h = S.holdings.find(item => item.id === t.dataset.noteHid);
+    if (h) { h.note = t.value; save(); toast('Note saved'); }
+    return;
+  }
+  if (t.dataset.finnhub !== undefined) {
+    S.finnhubKey = t.value.trim();
+    detailApiCache = {};
+    save();
+    toast('Finnhub key saved');
+    return;
+  }
   if (t.id === 'log-h' || t.id === 'log-type' || t.id === 'log-new-ccy') { updateLogPreview(); return; }
   if (t.dataset.planTgt) {
     const id = t.dataset.planTgt;
@@ -1595,6 +1834,7 @@ document.addEventListener('change', e => {
         if (!Array.isArray(data.holdings)) throw 0;
         S = normalizeState(data, true);
         openAssetId = null;
+        detailHoldingId = null;
         save();
         render();
         toast('Restored');

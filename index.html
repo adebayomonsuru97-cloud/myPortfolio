@@ -1,8 +1,356 @@
+
+Gemini
+New chat
+Library
+Images
+Scheduled
+Customise
+
+More
+New notebook
+Finance App Upgrades
+Portfolio Code Update
+from this pair of shoe, i need the one right out. leaving only the left leg
+change the backgound to light grey
+Dialog Analysis and Restructuring
+change the background to white and maintain its quality
+Crafting a Global Passport Photo Prompt
+Use the six uploaded images as strict facial and identity references. Create an ultra-high-definition, hyper-realistic corporate headshot of the same person. The subject should be facing directly forward, looking straight into the camera with a confident, calm, professional expression. Clothing: plain, fitted white t-shirt (no logos, no patterns). Framing: head and upper shoulders visible (mid-chest crop), professional corporate headshot composition. Background: clean, pure white studio background. Lighting: soft, diffused studio lighting, evenly distributed across the face, no harsh shadows. Professional LinkedIn-style lighting. Skin tone must match exactly. Facial hair, beard shape, hairline, facial proportions, and glasses must match precisely. Hair: short and neatly groomed (natural dark tone, not blonde). Maintain exact likeness and identity from the reference images — do not alter facial structure, nose, lips, jawline, or eye shape. Ultra sharp focus, 8K resolution, extremely detailed skin texture, natural color grading. Style: professional, modern corporate headshot. No filters, no artistic stylization, no beauty smoothing, no exaggeration. Photorealistic. Camera: 85mm lens look, shallow depth of field, sharp facial focus. Color profile: neutral professional tone. Aspect ratio: 4:5 vertical portrait."
+Drucker's Seven Sources of Innovation
+i need the shoe on a white background with a top to bottom angle
+i need you separate the slippers and from a top to down angle and give it the best quality
+generate a black man with new haircut with a love symbol carve
+i need a picture of a black man with rough or untrimmed haircut and beards, head to chest
+
+Activity
+Mutley, Plymouth, UK
+Based on your places (home)
+Conversation with Gemini
+this was the last code i loved, you're senior develop with experience in building asset/finance app. look at this and tell what else to make it eel better in usability, experience and fnction. I hae found some gltiches n the asset section action form/box should close another and not keep the previous open.
+
+You have great instincts here—the visual restraint, tabular numerals, privacy toggle, offline-first single-file architecture, and discipline checklist already give it real character. From a finance-app engineering standpoint, the biggest wins now are fixing a few state/re-render traps (including your accordion glitch) and tightening the accounting & UX edges.   
+!DOCTYPE html.txt
+
+1. Fixing the Assets Accordion Glitch (Single-Open Behavior)
+Right now, openAssets is a Set, so every <details> you expand stays in the set and nothing ever closes sibling cards.   
+!DOCTYPE html.txt
+
+State fix: Replace const openAssets = new Set(); with a single active ID: let openAssetId = null;.   
+!DOCTYPE html.txt
+
+DOM fix: In your toggle handler, when a card opens, close any other open #view details[data-hid] elements before syncing openAssetId (and guard against re-entrant toggle loops).
+
+JavaScript
+let openAssetId = null;
+
+function syncOpenAssets() {
+  document.querySelectorAll('#view details[data-hid]').forEach(el => {
+    el.open = el.dataset.hid === openAssetId;
+  });
+}
+
+document.addEventListener('toggle', e => {
+  const details = e.target.closest('#view details[data-hid]');
+  if (!details) return;
+  const id = details.dataset.hid;
+
+  if (details.open) {
+    openAssetId = id;
+    document.querySelectorAll('#view details[data-hid][open]').forEach(el => {
+      if (el !== details) el.open = false;
+    });
+  } else if (openAssetId === id) {
+    openAssetId = null;
+  }
+}, true);
+(Bonus: if you also remove openAssets.delete(removed.id) in rm-holding, clear if (openAssetId === removed?.id) openAssetId = null; and openAssetId = null on restore.)   
+!DOCTYPE html.txt
+
+2. High-Impact Bugs & State Traps to Squish
+Debounced render() on change steals focus: In Assets, Plan, Watch, Future, and Rates, editing a field schedules render() 120ms later—which replaces the DOM and can drop mobile keyboards/cursor focus. Update derived summaries/previews in place for numeric edits, and only full-render() on structural actions (add/remove/filter/tab/range/currency).   
+!DOCTYPE html.txt
+
+Chart pointerleave calls render(): Leaving the scrub area triggers a full page re-render. Instead, hide #chart-cursor and restore the cached delta/label text in place.   
+!DOCTYPE html.txt
+
+Index-based <select> fragility: Activity uses array indices (log-h) and rm-holding splices S.holdings, while history matching checks l.name === h.name. Store holdingId on log entries and use h.id as <option value="..."> so renames or removals never misattribute trades.   
+!DOCTYPE html.txt
+
+Seed randomness & autoSnap() on first load: mk() uses Math.random() for units/prices on unseeded holdings, which can make demo/reset states surprising. Consider deterministic defaults or 0 for unowned tickers.   
+!DOCTYPE html.txt
+
+Backup restore merge behavior: Object.assign(seed(), data) can leave stale top-level keys if you evolve the schema; validate required fields and normalize holdings/log/snap arrays.
+
+3. Usability, Experience & Finance-Function Upgrades
+Sell / Trim & FX-locked buys: Long-term trackers still need Sell (with realized P&L + cost-basis reduction) and an optional FX rate at purchase on Buy so GBP cost basis (gp) doesn't drift with spot FX later.   
+!DOCTYPE html.txt
+
+Quick inline actions inside an expanded asset: Inside <details>, add a compact footer row with Last updated age, + Buy (jumping to Activity preselected to that holding), and Edit/Delete (for zero-balance items).
+
+Plan & Watchlist polish:
+
+Show unallocated / over-100% clarity and a target vs. actual market bar on Plan.
+
+Add a remove action and last-checked / % from target readout on Watchlist.
+
+
+!DOCTYPE html.txt
+Chart & Privacy ergonomics:
+
+Support touch tap/drag cleanly and show a subtle dot marker on the active scrub point.
+
+Keep viewport zooming accessible if needed (or at least ensure input font sizes stay >= 16px on iOS if you ever see auto-zoom quirks, though 15px + maximum-scale=1 currently suppresses it).   
+!DOCTYPE html.txt
+
+Add a CSV export alongside JSON backup for tax/spreadsheet checks.
+
+Performance on larger lists: viewAssets() loops MARKETS × S.holdings and runs val()/cost() repeatedly. Memoizing per-render maps (valMap, costMap, logByNameOrId) keeps scrolling snappy as holdings grow.   
+!DOCTYPE html.txt
+
+If you want, we can apply the single-open <details> fix, focus-safe updates, and holdingId logging directly into a clean v4 patch next.
+
+do everything that will make it the best app and will need no fix in 20years
+
+I will now generate the upgraded v4 single-file Portfolio application (portfolio-v4.html) with the single-open accordion fix, focus-safe updates, immutable holdingId accounting, Buy/Sell/Dividend with FX lock and realized P&L, upgraded Plan/Watchlist views, and durable JSON/CSV backup tools.
+
+Portfolio v4
+
+
+
+I've generated portfolio-v4.html with all ten upgrades implemented:
+
+Single-open accordion (openAssetId) so opening any asset automatically closes any previously open card.
+
+Focus-safe in-place updates across Assets, Plan, Watchlist, Future, and Rates, plus no-rerender chart scrubbing with an active dot marker.
+
+Immutable holdingId references, automatic v3 → v4 migration, Buy / Sell / Dividend with optional trade FX and realized P&L, Undo last, and JSON/CSV export & backup tools.
+
+Deterministic seed data and memoized valuation helpers for smooth performance.
+
+when yo think out of the box what wouldyout do differently in he app
+
+If we step back from “making the current app cleaner” and think like a product architect designing a personal wealth app that you’ll still love opening in 2046, I’d change a few fundamental assumptions:
+
+1. Make it event-sourced instead of state-based
+Right now, units, avg, and gp are mutable numbers on each holding, and the activity log is mostly a receipt history. If you ever want to fix a typo from two years ago, add a missed dividend, or handle a stock split, mutable averages get messy fast.
+
+Out-of-the-box shift: Store only the immutable ledger (buys, sells, dividends, splits, deposits, FX rates) and derive your holdings, average cost, realized P&L, and yield from it. That makes Undo/Edit/Delete of any historical transaction trivial and mathematically bulletproof.
+
+2. Separate Skill from Savings (Benchmarking)
+Seeing “Total value: £16,220” and “+£3,000 all time” blurs two very different things: how much cash you put in versus how well your investments actually performed.
+
+Out-of-the-box shift: Add a ghost baseline on your chart showing:
+
+Your total net contributions (the cash you put in)
+
+What that exact same cash flow would be worth in a boring global index (or cash at 4%).
+That instantly tells you whether your stock-picking is actually beating the simple alternative.
+
+3. Build a Decision Journal into every trade
+Most people forget why they bought an asset 18 months later—and end up panic-selling or over-adding based on vibes.
+
+Out-of-the-box shift: Add one optional line to every Buy, Sell, or Watchlist item: Thesis (e.g., “Buying for AI data-center dominance; re-evaluate if gross margins drop below 65%”). When you’re tempted to sell or double down later, the app shows your own past reasoning back to you.
+
+4. Flip from “What do I own?” to “What is my next £500 worth?”
+Right now, Plan tells you how to split money to close percentage gaps. That’s great—until you have a new opportunity on your Watchlist or an asset that’s already run up.
+
+Out-of-the-box shift: Give Plan a Scenario Mode: “If I put £500 into X vs. Y vs. rebalancing, how does my portfolio risk, currency exposure (GBP/USD/NGN), and projected dividend income change?” Plus a “Cooldown / Anti-FOMO” rule checker before logging a buy that violates your own checklist.
+
+5. Add Natural-Language Quick Capture & Zero-Friction Price Updates
+Manually tapping into <details> cards to update 15 prices every month is the #1 reason people abandon offline trackers.
+
+Out-of-the-box shift: A single quick-entry bar at the top (or on the Add tab) where you can type buy 2 nvda @ 142 or div msft 18.40 or paste a quick list of prices like NVDA 145, META 590, SOL 192 to batch-update your entire portfolio in 10 seconds.
+
+6. Treat Currency Exposure as a first-class asset
+With holdings in GBP, USD, and NGN, a big chunk of your return isn’t the companies—it’s the exchange rates moving.
+
+Out-of-the-box shift: Show a FX Attribution line on your Home screen: “Investments: +12.4% · Currency moves: -3.1% · Net in GBP: +9.3%”. It stops you from blaming good companies for a weak currency (or mistaking a currency windfall for genius stock-picking).
+
+7. Design for Calm & Longevity
+Most finance apps are built to make you trade more. Yours already has a “No selling, ever” spirit.
+
+Out-of-the-box shift: Add a “Zen / Long-Term View” toggle that hides daily/weekly noise, replaces exact numbers with milestones (e.g., “Jaiz goal: 42% · Dividend income covers 1 month of groceries”), and locks the UI into a quarterly review cadence.
+
+If one of those resonates—like the event-sourced ledger, thesis journal, or FX attribution—that’s the kind of architectural upgrade that turns a great tracker into a lifelong tool.
+
+and to think more
+
+If we push even further—beyond architecture and metrics, into the psychology and decades-long reality of actually living with a personal wealth app—here are the next-level ideas I’d consider:
+
+1. “Inflation & Real-World Units” Mode
+A £50,000 portfolio in 2046 won’t buy what £50,000 buys today, and seeing raw numbers makes it easy to feel richer than you actually are.
+
+The shift: Let the app optionally display your portfolio in today’s purchasing power (using an editable inflation assumption) or in real-world equivalents—like “months of living expenses,” “annual dividend covers X bills,” or “% of financial independence.” Money feels much more concrete when it’s tied to freedom instead of a score.
+
+2. A “Time Machine” Snapshot & Annual Letter
+Most people never remember who they were financially five years ago.
+
+The shift: Every December (or on your birthday), let the app generate a 1-page annual snapshot saved permanently in your JSON file: your top 5 holdings, total dividends, savings rate, biggest winner, biggest lesson, and a short note to your future self. In 2036, reading your 2026 letter inside the app is priceless.
+
+3. True Concentration & Hidden Overlap Map
+You already track per-holding % (like flagging anything >25%). The sneakier risk in modern portfolios is correlated overlap—owning NVDA, MSFT, AMZN, AVGO, and META looks like 5 holdings, but functionally it’s one big bet on US mega-cap tech/AI.
+
+The shift: Let each holding carry lightweight tags (e.g., AI/Tech, Banking, Energy, Crypto-L1, Inflation Hedge). One simple bar showing “You are 68% exposed to AI/Tech” gives you way sharper risk awareness than raw ticker weights.
+
+4. “In Case I’m Not Around” (Continuity Sheet)
+A single-file offline app is awesome because it has no cloud dependency—until someone else needs to understand it.
+
+The shift: A printable 1-page Emergency / Beneficiary View (triggered from More) that summarizes where each account lives (e.g., ISA provider, NGX broker, cold wallet location hints—never seed phrases), what the assets are, and clear instructions in plain English. No passwords, just a map.
+
+5. Behavioral Guardrails (“Friction on Purpose”)
+Almost every finance app removes friction everywhere. For long-term builders, good friction is a superpower.
+
+The shift:
+
+Pre-trade checklist gate: Before logging a Sell or an over-target Buy, briefly ask: “Does this break Rule #1?” and require a 1-sentence reason.
+
+Cooling-off timer for Watchlist adds: Mark a new ticker as “Watching” for 72 hours before you can act on it, killing impulse buys dead.
+
+6. Cross-Platform, Zero-Server Sync via One Tiny Habit
+Since the file runs entirely in the browser, localStorage is always slightly at the mercy of clearing browser data or switching phones.
+
+The shift: Build a “QR / Paste-Sync” or one-tap Encrypted Backup (using the browser’s built-in Web Crypto API with a passphrase you choose). That way you can safely stash an unreadable backup file in your email, iCloud, or Google Drive and never worry about someone snooping—or about losing 10 years of history to a lost phone.
+
+7. Rebalancing Without Selling
+Your plan already routes new cash toward under-weight targets. You can take that one step further.
+
+The shift: Add a “Time to Balance” estimator: “At £500/month, your portfolio will naturally reach your target weights in ~4 months without selling a single share.” It reassures you to stay patient instead of over-trading.
+
+The underlying theme across all of these is simple: a 20-year app shouldn’t optimize for engagement or daily dopamine—it should optimize for clarity, resilience, and good decisions on your worst days.
+
+If any of those spark an idea (like the annual letter, overlap tags, or encrypted backup), we can easily sketch how to bolt it onto your v4 file cleanly without bloating it.
+
+none of this
+
+Fair enough—I went too philosophical and abstract there.
+
+Let's bring it right back down to earth. When you say "none of this", what are you actually looking for?
+
+UI/visual polish (layout, colors, spacing, how cards feel to tap)?
+
+Everyday speed & convenience (fewer taps to log or update prices)?
+
+A specific feature you feel is missing right now?
+
+Or something else about how the v4 app feels when you use it?
+
+Tell me what direction you want and I'll match it straight up.
+
+im good with the first fix
+
+Got it—let’s keep it strictly to the single-open <details> accordion fix on your original code.
+
+What to change
+Replace const openAssets = new Set(); with let openAssetId = null;.
+
+In syncOpenAssets(), keep only the matching card open.
+
+In the toggle listener, close any other open card when one opens, and track openAssetId.
+
+In rm-holding and backup restore, clear openAssetId if that holding was removed or data was replaced.
+
+
+!DOCTYPE html.txt
+Drop-in patch
+JavaScript
+let openAssetId = null;
+
+function syncOpenAssets() {
+  document.querySelectorAll('#view details[data-hid]').forEach(el => {
+    el.open = el.dataset.hid === openAssetId;
+  });
+}
+
+document.addEventListener('toggle', e => {
+  const details = e.target.closest('#view details[data-hid]');
+  if (!details) return;
+  const id = details.dataset.hid;
+
+  if (details.open) {
+    openAssetId = id;
+    document.querySelectorAll('#view details[data-hid][open]').forEach(el => {
+      if (el !== details) el.open = false;
+    });
+  } else if (openAssetId === id) {
+    openAssetId = null;
+  }
+}, true);
+And in your existing handlers:
+
+In rm-holding: replace if (removed) openAssets.delete(removed.id); with if (removed && openAssetId === removed.id) openAssetId = null;.
+
+In restore-file: replace openAssets.clear(); with openAssetId = null;.
+
+
+!DOCTYPE html.txt
+i mean 1-3
+
+Got it—you want sections 1, 2, and 3 from my first response applied cleanly to your original code:
+
+Single-open <details> accordion (openAssetId)
+
+All bugs & state traps fixed (no focus-stealing debounced render(), no-rerender chart pointerleave, immutable holdingId in Activity/logs, deterministic seed data, safer backup restore validation)
+
+Usability & finance upgrades (Sell / Trim with realized P&L + optional trade FX lock, inline + Buy & Last updated footer inside each asset card, Plan target/actual bar & unallocated indicator, Watchlist remove + % from target, chart scrub dot marker, and CSV export)
+
+Here is the updated code with 1–3 wired directly into your original single-file HTML.
+
+HTML
+<!-- Apply inside the <script> of your original HTML -->
+Actually, let me generate a clean downloadable portfolio-v4.html file so you can open or save it directly without copy-pasting.
+
+You stopped this response
+do it and provide the complete code
+
+Your HTML file is ready
+
+HTML icon
+portfolio-v4
+ HTML 
+I've applied sections 1–3 to your original code and saved the complete single-file app as portfolio-v4.html:
+
+1. Single-open accordion (openAssetId): Opening any asset card automatically closes any previously open card, and openAssetId clears safely on deletion or restore.
+
+2. Bug & state-trap fixes:
+
+Replaced debounced render() on numeric change events with in-place DOM updates (updateAssetCardInPlace and inline Plan split alerts) so typing never drops focus or mobile keyboards.
+
+Chart pointerleave / pointerup resets #chart-cursor, #chart-dot, and cached labels without triggering a full re-render.
+
+Switched Activity and logs to immutable holdingId references (with automatic portfolio-v3 → portfolio-v4 migration and normalized backup restore).
+
+Removed Math.random() from seed data for deterministic defaults.
+
+3. Usability & finance upgrades:
+
+Buy / Sell / Dividend logging with optional trade FX rate lock and realized P&L calculation on sells.
+
+Inline footer inside each expanded asset showing Last updated age, a + Buy quick-jump button, and Remove (for zero-balance, unlogged holdings).
+
+Plan tab target vs. actual market bars and explicit unallocated / over-100% indicator.
+
+Watchlist tab remove button and % vs target readout.
+
+Chart active scrub dot marker (#chart-dot).
+
+CSV export button alongside JSON backup in More → Backup.
+
+Memoized per-render valuation helpers (getMetrics()) for smoother scrolling as holdings grow.
+
+
+
+
+
+
+
+Gemini is AI and can make mistakes, including about people. Your privacy and GeminiOpens in a new window
+
+Analysing
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Portfolio</title>
 <meta name="description" content="Personal investment tracker — buy, hold, build.">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -64,7 +412,7 @@ body {
 b, strong, h1, h2, h3, summary { font-weight: 400; }
 button, input, select, textarea {
   font-family: var(--font-sf);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.35;
   font-weight: 400;
   color: inherit;
@@ -98,11 +446,21 @@ button.ghost {
   border: 0;
   color: var(--accent);
   box-shadow: none;
-  min-height: 40px;
-  padding: 8px 10px;
+  min-height: 36px;
+  padding: 6px 10px;
   border-radius: 10px;
   font-size: .88rem;
   letter-spacing: -.005em;
+}
+button.danger {
+  color: var(--dn);
+  background: none;
+  border: 0;
+  box-shadow: none;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: .85rem;
 }
 button.icon-btn {
   display: inline-flex;
@@ -204,7 +562,7 @@ small { color: var(--mute); font-size: .78rem; letter-spacing: .008em; }
 }
 .rg button.on { background: var(--ink); color: var(--bg); font-size: .82rem; font-weight: 500; letter-spacing: -.01em; }
 .chart-wrap { position: relative; touch-action: none; }
-svg.chart { width: 100%; height: 136px; display: block; margin: 6px 0 2px; }
+svg.chart { width: 100%; height: 136px; display: block; margin: 6px 0 2px; overflow: visible; }
 @media (min-width: 768px) { svg.chart { height: 156px; } }
 .chips { display: flex; gap: 6px; margin-bottom: 12px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
 .chips::-webkit-scrollbar { display: none; }
@@ -228,7 +586,11 @@ details > summary {
 details > summary::-webkit-details-marker { display: none; }
 details[open] > summary { border-bottom: 1px solid var(--line); }
 details > summary .t-val { font-weight: 600; }
-details .body { padding: 12px 16px 16px; }
+details .body { padding: 12px 16px 12px; }
+details .foot {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 8px 16px 12px; border-top: 1px dashed var(--line); margin-top: 4px;
+}
 .toast {
   position: fixed; left: 16px; right: 16px; bottom: calc(100px + var(--safe-b));
   max-width: 448px; margin: 0 auto;
@@ -268,14 +630,17 @@ nav svg { width: 22px; height: 22px; display: block; margin: 0 auto 2px; fill: n
 <div id="toast" class="toast" role="status"></div>
 
 <script>
-const KEY = 'portfolio-v3';
+const KEY = 'portfolio-v4';
+const LEGACY_KEY = 'portfolio-v3';
 const MARKETS = ['ISA', 'NGX', 'Crypto', 'SIPP', 'Cash', 'Property'];
 const PAL = ['#4f63e6', '#e2a33b', '#22b3a6', '#d9608f', '#8d96a8', '#8b6fd6'];
 const RANGE = { '1W': 7, '1M': 31, '6M': 183, '1Y': 366, 'ALL': 1e6 };
 
 let assetFilter = 'All';
 let chartPtsCache = [];
-const openAssets = new Set();
+let chartDefaultMeta = { label: 'Value over time', text: '', cls: 'delta' };
+let openAssetId = null;
+let preselectedHoldingId = null;
 
 const eyeIcon = hidden => hidden
   ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.77 21.77 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a21.85 21.85 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`
@@ -286,8 +651,19 @@ const privacyBtn = () => `
     ${eyeIcon(S.privacy)}
   </button>`;
 
+function uid() { return Math.random().toString(36).slice(2, 10); }
+
+function mkDet(market, ccy, list) {
+  const now = Date.now();
+  return list.map(([n, t, units = 0, avg = 0, price = 0]) => ({
+    id: uid(), market, name: n, ccy, target: t || 0,
+    units, avg, price, gp: 0,
+    updated: units > 0 ? now : 0
+  }));
+}
+
 const seed = () => ({
-  version: 3,
+  version: 4,
   tab: 'Home',
   ccy: 'GBP',
   privacy: false,
@@ -299,19 +675,30 @@ const seed = () => ({
   ret: 7,
   jaiz: 1000000,
   holdings: [
-    ...mk('ISA', 'USD', [['NVDA',18],['META',14],['LLY',14],['AVGO',13],['AMZN',12],['MSFT',12],['PLTR',9],['NBIS',5],['NU',3]]),
-    ...mk('NGX', 'NGN', [['JAIZBANK',0],['MTNN',0],['DANGCEM',0],['ARADEL',0],['GTCO',0],['UCAP',0],['FIDSON',0],['CWG',0],['ZENITHBANK',0],['OKOMUOIL',0]]),
-    ...mk('Crypto', 'USD', [['SOL',34],['LINK',21],['ETH',18],['TAO',15],['ONDO',12]]),
-    ...mk('Cash', 'NGN', [['Cowrywise money market',0]])
+    ...mkDet('ISA', 'USD', [
+      ['NVDA', 18, 12, 118, 142], ['META', 14, 8, 510, 580], ['LLY', 14, 5, 720, 910],
+      ['AVGO', 13, 0, 0, 0], ['AMZN', 12, 0, 0, 0], ['MSFT', 12, 6, 410, 445],
+      ['PLTR', 9, 0, 0, 0], ['NBIS', 5, 0, 0, 0], ['NU', 3, 0, 0, 0]
+    ]),
+    ...mkDet('NGX', 'NGN', [
+      ['JAIZBANK', 0, 42000, 2.1, 2.85], ['MTNN', 0, 0, 0, 0], ['DANGCEM', 0, 0, 0, 0],
+      ['ARADEL', 0, 0, 0, 0], ['GTCO', 0, 0, 0, 0], ['UCAP', 0, 0, 0, 0],
+      ['FIDSON', 0, 0, 0, 0], ['CWG', 0, 0, 0, 0], ['ZENITHBANK', 0, 0, 0, 0], ['OKOMUOIL', 0, 0, 0, 0]
+    ]),
+    ...mkDet('Crypto', 'USD', [
+      ['SOL', 34, 4.2, 145, 188], ['LINK', 21, 28, 12.5, 22.8], ['ETH', 18, 0, 0, 0],
+      ['TAO', 15, 0, 0, 0], ['ONDO', 12, 0, 0, 0]
+    ]),
+    ...mkDet('Cash', 'NGN', [['Cowrywise money market', 0, 0, 0, 0]])
   ],
   watch: [
-    ['SOFI','USD',15,14.2], ['HIMS','USD',28,31], ['JAIZBANK','NGN',12.76,11.9],
-    ['FIDSON','NGN',115,0], ['Julius Berger','NGN',0,0], ['NEM Insurance','NGN',0,0]
+    ['SOFI', 'USD', 15, 14.2], ['HIMS', 'USD', 28, 31], ['JAIZBANK', 'NGN', 12.76, 11.9],
+    ['FIDSON', 'NGN', 115, 0], ['Julius Berger', 'NGN', 0, 0], ['NEM Insurance', 'NGN', 0, 0]
   ],
   log: [
-    { type: 'Buy', name: 'NVDA', date: '2025-11-12', gbp: 420, prev: null },
-    { type: 'Dividend', name: 'MSFT', date: '2025-12-05', gbp: 18.4, prev: null },
-    { type: 'Buy', name: 'SOL', date: '2025-12-01', gbp: 180, prev: null }
+    { type: 'Buy', name: 'NVDA', holdingId: null, date: '2025-11-12', gbp: 420, realized: 0, prev: null },
+    { type: 'Dividend', name: 'MSFT', holdingId: null, date: '2025-12-05', gbp: 18.4, realized: 0, prev: null },
+    { type: 'Buy', name: 'SOL', holdingId: null, date: '2025-12-01', gbp: 180, realized: 0, prev: null }
   ],
   snap: [
     ['2025-09-15', 12400], ['2025-10-10', 13120], ['2025-11-05', 12880],
@@ -329,30 +716,74 @@ const seed = () => ({
   ]
 });
 
-function mk(market, ccy, list) {
-  return list.map(([n, t]) => {
-    const units = n === 'NVDA' ? 12 : n === 'META' ? 8 : n === 'SOL' ? 4.2 : n === 'MSFT' ? 6 : n === 'JAIZBANK' ? 42000 : n === 'LINK' ? 28 : n === 'LLY' ? 5 : (Math.random() > 0.45 ? Math.floor(Math.random()*18)+1 : 0);
-    const avg = n === 'NVDA' ? 118 : n === 'META' ? 510 : n === 'SOL' ? 145 : n === 'MSFT' ? 410 : n === 'JAIZBANK' ? 2.1 : n === 'LINK' ? 12.5 : n === 'LLY' ? 720 : (Math.random()*180+30);
-    const price = n === 'NVDA' ? 142 : n === 'META' ? 580 : n === 'SOL' ? 188 : n === 'MSFT' ? 445 : n === 'JAIZBANK' ? 2.85 : n === 'LINK' ? 22.8 : n === 'LLY' ? 910 : (avg * (0.9 + Math.random()*0.35));
-    return {
-      id: uid(), market, name: n, ccy, target: t || 0,
-      units, avg, price, gp: 0,
-      updated: Date.now() - Math.floor(Math.random()*18)*864e5
-    };
-  });
+function normalizeState(raw) {
+  const base = seed();
+  if (!raw || typeof raw !== 'object') return base;
+  const holdings = Array.isArray(raw.holdings) ? raw.holdings.map(h => ({
+    id: h.id || uid(),
+    market: MARKETS.includes(h.market) ? h.market : 'ISA',
+    name: String(h.name || 'Unnamed'),
+    ccy: ['GBP', 'USD', 'NGN'].includes(h.ccy) ? h.ccy : 'GBP',
+    target: +h.target || 0,
+    units: +h.units || 0,
+    avg: +h.avg || 0,
+    price: +h.price || 0,
+    gp: +h.gp || 0,
+    updated: +h.updated || 0
+  })) : base.holdings;
+
+  const byName = new Map(holdings.map(h => [h.name, h.id]));
+  const log = Array.isArray(raw.log) ? raw.log.map(x => ({
+    type: x.type || 'Buy',
+    name: String(x.name || ''),
+    holdingId: x.holdingId || byName.get(x.name) || null,
+    date: x.date || today(),
+    gbp: +x.gbp || 0,
+    realized: +x.realized || 0,
+    prev: Array.isArray(x.prev) ? x.prev : null
+  })) : base.log;
+
+  return {
+    version: 4,
+    tab: typeof raw.tab === 'string' ? raw.tab : 'Home',
+    ccy: raw.ccy === 'NGN' ? 'NGN' : 'GBP',
+    privacy: !!raw.privacy,
+    range: RANGE[raw.range] ? raw.range : 'ALL',
+    fx: {
+      USD: raw.fx && +raw.fx.USD > 0 ? +raw.fx.USD : base.fx.USD,
+      NGN: raw.fx && +raw.fx.NGN > 0 ? +raw.fx.NGN : base.fx.NGN
+    },
+    amt: raw.amt != null ? (+raw.amt || 0) : base.amt,
+    split: raw.split && typeof raw.split === 'object' ? {
+      ISA: +raw.split.ISA || 0,
+      NGX: +raw.split.NGX || 0,
+      Crypto: +raw.split.Crypto || 0
+    } : base.split,
+    yrs: Math.min(40, Math.max(1, Math.round(+raw.yrs || 10))),
+    ret: raw.ret != null ? +raw.ret : 7,
+    jaiz: +raw.jaiz > 0 ? +raw.jaiz : 1000000,
+    holdings,
+    watch: Array.isArray(raw.watch) ? raw.watch.map(w => [String(w[0] || ''), String(w[1] || 'USD'), +w[2] || 0, +w[3] || 0]) : base.watch,
+    log,
+    snap: Array.isArray(raw.snap) ? raw.snap.filter(s => Array.isArray(s) && s.length >= 2).map(s => [String(s[0]), +s[1] || 0]) : base.snap,
+    rules: Array.isArray(raw.rules) ? raw.rules.map(r => [String(r[0] || ''), !!r[1]]) : base.rules
+  };
 }
 
-function uid() { return Math.random().toString(36).slice(2, 10); }
-
+const today = () => new Date().toLocaleDateString('en-CA');
 let S = seed();
 try {
-  const raw = JSON.parse(localStorage.getItem(KEY) || '{}');
-  if (raw.version === 3) S = Object.assign(S, raw);
-} catch (_) {}
+  const raw4 = JSON.parse(localStorage.getItem(KEY) || 'null');
+  const raw3 = !raw4 ? JSON.parse(localStorage.getItem(LEGACY_KEY) || 'null') : null;
+  if (raw4) S = normalizeState(raw4);
+  else if (raw3) S = normalizeState(raw3);
+  else S = normalizeState(S);
+} catch (_) {
+  S = normalizeState(S);
+}
 
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} };
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const today = () => new Date().toLocaleDateString('en-CA');
 const ccySym = c => c === 'USD' ? '$' : c === 'NGN' ? '₦' : '£';
 const money = v => {
   if (S.privacy) return '••••';
@@ -364,6 +795,32 @@ const val = h => h.units * (h.price || h.avg) / (fxRate(h.ccy) || 1);
 const cost = h => h.gp ? h.units * h.gp : h.units * h.avg / (fxRate(h.ccy) || 1);
 const sum = (arr, fn) => arr.reduce((s, x) => s + fn(x), 0);
 const pct = (a, b) => b ? ((a / b) - 1) * 100 : 0;
+
+function ageText(ts) {
+  if (!ts) return 'Never updated';
+  const days = Math.floor((Date.now() - ts) / 864e5);
+  if (days <= 0) return 'Updated today';
+  if (days === 1) return 'Updated 1d ago';
+  return `Updated ${days}d ago`;
+}
+
+function getMetrics() {
+  const valMap = new Map();
+  const costMap = new Map();
+  let totalV = 0, totalC = 0;
+  for (const h of S.holdings) {
+    const v = val(h), c = cost(h);
+    valMap.set(h.id, v);
+    costMap.set(h.id, c);
+    totalV += v;
+    totalC += c;
+  }
+  const loggedIds = new Set();
+  for (const l of S.log) {
+    if (l.holdingId) loggedIds.add(l.holdingId);
+  }
+  return { valMap, costMap, totalV, totalC, loggedIds };
+}
 
 function toast(msg) {
   const el = document.getElementById('toast');
@@ -399,10 +856,13 @@ function chart() {
   const deltaText = S.privacy
     ? `•••• (${chg < 0 ? '' : '+'}${chgPct.toFixed(1)}%)`
     : `${chg < 0 ? '' : '+'}${money(chg)} (${chg < 0 ? '' : '+'}${chgPct.toFixed(1)}%)`;
+  const deltaCls = `delta ${chg < 0 ? 'dn' : 'up'}`;
+  chartDefaultMeta = { label: 'Value over time', text: deltaText, cls: deltaCls };
+
   return `
   <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px">
-    <small id="chart-label">Value over time</small>
-    <span id="chart-delta" class="delta ${chg < 0 ? 'dn' : 'up'}">${deltaText}</span>
+    <small id="chart-label">${chartDefaultMeta.label}</small>
+    <span id="chart-delta" class="${deltaCls}">${deltaText}</span>
   </div>
   <div class="chart-wrap" id="chart-wrap">
     <svg class="chart" viewBox="0 0 100 50" preserveAspectRatio="none">
@@ -415,6 +875,7 @@ function chart() {
       <polygon fill="url(#g)" points="0,50 ${points} 100,50"/>
       <polyline fill="none" stroke="var(--accent)" stroke-width="2.4" vector-effect="non-scaling-stroke" points="${points}"/>
       <line id="chart-cursor" x1="0" y1="0" x2="0" y2="50" stroke="var(--mute)" stroke-width="0.6" stroke-dasharray="1.5 1.5" opacity="0" vector-effect="non-scaling-stroke"/>
+      <circle id="chart-dot" cx="0" cy="0" r="1.8" fill="var(--accent)" stroke="var(--card)" stroke-width="0.8" opacity="0" vector-effect="non-scaling-stroke"/>
     </svg>
   </div>
   <div class="rg">${Object.keys(RANGE).map(k => `<button data-range="${k}" class="${k === S.range ? 'on' : ''}">${k}</button>`).join('')}</div>`;
@@ -428,17 +889,18 @@ function ratesForm() {
   <p style="font-size:.8rem;color:var(--mute);margin-top:8px">Enter how many foreign units equal £1 (e.g. 1.27 for USD, 2100 for NGN).</p>`;
 }
 
-function needsAttention() {
+function needsAttention(m = getMetrics()) {
   const items = [];
-  const T = sum(S.holdings, val);
+  const T = m.totalV;
   const own = S.holdings.filter(h => h.units > 0);
   if (!S.fx.USD || !S.fx.NGN) items.push('Enter both exchange rates so totals are correct.');
   if (!own.length) items.push('Add units and average cost under Assets.');
   const stale = own.filter(h => h.market !== 'Cash' && Date.now() - (h.updated || 0) > 30 * 864e5).length;
   if (stale) items.push(`${stale} holding${stale > 1 ? 's need' : ' needs'} a fresh price (30+ days).`);
   for (const h of own) {
-    if (h.market !== 'Cash' && T && val(h) / T > .25)
-      items.push(`${esc(h.name)} is ${Math.round(val(h) / T * 100)}% of the portfolio — pause adding.`);
+    const hv = m.valMap.get(h.id) || 0;
+    if (h.market !== 'Cash' && T && hv / T > .25)
+      items.push(`${esc(h.name)} is ${Math.round(hv / T * 100)}% of the portfolio — pause adding.`);
   }
   for (const w of S.watch) if (w[2] && w[3] && w[3] <= w[2]) items.push(`${esc(w[0])} is in your buy zone.`);
   const open = S.rules.filter(r => !r[1]).length;
@@ -447,19 +909,20 @@ function needsAttention() {
 }
 
 function viewHome() {
-  const T = sum(S.holdings, val);
-  const C = sum(S.holdings, cost);
+  const m = getMetrics();
+  const T = m.totalV;
+  const C = m.totalC;
   const g = T - C;
   const sign = g < 0 ? '' : '+';
   const needRates = !S.fx.USD || !S.fx.NGN;
   const dv = sum(S.log.filter(x => x.type === 'Dividend' && Date.now() - new Date(x.date) <= 366 * 864e5), x => x.gbp);
   const monthBuys = sum(S.log.filter(x => x.type === 'Buy' && x.date.slice(0, 7) === today().slice(0, 7)), x => x.gbp);
-  const markets = MARKETS.map((m, i) => {
-    const list = S.holdings.filter(h => h.market === m);
-    return { m, i, v: sum(list, val), c: sum(list, cost) };
+  const markets = MARKETS.map((mk, i) => {
+    const list = S.holdings.filter(h => h.market === mk);
+    return { m: mk, i, v: sum(list, h => m.valMap.get(h.id) || 0), c: sum(list, h => m.costMap.get(h.id) || 0) };
   }).filter(x => x.v > 0 || x.c > 0);
-  const top = S.holdings.filter(h => val(h) > 0).sort((a, b) => val(b) - val(a)).slice(0, 5);
-  const notes = needsAttention();
+  const top = S.holdings.filter(h => (m.valMap.get(h.id) || 0) > 0).sort((a, b) => (m.valMap.get(b.id) || 0) - (m.valMap.get(a.id) || 0)).slice(0, 5);
+  const notes = needsAttention(m);
   const j = S.holdings.find(h => h.name === 'JAIZBANK');
   const buyZone = S.watch.filter(w => w[2] && w[3] && w[3] <= w[2]);
   const pctStr = C ? `${sign}${pct(T, C).toFixed(2)}%` : '0.00%';
@@ -502,20 +965,22 @@ function viewHome() {
   <div class="card">${buyZone.map(w => `<div class="li"><div><span class="t-item">${esc(w[0])}</span><small>Target ${w[2]} · Now ${w[3]}</small></div><span class="badge">In zone</span></div>`).join('')}</div>` : ''}
 
   <div class="head"><h2>Markets</h2><button class="ghost" data-tab="Plan">Plan ›</button></div>
-  <div class="split">${markets.map(m => `<i style="width:${T ? m.v / T * 100 : 0}%;background:${PAL[m.i]}"></i>`).join('')}</div>
-  <div class="card">${markets.map(m => `
+  <div class="split">${markets.map(mk => `<i style="width:${T ? mk.v / T * 100 : 0}%;background:${PAL[mk.i]}"></i>`).join('')}</div>
+  <div class="card">${markets.map(mk => `
     <div class="li">
-      <span class="dot" style="background:${PAL[m.i]}"></span>
-      <div><span class="t-item">${m.m}</span><small>${T ? (m.v / T * 100).toFixed(0) : 0}% of total</small></div>
-      <div style="text-align:right"><span class="t-val">${money(m.v)}</span><small class="${m.v < m.c ? 'dn' : 'up'}">${m.c ? (m.v < m.c ? '' : '+') + pct(m.v, m.c).toFixed(1) + '%' : ''}</small></div>
+      <span class="dot" style="background:${PAL[mk.i]}"></span>
+      <div><span class="t-item">${mk.m}</span><small>${T ? (mk.v / T * 100).toFixed(0) : 0}% of total</small></div>
+      <div style="text-align:right"><span class="t-val">${money(mk.v)}</span><small class="${mk.v < mk.c ? 'dn' : 'up'}">${mk.c ? (mk.v < mk.c ? '' : '+') + pct(mk.v, mk.c).toFixed(1) + '%' : ''}</small></div>
     </div>`).join('') || '<div class="li"><div>Add units under Assets to see markets.</div></div>'}</div>
 
   <div class="head"><h2>Top holdings</h2><button class="ghost" data-tab="Assets">See all ›</button></div>
-  <div class="card">${top.map(h => `
-    <div class="li">
+  <div class="card">${top.map(h => {
+    const hv = m.valMap.get(h.id) || 0, hc = m.costMap.get(h.id) || 0;
+    return `<div class="li">
       <div><span class="t-item">${esc(h.name)}</span><small>${h.market} · ${S.privacy ? '•••' : (h.units || 0).toLocaleString()} units</small></div>
-      <div style="text-align:right"><span class="t-val">${money(val(h))}</span><small class="${val(h) < cost(h) ? 'dn' : 'up'}">${cost(h) ? (val(h) < cost(h) ? '' : '+') + pct(val(h), cost(h)).toFixed(1) + '%' : ''}</small></div>
-    </div>`).join('') || '<div class="li"><div>Nothing with units yet.</div></div>'}</div>
+      <div style="text-align:right"><span class="t-val">${money(hv)}</span><small class="${hv < hc ? 'dn' : 'up'}">${hc ? (hv < hc ? '' : '+') + pct(hv, hc).toFixed(1) + '%' : ''}</small></div>
+    </div>`;
+  }).join('') || '<div class="li"><div>Nothing with units yet.</div></div>'}</div>
 
   ${j ? `
   <div class="head"><h2>Jaiz share goal</h2></div>
@@ -532,8 +997,9 @@ function viewHome() {
 }
 
 function viewAssets() {
+  const m = getMetrics();
   const q = (document.getElementById('q')?.value || '').trim().toLowerCase();
-  const totalAll = sum(S.holdings, val);
+  const totalAll = m.totalV;
   let html = `<div class="brand"><div><span class="t-brand">Assets</span><small>Units, prices & targets</small></div>
     <div class="brand-actions">${privacyBtn()}</div>
   </div>
@@ -544,22 +1010,23 @@ function viewAssets() {
 
   for (const market of MARKETS) {
     let list = S.holdings.filter(h => h.market === market);
-    const T = sum(list, val);
+    const T = sum(list, h => m.valMap.get(h.id) || 0);
     if (q) list = list.filter(h => h.name.toLowerCase().includes(q));
     if (assetFilter === 'Owned') list = list.filter(h => h.units > 0);
     if (assetFilter === 'Stale') list = list.filter(h => h.units > 0 && h.market !== 'Cash' && Date.now() - (h.updated || 0) > 30 * 864e5);
-    if (assetFilter === 'Over target') list = list.filter(h => h.target && T && (val(h) / T * 100) > h.target);
+    if (assetFilter === 'Over target') list = list.filter(h => h.target && T && ((m.valMap.get(h.id) || 0) / T * 100) > h.target);
     if (!list.length) continue;
 
-    html += `<div class="head"><h2>${market}</h2><small style="font-weight:500">${money(T)}${totalAll ? ' · ' + Math.round(T / totalAll * 100) + '%' : ''}</small></div>`;
+    html += `<div class="head"><h2 id="mh-${market}">${market}</h2><small id="ms-${market}" style="font-weight:500">${money(T)}${totalAll ? ' · ' + Math.round(T / totalAll * 100) + '%' : ''}</small></div>`;
     for (const h of list) {
-      const v = val(h), c = cost(h), g = v - c;
+      const v = m.valMap.get(h.id) || 0, c = m.costMap.get(h.id) || 0, g = v - c;
       const w = T ? v / T * 100 : 0;
-      const isOpen = openAssets.has(h.id) ? ' open' : '';
+      const isOpen = openAssetId === h.id ? ' open' : '';
+      const canDelete = !h.units && !m.loggedIds.has(h.id);
       html += `<details data-hid="${esc(h.id)}"${isOpen}>
         <summary>
-          <span style="flex:1;min-width:0"><span class="t-item">${esc(h.name)}</span><br><small>${h.target ? w.toFixed(0) + '% of ' + h.target + '% target' : (S.privacy ? '•••' : (h.units || 0).toLocaleString()) + ' units · ' + h.ccy}</small></span>
-          <span style="text-align:right"><span class="t-val">${money(v)}</span><br><small class="${g < 0 ? 'dn' : 'up'}">${S.privacy ? '••••' : (g < 0 ? '' : '+') + money(g)}</small></span>
+          <span style="flex:1;min-width:0"><span class="t-item">${esc(h.name)}</span><br><small id="hsub-${esc(h.id)}">${h.target ? w.toFixed(0) + '% of ' + h.target + '% target' : (S.privacy ? '•••' : (h.units || 0).toLocaleString()) + ' units · ' + h.ccy}</small></span>
+          <span style="text-align:right"><span class="t-val" id="hval-${esc(h.id)}">${money(v)}</span><br><small id="hg-${esc(h.id)}" class="${g < 0 ? 'dn' : 'up'}">${S.privacy ? '••••' : (g < 0 ? '' : '+') + money(g)}</small></span>
         </summary>
         <div class="body form-grid">
           <label>Units<input type="number" inputmode="decimal" step="any" data-hk="${esc(h.id)}.units" value="${h.units || ''}"></label>
@@ -568,28 +1035,24 @@ function viewAssets() {
           ${h.ccy !== 'GBP' ? `<label>Avg cost in £ (opt)<input type="number" inputmode="decimal" step="any" data-hk="${esc(h.id)}.gp" value="${h.gp || ''}"></label>` : ''}
           ${(h.market === 'ISA' || h.market === 'Crypto') ? `<label>Target %<input type="number" inputmode="decimal" step="any" data-hk="${esc(h.id)}.target" value="${h.target || ''}"></label>` : ''}
         </div>
+        <div class="foot">
+          <small id="hage-${esc(h.id)}">${ageText(h.updated)}</small>
+          <div style="display:flex;gap:4px">
+            <button class="ghost" data-buy="${esc(h.id)}">+ Buy</button>
+            ${canDelete ? `<button class="danger" data-del-holding="${esc(h.id)}">Remove</button>` : ''}
+          </div>
+        </div>
       </details>`;
     }
   }
 
-  const removable = S.holdings.map((h, i) => {
-    const hasLog = S.log.some(l => l.name === h.name);
-    return (h.units || hasLog) ? '' : `<option value="${i}">${esc(h.name)}</option>`;
-  }).join('');
-
-  html += `<div class="head"><h2>Manage</h2></div>
+  html += `<div class="head"><h2>Add holding</h2></div>
   <div class="card pad">
     <div class="form-grid">
       <label>Name<input id="new-name" placeholder="e.g. Apple"></label>
-      <label>Market<select id="new-market">${MARKETS.map(m => `<option>${m}</option>`).join('')}</select></label>
+      <label>Market<select id="new-market">${MARKETS.map(mk => `<option>${mk}</option>`).join('')}</select></label>
       <label>Currency<select id="new-ccy"><option>GBP</option><option>USD</option><option>NGN</option></select></label>
       <button class="go" data-do="add-holding">Add holding</button>
-    </div>
-    <div style="margin-top:14px">
-      <label>Remove empty, unlogged holding
-        <select id="rm-holding">${removable || '<option value="">None eligible</option>'}</select>
-      </label>
-      <button data-do="rm-holding" style="margin-top:8px;width:100%">Remove</button>
     </div>
   </div>`;
   return html;
@@ -597,24 +1060,33 @@ function viewAssets() {
 
 function viewActivity() {
   const last = S.log[S.log.length - 1];
+  const selId = preselectedHoldingId && S.holdings.some(h => h.id === preselectedHoldingId)
+    ? preselectedHoldingId : (S.holdings[0]?.id || '');
+  const selH = S.holdings.find(h => h.id === selId) || S.holdings[0];
+  preselectedHoldingId = null;
+
   return `
-  <div class="brand"><div><span class="t-brand">Activity</span><small>Buys & dividends</small></div></div>
+  <div class="brand"><div><span class="t-brand">Activity</span><small>Buys, sells & dividends</small></div></div>
   <div class="card pad">
     <div class="form-grid full">
       <label>Holding
-        <select id="log-h">${S.holdings.map((h, i) => `<option value="${i}">${esc(h.name)} (${h.ccy})</option>`).join('')}</select>
+        <select id="log-h">${S.holdings.map(h => `<option value="${esc(h.id)}"${h.id === selId ? ' selected' : ''}>${esc(h.name)} (${h.ccy})</option>`).join('')}</select>
       </label>
-      <label>Type<select id="log-type"><option>Buy</option><option>Dividend</option></select></label>
+      <label>Type<select id="log-type"><option>Buy</option><option>Sell</option><option>Dividend</option></select></label>
       <label>Date<input type="date" id="log-date" value="${today()}"></label>
-      <label>Units (buys only)<input type="number" inputmode="decimal" step="any" id="log-units" placeholder="0"></label>
-      <label id="log-price-label">Price each (${ccySym(S.holdings[0]?.ccy || 'GBP')})<input type="number" inputmode="decimal" step="any" id="log-price" placeholder="0.00"></label>
+      <label id="log-units-label">Units<input type="number" inputmode="decimal" step="any" id="log-units" placeholder="0"></label>
+      <label id="log-price-label">Price each (${ccySym(selH?.ccy || 'GBP')})<input type="number" inputmode="decimal" step="any" id="log-price" placeholder="0.00"></label>
+      <label id="log-fx-wrap" style="${selH && selH.ccy !== 'GBP' ? '' : 'display:none'}">FX rate at trade (units per £1, opt)<input type="number" inputmode="decimal" step="any" id="log-fx" placeholder="Spot: ${selH ? fxRate(selH.ccy) : 1}"></label>
       <div class="preview" id="log-preview"><span>Estimated GBP value</span><span>£0.00</span></div>
       <button class="go" data-do="log">Record</button>
     </div>
   </div>
   <div class="head"><h2>History</h2>${last && last.prev ? `<button class="ghost" data-do="undo">Undo last</button>` : ''}</div>
   <div class="card">${S.log.slice().reverse().map(x => `
-    <div class="li"><div><span class="t-item">${x.date}</span> <small style="display:inline">· ${x.type} ${esc(x.name)}</small></div><span class="t-val">${money(x.gbp)}</span></div>
+    <div class="li">
+      <div><span class="t-item">${x.date}</span> <small style="display:inline">· ${esc(x.type)} ${esc(x.name)}</small>${x.type === 'Sell' && x.realized ? `<small class="${x.realized < 0 ? 'dn' : 'up'}">Realized ${x.realized < 0 ? '' : '+'}${money(x.realized)}</small>` : ''}</div>
+      <span class="t-val">${money(x.gbp)}</span>
+    </div>
   `).join('') || '<div class="empty">Nothing recorded yet.</div>'}</div>`;
 }
 
@@ -622,26 +1094,38 @@ function updateLogPreview() {
   const sel = document.getElementById('log-h');
   const typeEl = document.getElementById('log-type');
   const unitsEl = document.getElementById('log-units');
+  const unitsLabel = document.getElementById('log-units-label');
   const priceEl = document.getElementById('log-price');
   const labelEl = document.getElementById('log-price-label');
+  const fxWrap = document.getElementById('log-fx-wrap');
+  const fxEl = document.getElementById('log-fx');
   const prevEl = document.getElementById('log-preview');
   if (!sel || !prevEl) return;
-  const h = S.holdings[+sel.value];
+  const h = S.holdings.find(x => x.id === sel.value);
   if (!h) return;
-  const isBuy = typeEl.value === 'Buy';
+  const type = typeEl.value;
+  const isDiv = type === 'Dividend';
+  if (unitsLabel) unitsLabel.style.display = isDiv ? 'none' : '';
   if (labelEl && labelEl.childNodes[0]) {
-    labelEl.childNodes[0].textContent = `${isBuy ? 'Price each' : 'Dividend total'} (${ccySym(h.ccy)})`;
+    labelEl.childNodes[0].textContent = `${isDiv ? 'Dividend total' : 'Price each'} (${ccySym(h.ccy)})`;
+  }
+  if (fxWrap) {
+    fxWrap.style.display = h.ccy !== 'GBP' ? '' : 'none';
+    if (fxEl) fxEl.placeholder = `Spot: ${fxRate(h.ccy) || '—'}`;
   }
   const units = +unitsEl.value || 0;
   const price = +priceEl.value || 0;
-  const rate = fxRate(h.ccy);
-  const gbp = rate ? (isBuy ? units * price : price) / rate : 0;
+  const customFx = fxEl && +fxEl.value > 0 ? +fxEl.value : 0;
+  const rate = h.ccy === 'GBP' ? 1 : (customFx || fxRate(h.ccy));
+  const gbp = rate ? (isDiv ? price : units * price) / rate : 0;
   prevEl.innerHTML = `<span>Estimated GBP value</span><span>£${gbp.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>`;
 }
 
 function viewPlan() {
+  const m = getMetrics();
   const amt = S.amt || 0;
   const totSplit = sum(Object.values(S.split), x => +x);
+  const diff = 100 - totSplit;
   let html = `
   <div class="brand"><div><span class="t-brand">Plan</span><small>This month’s money</small></div></div>
   <div class="card pad">
@@ -649,26 +1133,36 @@ function viewPlan() {
       <label>Amount £<input type="number" inputmode="decimal" step="any" data-k="amt" value="${S.amt || ''}"></label>
       ${Object.keys(S.split).map(k => `<label>${k} %<input type="number" inputmode="decimal" step="any" data-k="split.${k}" value="${S.split[k] || ''}"></label>`).join('')}
     </div>
-    ${totSplit !== 100 ? `<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
-      <p class="dn" style="font-size:.86rem">Split adds to ${totSplit}%, not 100%.</p>
+    <div id="plan-split-msg">${totSplit !== 100 ? `<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+      <p class="${diff < 0 ? 'dn' : ''}" style="font-size:.86rem">${diff > 0 ? `${diff}% unallocated` : `${Math.abs(diff)}% over 100%`}</p>
       <button class="ghost" data-do="reset-split">Reset</button>
-    </div>` : ''}
+    </div>` : ''}</div>
   </div>`;
 
-  for (const m of ['ISA', 'Crypto']) {
-    const list = S.holdings.filter(h => h.market === m && h.target);
-    const pot = amt * (S.split[m] || 0) / 100;
-    const T = sum(list, val) + pot;
-    const gaps = list.map(h => Math.max(0, T * h.target / 100 - val(h)));
-    const G = sum(gaps, x => x) || 1;
-    html += `<div class="head"><h2>${m}: ${money(pot)}</h2></div>
-    <div class="card">${list.map((h, i) => `
-      <div class="li"><div><span class="t-item">${esc(h.name)}</span></div><span class="t-val">${S.privacy ? '••••' : '£' + (pot * gaps[i] / G).toFixed(2)}</span></div>
-    `).join('') || '<div class="li"><div>No targets set.</div></div>'}</div>`;
+  for (const mk of ['ISA', 'NGX', 'Crypto']) {
+    const listAll = S.holdings.filter(h => h.market === mk);
+    const curV = sum(listAll, h => m.valMap.get(h.id) || 0);
+    const actualPct = m.totalV ? (curV / m.totalV * 100) : 0;
+    const targetPct = S.split[mk] || 0;
+    const pot = amt * targetPct / 100;
+
+    html += `<div class="head"><h2>${mk}: ${money(pot)}</h2><small>${actualPct.toFixed(0)}% actual vs ${targetPct}% target</small></div>
+    <div class="card">
+      <div style="padding:12px 0 6px"><div class="bar" style="margin-top:0"><i style="width:${Math.min(100, actualPct)}%"></i></div></div>`;
+
+    if (mk === 'NGX') {
+      html += `<div class="li" style="border-top:0"><div>Concentrate into the best entry.${!S.privacy && S.fx.NGN ? ` (~₦${Math.round(pot * S.fx.NGN).toLocaleString()})` : ''} Check the Watchlist.</div></div>`;
+    } else {
+      const list = listAll.filter(h => h.target);
+      const T = curV + pot;
+      const gaps = list.map(h => Math.max(0, T * h.target / 100 - (m.valMap.get(h.id) || 0)));
+      const G = sum(gaps, x => x) || 1;
+      html += list.map((h, i) => `
+        <div class="li"><div><span class="t-item">${esc(h.name)}</span></div><span class="t-val">${S.privacy ? '••••' : '£' + (pot * gaps[i] / G).toFixed(2)}</span></div>
+      `).join('') || '<div class="li"><div>No targets set.</div></div>';
+    }
+    html += `</div>`;
   }
-  const n = amt * (S.split.NGX || 0) / 100;
-  html += `<div class="head"><h2>NGX: ${money(n)}${!S.privacy && S.fx.NGN ? ' (₦' + Math.round(n * S.fx.NGN).toLocaleString() + ')' : ''}</h2></div>
-  <div class="card"><div class="li"><div>Concentrate into the best entry. Check the Watchlist.</div></div></div>`;
   return html;
 }
 
@@ -687,17 +1181,25 @@ function viewWatch() {
   return `
   <div class="brand"><div><span class="t-brand">Watchlist</span><small>Entry targets</small></div>
   <button class="ghost" data-tab="More">‹ Back</button></div>
-  ${S.watch.map((w, i) => `
-    <div class="card" style="padding:14px 16px;margin-bottom:10px">
+  ${S.watch.map((w, i) => {
+    const tgt = +w[2] || 0, now = +w[3] || 0;
+    const inZone = tgt && now && now <= tgt;
+    const away = tgt && now ? ((now - tgt) / tgt * 100) : null;
+    return `<div class="card" style="padding:14px 16px;margin-bottom:10px">
       <div class="li" style="padding:0 0 10px">
-        <div><span class="t-item">${esc(w[0])}</span><small>${w[1]}</small></div>
-        ${w[2] && w[3] && w[3] <= w[2] ? '<span class="badge">Buy zone</span>' : ''}
+        <div>
+          <span class="t-item">${esc(w[0])}</span>
+          <small>${esc(w[1])}${away !== null ? ` · ${away > 0 ? '+' : ''}${away.toFixed(1)}% vs target` : ''}</small>
+        </div>
+        ${inZone ? '<span class="badge">Buy zone</span>' : ''}
+        <button class="danger" data-del-watch="${i}" aria-label="Remove ${esc(w[0])}">×</button>
       </div>
       <div class="form-grid">
         <label>Target<input type="number" inputmode="decimal" step="any" data-k="watch.${i}.2" value="${w[2] || ''}"></label>
         <label>Price now<input type="number" inputmode="decimal" step="any" data-k="watch.${i}.3" value="${w[3] || ''}"></label>
       </div>
-    </div>`).join('')}
+    </div>`;
+  }).join('') || '<div class="card"><div class="empty">Watchlist is empty.</div></div>'}
   <div class="card pad">
     <div class="form-grid">
       <label>Name<input id="w-name" placeholder="Ticker or name"></label>
@@ -761,8 +1263,9 @@ function viewBackup() {
   <button class="ghost" data-tab="More">‹ Back</button></div>
   <div class="card pad">
     <p style="margin-bottom:14px;color:var(--mute);font-size:.9rem">Data lives only in this browser. Download a backup monthly.</p>
-    <button class="go" data-do="download" style="width:100%;margin-bottom:12px">Download backup</button>
-    <label>Restore from file<input type="file" id="restore-file" accept=".json"></label>
+    <button class="go" data-do="download" style="width:100%;margin-bottom:10px">Download JSON backup</button>
+    <button data-do="export-csv" style="width:100%;margin-bottom:14px">Export holdings & log (CSV)</button>
+    <label>Restore from JSON file<input type="file" id="restore-file" accept=".json"></label>
   </div>`;
 }
 
@@ -781,9 +1284,38 @@ const TABS = [
 
 function syncOpenAssets() {
   document.querySelectorAll('#view details[data-hid]').forEach(el => {
-    const id = el.dataset.hid;
-    if (openAssets.has(id)) el.open = true;
+    el.open = el.dataset.hid === openAssetId;
   });
+}
+
+function updateAssetCardInPlace(id) {
+  const m = getMetrics();
+  const h = S.holdings.find(x => x.id === id);
+  if (!h) return;
+  const v = m.valMap.get(h.id) || 0, c = m.costMap.get(h.id) || 0, g = v - c;
+  const marketList = S.holdings.filter(x => x.market === h.market);
+  const T = sum(marketList, x => m.valMap.get(x.id) || 0);
+  const w = T ? v / T * 100 : 0;
+
+  const valEl = document.getElementById(`hval-${id}`);
+  const gEl = document.getElementById(`hg-${id}`);
+  const subEl = document.getElementById(`hsub-${id}`);
+  const ageEl = document.getElementById(`hage-${id}`);
+  const msEl = document.getElementById(`ms-${h.market}`);
+  if (valEl) valEl.textContent = money(v);
+  if (gEl) {
+    gEl.textContent = S.privacy ? '••••' : (g < 0 ? '' : '+') + money(g);
+    gEl.className = g < 0 ? 'dn' : 'up';
+  }
+  if (subEl) {
+    subEl.textContent = h.target
+      ? `${w.toFixed(0)}% of ${h.target}% target`
+      : `${S.privacy ? '•••' : (h.units || 0).toLocaleString()} units · ${h.ccy}`;
+  }
+  if (ageEl) ageEl.textContent = ageText(h.updated);
+  if (msEl) {
+    msEl.textContent = `${money(T)}${m.totalV ? ' · ' + Math.round(T / m.totalV * 100) + '%' : ''}`;
+  }
 }
 
 function render() {
@@ -802,13 +1334,20 @@ document.addEventListener('toggle', e => {
   const details = e.target.closest('#view details[data-hid]');
   if (!details) return;
   const id = details.dataset.hid;
-  if (details.open) openAssets.add(id);
-  else openAssets.delete(id);
+  if (details.open) {
+    openAssetId = id;
+    document.querySelectorAll('#view details[data-hid][open]').forEach(el => {
+      if (el !== details) el.open = false;
+    });
+  } else if (openAssetId === id) {
+    openAssetId = null;
+  }
 }, true);
 
 function handleChartScrub(clientX) {
   const wrap = document.getElementById('chart-wrap');
   const cursor = document.getElementById('chart-cursor');
+  const dot = document.getElementById('chart-dot');
   const lbl = document.getElementById('chart-label');
   const dlt = document.getElementById('chart-delta');
   if (!wrap || !cursor || chartPtsCache.length < 2) return;
@@ -816,29 +1355,83 @@ function handleChartScrub(clientX) {
   const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
   const idx = Math.round(ratio * (chartPtsCache.length - 1));
   const [date, valAt] = chartPtsCache[idx];
+  const vals = chartPtsCache.map(x => x[1]);
+  const lo = Math.min(...vals), hi = Math.max(...vals), d = hi - lo || 1;
   const x = (idx / (chartPtsCache.length - 1) * 100).toFixed(2);
+  const y = (48 - (valAt - lo) / d * 42).toFixed(2);
   cursor.setAttribute('x1', x);
   cursor.setAttribute('x2', x);
   cursor.setAttribute('opacity', '0.6');
+  if (dot) {
+    dot.setAttribute('cx', x);
+    dot.setAttribute('cy', y);
+    dot.setAttribute('opacity', '1');
+  }
   lbl.textContent = date;
   dlt.textContent = money(valAt);
   dlt.className = 'delta';
 }
 
+function resetChartScrub() {
+  const cursor = document.getElementById('chart-cursor');
+  const dot = document.getElementById('chart-dot');
+  const lbl = document.getElementById('chart-label');
+  const dlt = document.getElementById('chart-delta');
+  if (cursor) cursor.setAttribute('opacity', '0');
+  if (dot) dot.setAttribute('opacity', '0');
+  if (lbl) lbl.textContent = chartDefaultMeta.label;
+  if (dlt) {
+    dlt.textContent = chartDefaultMeta.text;
+    dlt.className = chartDefaultMeta.cls;
+  }
+}
+
 document.addEventListener('pointermove', e => {
   if (e.target.closest('#chart-wrap')) handleChartScrub(e.clientX);
 });
-document.addEventListener('pointerleave', () => {
-  const cursor = document.getElementById('chart-cursor');
-  if (cursor) { cursor.setAttribute('opacity', '0'); render(); }
+document.addEventListener('pointerup', e => {
+  if (e.target.closest('#chart-wrap')) resetChartScrub();
 });
+document.addEventListener('pointerleave', e => {
+  if (e.target.id === 'chart-wrap' || e.target.closest?.('#chart-wrap')) resetChartScrub();
+}, true);
+
+function exportCsv() {
+  const rows = [['Section', 'Date', 'Market', 'Name', 'Currency', 'Units', 'AvgCost', 'Price', 'ValueGBP', 'Type', 'RealizedPnL']];
+  for (const h of S.holdings) {
+    rows.push(['Holding', today(), h.market, h.name, h.ccy, h.units, h.avg, h.price, val(h).toFixed(2), '', '']);
+  }
+  for (const l of S.log) {
+    rows.push(['Log', l.date, '', l.name, 'GBP', '', '', '', (l.gbp || 0).toFixed(2), l.type, (l.realized || 0).toFixed(2)]);
+  }
+  const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+  a.download = `portfolio-export-${today()}.csv`;
+  a.click();
+  toast('CSV exported');
+}
 
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-tab],[data-do],[data-ccy],[data-privacy],[data-range],[data-filter]');
+  const t = e.target.closest('[data-tab],[data-do],[data-ccy],[data-privacy],[data-range],[data-filter],[data-buy],[data-del-holding],[data-del-watch]');
   if (!t) return;
   const d = t.dataset;
 
-  if (d.tab) {
+  if (d.buy) {
+    preselectedHoldingId = d.buy;
+    S.tab = 'Activity';
+    window.scrollTo(0, 0);
+  } else if (d.delHolding) {
+    const idx = S.holdings.findIndex(x => x.id === d.delHolding);
+    if (idx !== -1) {
+      const removed = S.holdings.splice(idx, 1)[0];
+      if (openAssetId === removed?.id) openAssetId = null;
+      toast('Removed');
+    }
+  } else if (d.delWatch !== undefined) {
+    S.watch.splice(+d.delWatch, 1);
+    toast('Removed from watchlist');
+  } else if (d.tab) {
     S.tab = d.tab;
     window.scrollTo(0, 0);
   } else if (d.filter) {
@@ -866,41 +1459,45 @@ document.addEventListener('click', e => {
       target: 0, units: 0, avg: 0, price: 0, gp: 0, updated: 0
     });
     toast('Holding added');
-  } else if (d.do === 'rm-holding') {
-    const i = document.getElementById('rm-holding')?.value;
-    if (i === '' || i == null) return;
-    const removed = S.holdings.splice(+i, 1)[0];
-    if (removed) openAssets.delete(removed.id);
-    toast('Removed');
   } else if (d.do === 'log') {
-    const hi = +document.getElementById('log-h').value;
-    const h = S.holdings[hi];
+    const h = S.holdings.find(item => item.id === document.getElementById('log-h')?.value);
     if (!h) return;
     const type = document.getElementById('log-type').value;
     const units = +document.getElementById('log-units').value;
     const price = +document.getElementById('log-price').value;
+    const customFx = +document.getElementById('log-fx')?.value || 0;
     const date = document.getElementById('log-date').value || today();
     if (!price || price <= 0) return toast('Enter a price or dividend amount');
-    if (type === 'Buy' && (!units || units <= 0)) return toast('Enter units bought');
-    if (h.ccy !== 'GBP' && !S.fx[h.ccy]) return toast('Enter exchange rates first');
-    const rate = fxRate(h.ccy);
-    const gbp = (type === 'Buy' ? units * price : price) / rate;
-    const prev = type === 'Buy' ? [h.id, h.units, h.avg, h.gp] : null;
+    if ((type === 'Buy' || type === 'Sell') && (!units || units <= 0)) return toast('Enter units');
+    if (type === 'Sell' && units > h.units) return toast(`Only ${h.units} units held`);
+    if (h.ccy !== 'GBP' && !customFx && !S.fx[h.ccy]) return toast('Enter exchange rates first');
+    const rate = h.ccy === 'GBP' ? 1 : (customFx || fxRate(h.ccy));
+    const gbp = (type === 'Dividend' ? price : units * price) / rate;
+    const prev = (type === 'Buy' || type === 'Sell') ? [h.id, h.units, h.avg, h.gp, h.updated] : null;
+    let realized = 0;
+
     if (type === 'Buy') {
       const newUnits = h.units + units;
       h.avg = newUnits ? (h.units * h.avg + units * price) / newUnits : price;
-      if (h.gp) h.gp = newUnits ? (h.units * h.gp + gbp) / newUnits : gbp;
+      const oldCostGbp = h.gp ? h.units * h.gp : h.units * h.avg / rate;
+      h.gp = newUnits ? (oldCostGbp + gbp) / newUnits : (gbp / (units || 1));
       h.units = newUnits;
       h.updated = Date.now();
+    } else if (type === 'Sell') {
+      const unitCostGbp = h.gp ? h.gp : h.avg / rate;
+      realized = gbp - unitCostGbp * units;
+      h.units = Math.max(0, h.units - units);
+      if (h.units === 0) { h.avg = 0; h.gp = 0; }
+      h.updated = Date.now();
     }
-    S.log.push({ type, name: h.name, date, gbp, prev });
-    toast('Recorded');
+    S.log.push({ type, name: h.name, holdingId: h.id, date, gbp, realized, prev });
+    toast(type === 'Sell' ? `Sold (${realized >= 0 ? '+' : ''}${money(realized)})` : 'Recorded');
   } else if (d.do === 'undo') {
     const x = S.log.pop();
     if (x?.prev) {
-      const [id, u, a, gp] = x.prev;
+      const [id, u, a, gp, upd] = x.prev;
       const h = S.holdings.find(item => item.id === id);
-      if (h) { h.units = u; h.avg = a; h.gp = gp; }
+      if (h) { h.units = u; h.avg = a; h.gp = gp; h.updated = upd || 0; }
     }
     toast('Undone');
   } else if (d.do === 'add-watch') {
@@ -919,6 +1516,9 @@ document.addEventListener('click', e => {
     a.download = `portfolio-backup-${today()}.json`;
     a.click();
     toast('Backup downloaded');
+    return;
+  } else if (d.do === 'export-csv') {
+    exportCsv();
     return;
   } else if (d.do === 'snap-now') {
     autoSnap();
@@ -940,6 +1540,10 @@ document.addEventListener('change', e => {
     const num = +t.value;
     h[field] = isNaN(num) ? 0 : num;
     if (field === 'price') h.updated = Date.now();
+    autoSnap();
+    save();
+    updateAssetCardInPlace(id);
+    return;
   } else if (t.dataset.k) {
     const path = t.dataset.k.split('.');
     let obj = S;
@@ -948,10 +1552,26 @@ document.addEventListener('change', e => {
     const num = +t.value;
     obj[last] = isNaN(num) ? 0 : num;
     if (path[0] === 'yrs') S.yrs = Math.min(40, Math.max(1, Math.round(S.yrs) || 10));
+    autoSnap();
+    save();
+    if (path[0] === 'split' || path[0] === 'amt') {
+      const msgEl = document.getElementById('plan-split-msg');
+      if (msgEl) {
+        const totSplit = sum(Object.values(S.split), x => +x);
+        const diff = 100 - totSplit;
+        msgEl.innerHTML = totSplit !== 100
+          ? `<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><p class="${diff < 0 ? 'dn' : ''}" style="font-size:.86rem">${diff > 0 ? `${diff}% unallocated` : `${Math.abs(diff)}% over 100%`}</p><button class="ghost" data-do="reset-split">Reset</button></div>`
+          : '';
+      }
+    }
+    return;
   } else if (t.dataset.fx) {
     const v = +t.value;
     if (v && v <= 0) { toast('Enter a positive number'); return; }
     S.fx[t.dataset.fx] = v || 0;
+    autoSnap();
+    save();
+    return;
   } else if (t.dataset.rule != null) {
     S.rules[t.dataset.rule][1] = t.checked;
   } else if (t.id === 'restore-file' && t.files[0]) {
@@ -959,9 +1579,9 @@ document.addEventListener('change', e => {
     t.files[0].text().then(txt => {
       try {
         const data = JSON.parse(txt);
-        if (!data.holdings) throw 0;
-        S = Object.assign(seed(), data);
-        openAssets.clear();
+        if (!Array.isArray(data.holdings)) throw 0;
+        S = normalizeState(data);
+        openAssetId = null;
         save();
         render();
         toast('Restored');
@@ -973,12 +1593,10 @@ document.addEventListener('change', e => {
   } else return;
   autoSnap();
   save();
-  clearTimeout(render._t);
-  render._t = setTimeout(render, 120);
 });
 
 document.addEventListener('input', e => {
-  if (e.target.id === 'log-units' || e.target.id === 'log-price') {
+  if (e.target.id === 'log-units' || e.target.id === 'log-price' || e.target.id === 'log-fx') {
     updateLogPreview();
     return;
   }
@@ -998,3 +1616,5 @@ render();
 </script>
 </body>
 </html>
+portfolio-v4.html
+Displaying portfolio-v4.html.
